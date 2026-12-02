@@ -136,6 +136,10 @@ const openWith = async (save, vp) => { const { ctx, page } = await newPage(brows
   await page.click('#wkCont'); await settle(page, 900);
   const s3 = await g();
   check('saving: Continue mid-weekend comes back to stop 2 with the relic', s3.leg === 1 && s3.relics === cards[1] && s3.pile === s2.pile, JSON.stringify(s3));
+  await page.evaluate(() => { const g = window.__hml(); g.wave = g.waveCount - 1; g.waveActive = false; }); await settle(page, 600);
+  const fit = await page.evaluate(() => ({ hud: document.getElementById('wave').textContent, wide: document.documentElement.scrollWidth - innerWidth }));
+  check('stop: on an iPhone SE the HUD says "boss next!" without pushing the page sideways', /boss next!/.test(fit.hud) && fit.wide <= 0, JSON.stringify(fit));
+  await page.evaluate(() => { window.__hml().wave = 1; });
   const wins0 = await page.evaluate(() => window.__hmlSave.meta().wins);
   await page.evaluate(() => { const g = window.__hml(); startWave(g); g.wave = 3; g.lastWaveCleared = 2; g.pile = 0; g.over = true; g.won = false; g.waveActive = false; ev(g, 'over', { won: false }); });
   await settle(page, 3500);

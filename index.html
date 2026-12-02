@@ -122,7 +122,7 @@ body {
 #menuBtn:disabled { opacity: .45; }
 .gold { font-weight: 900; font-size: 18px; display: flex; align-items: center; gap: 5px; }
 .coin { width: 17px; height: 17px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFE9A8, #F2C14E 55%, #C9922E); box-shadow: inset 0 0 0 1px rgba(150,100,30,.5); }
-#wave { font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 16px; white-space: nowrap; }
+#wave { font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 16px; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }   /* a long label must never widen the page (build 33) */
 .pilewrap { justify-self: end; display: flex; align-items: center; gap: 5px; font-weight: 800; font-size: 12px; color: var(--muted); white-space: nowrap; position: relative; }
 #pile { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px; max-width: 100%; }   /* a pile above 10 (the casserole) wraps instead of spilling out */
 .pip { width: 6px; height: 11px; border-radius: 3px; background: linear-gradient(#FFE08A, #E9AE3E); box-shadow: inset 0 0 0 1px rgba(150,100,30,.45); display: block; }
@@ -751,7 +751,7 @@ small.spare { display: block; color: var(--muted); font-weight: 800; margin: 3px
 .wkrelics { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; } .wkrelics span { background: var(--paper2); border-radius: 10px; padding: 4px 8px; font-size: 13px; font-weight: 800; }
 .wkrelics span.combo { background: #FFE9A8; }
 .wkrelics.full { flex-direction: column; } .wkrelics.full span { display: flex; flex-direction: column; } .wkrelics.full small { font-size: 12px; font-weight: 700; color: var(--muted); }
-.wkmenu { margin: 10px 0 0; } .wkmenu > b { font-size: 14px; }
+.wkmenu { margin: 0 0 10px; } .wkmenu > b { font-size: 14px; }
 .mode.raid { background: linear-gradient(135deg, #3A2840, #1E1424); border-color: #4A3050; color: #FFE0D8; } .mode.raid span, .mode.raid small { color: #E8B8C0; }
 .raidhero { border-radius: 16px; padding: 12px; margin: 6px 0; display: flex; flex-direction: column; gap: 4px; color: #FFE0D8; background: linear-gradient(135deg, #3A2840, #1E1424); }
 .raidhero b { font: 700 22px Fraunces, Georgia, serif; } .raidhero span { font-size: 13px; font-weight: 800; font-style: italic; }
@@ -6072,7 +6072,7 @@ const R = (function () {
     if (key !== lastHud) {
       lastHud = key;
       $('gold').textContent = G ? G.gold : '\u2013';
-      $('wave').textContent = G && G.mode === 'raid' ? '\u23f1 ' + Math.floor(Math.max(0, G.raidT) / 60) + ':' + String(Math.floor(Math.max(0, G.raidT) % 60)).padStart(2, '0') + '  \ud83d\udca5 ' + fmtK(G.raidDmg || 0) : G ? (G.wk ? WEEKEND.short[G.wk.leg] + ' \u00b7 ' : '') + 'Wave ' + Math.max(1, G.wave) + (isFinite(G.waveCount) ? '/' + G.waveCount : '') + (G.tier === 'nightmare' ? ' \ud83d\udc80' : G.tier === 'hard' ? ' \ud83d\udd25' : '') + (G.heat ? ' \ud83d\udd25' + G.heat : '') + ((G.mode === 'campaign' || G.mode === 'weekend') && isFinite(G.waveCount) && G.wave === G.waveCount - 1 && !G.waveActive ? ' \u00b7 boss next!' : '') : 'Hold My Loot';
+      $('wave').textContent = G && G.mode === 'raid' ? '\u23f1 ' + Math.floor(Math.max(0, G.raidT) / 60) + ':' + String(Math.floor(Math.max(0, G.raidT) % 60)).padStart(2, '0') + '  \ud83d\udca5 ' + fmtK(G.raidDmg || 0) : G && G.wk ? WEEKEND.short[G.wk.leg] + ' \u00b7 ' + (G.wave === G.waveCount - 1 && !G.waveActive ? 'boss next!' : 'Wave ' + Math.max(1, G.wave) + '/' + G.waveCount) : G ? 'Wave ' + Math.max(1, G.wave) + (isFinite(G.waveCount) ? '/' + G.waveCount : '') + (G.tier === 'nightmare' ? ' \ud83d\udc80' : G.tier === 'hard' ? ' \ud83d\udd25' : '') + (G.heat ? ' \ud83d\udd25' + G.heat : '') + (G.mode === 'campaign' && isFinite(G.waveCount) && G.wave === G.waveCount - 1 && !G.waveActive ? ' \u00b7 boss next!' : '') : 'Hold My Loot';
       const pips = []; if (G) for (let i = 0; i < G.pileMax; i++) pips.push('<i class="pip' + (i < G.pile ? '' : ' gone') + '"></i>');
       $('pile').innerHTML = pips.join(''); if (G) $('pile').setAttribute('aria-label', 'Gary\u2019s pile: ' + Math.max(0, G.pile) + ' of ' + G.pileMax + ' items left');
       const playing = G && state === 'play';
@@ -7048,8 +7048,8 @@ const R = (function () {
   function earlyCoach() {
     if (!G || G.mode !== 'campaign' || G.taster || G.grace || (meta.wins || 0) >= 3 || G.waveActive || G.over || paused || menuOpen || !$('modal').hidden || $('banner').classList.contains('show')) return false;
     const towers = G.towers.filter(Boolean), age = performance.now() - (G._coachT || (G._coachT = performance.now()));
-    if (G.map.gate && G.wave === 0 && age < 4500 && !towers.length && !sheetMode) { const g = G.map.gate; coachPad = -1; showCoach(cvPt(g.x, g.y - 34), G.gate ? 'SHUT THE GATE' : 'LEAVE THE GATE SHUT', !!G.gate); return true; }
-    if (G.map.gate && G.gate && !sheetMode) { const g = G.map.gate; coachPad = -1; showCoach(cvPt(g.x, g.y - 34), 'SHUT THE GATE', true); return true; }
+    if (G.map.gate && G.wave === 0 && age < 4500 && !towers.length && !sheetMode) { const g = G.map.gate; coachPad = -1; showCoach(cvPt(g.x, g.y + 22), G.gate ? 'SHUT THE GATE' : 'LEAVE THE GATE SHUT', false, { under: true }); return true; }
+    if (G.map.gate && G.gate && !sheetMode) { const g = G.map.gate; coachPad = -1; showCoach(cvPt(g.x, g.y + 22), 'SHUT THE GATE', false, { under: true }); return true; }
     if (sheetMode === 'build') {
       const cards = [...$('sheet').querySelectorAll('.bcard:not(.poor):not(.far)')], have = new Set(towers.map(t => t.type));
       const el = cards.find(c => !have.has(c.dataset.build)) || cards[0]; if (el) { coachSheet(el, 'Pick one'); return true; } return false;
@@ -7412,9 +7412,9 @@ const R = (function () {
   function renderMenu() {
     const inRun = G && (state === 'play' || state === 'draft');
     openModal('<div class="menu-head"><h2 class="title sm">Menu</h2><button class="btn" id="menuClose" data-focus>' + (inRun ? 'Back to game' : 'Close') + '</button></div>' +
+      (inRun && G.wk && G.wk.relics.length ? '<div class="wkmenu"><b>\ud83c\udfd6\ufe0f This weekend\u2019s relics</b>' + relicChips(G.wk.relics, true) + '</div>' : '') +
       '<div class="tabs" role="tablist">' + TABS.map(t => '<button role="tab" class="tab' + (t[0] === menuTab ? ' on' : '') + '" aria-selected="' + (t[0] === menuTab) + '" data-tab="' + t[0] + '">' + t[1] + '</button>').join('') + '</div>' +
       '<div class="tabbody">' + menuBody() + '</div>' +
-      (inRun && G.wk && G.wk.relics.length ? '<div class="wkmenu"><b>\ud83c\udfd6\ufe0f This weekend\u2019s relics</b>' + relicChips(G.wk.relics, true) + '</div>' : '') +
       (inRun ? '<div class="menu-foot"><button class="btn" id="quitBtn">Save and quit to levels</button><p class="small">Your run resumes from the start of the current wave.</p></div>' : ''), 'menu');
     $('menuClose').onclick = closeMenu;
     $('modalCard').querySelectorAll('.tab').forEach(b => b.onclick = () => { if (b.dataset.tab === 'gary') { showGear('dreams'); return; } menuTab = b.dataset.tab; renderMenu(); });

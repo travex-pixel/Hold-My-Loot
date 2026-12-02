@@ -89,9 +89,11 @@ for (const [ua, want] of [['bitdiscovery', 0], [null, 1]]) {
   await page.evaluate(() => document.querySelector('.level[data-map="1"]').click()); await settle(page, 400);
   await page.evaluate(() => document.getElementById('lvPlay').click()); await settle(page, 1500);
   const coach = () => page.evaluate(() => document.getElementById('coach').hidden ? '' : document.querySelector('#coach b').textContent);
-  const c1 = await coach(); await settle(page, 4500); const c2 = await coach();
+  const c1 = await coach();
+  const over = await page.evaluate(() => { const a = document.querySelector('#coach b').getBoundingClientRect(), h = document.getElementById('hud').getBoundingClientRect(); return a.top < h.bottom && a.bottom > h.top && a.left < h.right && a.right > h.left; }); await settle(page, 4500); const c2 = await coach();
   const pad = await page.evaluate(() => { const g = window.__hml(), c = document.getElementById('coach').getBoundingClientRect(), cv = document.querySelector('canvas').getBoundingClientRect(); const x = (c.left + c.width / 2 - cv.left) * W / cv.width; let best = -1, bd = 1e9; g.map.pads.forEach((p, i) => { const d = Math.abs(p[0] - x); if (d < bd) { bd = d; best = i; } }); return { short: g.map.P[1].pts ? null : null, i: best, x: Math.round(x) }; });
   const onLong = await page.evaluate(i => { const g = window.__hml(), p = g.map.pads[i]; const near = P => { for (let d = 0; d < P.len; d += 8) { const q = posOn(P, d); if (Math.hypot(q.x - p[0], q.y - p[1]) < 95) return true; } return false; }; return near(g.map.P[0]); }, pad.i);
+  check('level 2: the gate hint hangs below the gate instead of covering the HUD', !over);
   check('level 2: the coach says to leave the gate shut, then points at a pallet beside the road monsters take', /LEAVE THE GATE SHUT/.test(c1) && /Hire crew/.test(c2) && onLong, JSON.stringify([c1, c2, pad]));
   await page.evaluate(() => { const g = window.__hml(); build(g, 4, 'chuck'); build(g, 5, 'nan'); startWave(g); });
   await page.waitForFunction(() => { const g = window.__hml(); return g.wave >= 1 && !g.waveActive; }, null, { timeout: 90000 }); await settle(page, 1500);
