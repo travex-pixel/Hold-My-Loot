@@ -54,6 +54,49 @@ const browser = await launch();
   check('dream: the first full Dream mid-wave says TRY THIS!, and stops once used', c1 === 'TRY THIS!' && c2 === '', JSON.stringify([c1, c2]));
   check('no page errors on level 2', page.errors.length === 0, page.errors[0]);
   await ctx.close(); }
+// ---------- build 33: from build 32's real players (DESIGN.md section 12) ----------
+// a site scanner that isn't a browser sends no play stats; a real browser does
+for (const [ua, want] of [['bitdiscovery', 0], [null, 1]]) {
+  const vp = Object.assign({}, VIEWPORTS.se, ua ? { userAgent: ua } : {});
+  const { page } = await newPage(browser, vp); const sent = [];
+  await page.route(/posthog\.com/, r => { sent.push(1); r.fulfill({ status: 200, body: '{}' }); });
+  await page.goto(BASE, { waitUntil: 'load' }); await page.waitForFunction(() => window.__hml && window.__hml()); await settle(page, 2500);
+  check(ua ? 'analytics: a "bitdiscovery" scanner sends nothing (they were a quarter of build 32’s visitors)' : 'analytics: a real browser still sends its first-visit events', want ? sent.length > 0 : sent.length === 0, sent.length + ' sent');
+  await page.context().close(); }
+// with two crew the first game can't be lost, so it doesn't wait forever for a third hire after wave 2
+{ const { page } = await newPage(browser, VIEWPORTS.se);
+  await page.goto(BASE, { waitUntil: 'load' }); await page.waitForFunction(() => window.__hml && window.__hml() && window.__hml().waveActive, null, { timeout: 20000 });
+  await page.evaluate(() => { const g = window.__hml(); g.gold += 200; build(g, 3, 'nan'); });
+  await page.waitForFunction(() => { const g = window.__hml(); return g.wave >= 2 && !g.waveActive; }, null, { timeout: 120000 });
+  const t0 = Date.now(); await page.waitForFunction(() => window.__hml().wave >= 3, null, { timeout: 25000 }).catch(() => {});
+  const g = await page.evaluate(() => ({ wave: window.__hml().wave, towers: window.__hml().towers.filter(Boolean).length }));
+  check('first game: with two crew and no third hire, the boss wave starts by itself after a short wait (a player sat 20 s and left)', g.wave >= 3 && g.towers === 2 && Date.now() - t0 < 20000, JSON.stringify(g) + ' after ' + Math.round((Date.now() - t0) / 1000) + ' s');
+  await page.context().close(); }
+// level 2 for a newcomer: the coach points at the gate, then a pallet on the road monsters use, then keeps going between waves
+{ const { ctx, page } = await newPage(browser, VIEWPORTS.se);
+  const m = JSON.parse(fs.readFileSync(new URL('./fixtures/save-build30.json', import.meta.url))); m.settings.analytics = false; m.seenBuild = 99; m.wins = 1; m.runs = 1; m.tutDone = 1; m.toldDreamBtn = 1;
+  await ctx.addInitScript(s => { if (sessionStorage.getItem('x')) return; sessionStorage.setItem('x', 1); localStorage.clear(); localStorage.setItem('hml.meta.v3', s); }, JSON.stringify(m));
+  await page.goto(BASE, { waitUntil: 'load' }); await settle(page, 1300);
+  await page.evaluate(() => document.querySelector('.level[data-map="1"]').click()); await settle(page, 400);
+  await page.evaluate(() => document.getElementById('lvPlay').click()); await settle(page, 1500);
+  const coach = () => page.evaluate(() => document.getElementById('coach').hidden ? '' : document.querySelector('#coach b').textContent);
+  const c1 = await coach(); await settle(page, 4500); const c2 = await coach();
+  const pad = await page.evaluate(() => { const g = window.__hml(), c = document.getElementById('coach').getBoundingClientRect(), cv = document.querySelector('canvas').getBoundingClientRect(); const x = (c.left + c.width / 2 - cv.left) * W / cv.width; let best = -1, bd = 1e9; g.map.pads.forEach((p, i) => { const d = Math.abs(p[0] - x); if (d < bd) { bd = d; best = i; } }); return { short: g.map.P[1].pts ? null : null, i: best, x: Math.round(x) }; });
+  const onLong = await page.evaluate(i => { const g = window.__hml(), p = g.map.pads[i]; const near = P => { for (let d = 0; d < P.len; d += 8) { const q = posOn(P, d); if (Math.hypot(q.x - p[0], q.y - p[1]) < 95) return true; } return false; }; return near(g.map.P[0]); }, pad.i);
+  check('level 2: the coach says to leave the gate shut, then points at a pallet beside the road monsters take', /LEAVE THE GATE SHUT/.test(c1) && /Hire crew/.test(c2) && onLong, JSON.stringify([c1, c2, pad]));
+  await page.evaluate(() => { const g = window.__hml(); build(g, 4, 'chuck'); build(g, 5, 'nan'); startWave(g); });
+  await page.waitForFunction(() => { const g = window.__hml(); return g.wave >= 1 && !g.waveActive; }, null, { timeout: 90000 }); await settle(page, 1500);
+  const card = await page.$('#modalCard .dcard'); if (card) { await settle(page, 600); await card.click({ force: true }); await settle(page, 600); }
+  await page.evaluate(() => { window.__hml().gold = 400; }); await settle(page, 3500);
+  const c3 = await coach();
+  check('level 2: between waves the coach points at the next hire or upgrade instead of going quiet', /Hire more crew|upgrade/i.test(c3), c3);
+  // the gate says what tapping it did
+  await page.evaluate(() => { const g = window.__hml(), gt = g.map.gate; const r = document.querySelector('canvas').getBoundingClientRect(); window.__gt = { x: r.left + gt.x * r.width / W, y: r.top + gt.y * r.height / H }; });
+  const gt = await page.evaluate(() => window.__gt); await page.mouse.click(gt.x, gt.y); await settle(page, 400);
+  const t = await page.$$eval('.toast', e => e.map(x => x.textContent).join(' | '));
+  check('the paddock: tapping the gate says it now sends monsters the short way', /SHORT road/.test(t) && await page.evaluate(() => window.__hml().gate === 1), t);
+  check('no page errors on level 2 with the coach', page.errors.length === 0, page.errors[0]);
+  await ctx.close(); }
 await browser.close();
 console.log(results.every(Boolean) ? 'ALL PASS' : 'SOME FAILED');
 process.exit(results.every(Boolean) ? 0 : 1);
