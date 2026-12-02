@@ -29,7 +29,7 @@
 <meta name="apple-mobile-web-app-title" content="Hold My Loot">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%A4%3C/text%3E%3C/svg%3E">
-<meta name="hml-build" content="32">
+<meta name="hml-build" content="33">
 <script>
 /* ===== ANALYTICS (PostHog) =====
    Paste your PostHog *project* API key below (it starts with "phc_"; it is public and safe to ship).
@@ -53,7 +53,7 @@ window.HML_PORTAL = '';
 </script>
 <script>
 // Self-updating: fetch a fresh copy of this page and reload if it carries a newer build number.
-window.HML_BUILD = 32;
+window.HML_BUILD = 33;
 window.__checkUpdate = function () {
   if (window.HML_PORTAL) return Promise.resolve(0);
   return fetch(location.pathname + '?t=' + Date.now(), { cache: 'no-store' })
@@ -6332,6 +6332,7 @@ const R = (function () {
 
   // ---------- changelog ----------
   const CHANGELOG = [
+    { build: 33, title: 'Gary\u2019s Long Weekend', notes: ['New at 6 wins: Gary\u2019s Long Weekend. Six stops from Friday arvo to Monday, one pile of loot for the lot, and relics that combine.', 'Levels 2 and 3: the coach sticks around to show you where to hire and what to upgrade.', 'Heat only applies on levels you\u2019ve already won, and you can switch it off on the level screen.', 'The Laneways, Beer Garden, Fairy Ring Woods and Gary\u2019s Big Day each lost a nasty wave.'] },
     { build: 32, title: 'Head start', notes: ['Long Nap veterans can start at wave 11 or 21. Same waves as everyone, with the gold you\u2019d have earned.', 'Continue on a Long Nap now gives you this week\u2019s waves, not random ones.', 'The Paddock\u2019s first mozzie swarm is less of an ambush, and the first game can\u2019t be rushed into a loss.', 'Raids can\u2019t be sped up with Send early any more, Big Kev\u2019s Stampede reaches the road, and Odd Jobs only ask for crew you can use.'] },
     { build: 31, title: 'The big tidy-up', notes: ['Tap a crew member to choose who they aim at. ELITE crew can now work Overtime.', 'Opens fast, works with no signal, and your save keeps three copies.', 'The Laneways and Cliff Top Gusts are fairer. Nan is exactly as ridiculous as before.', 'Leaving mid-wave pauses the game. Press M to mute.'] },
     { build: 30, title: 'A snappier first game', notes: ['Brand-new players get a quick three-wave taster: two warm-ups, then Kevin the boss, at double speed.', 'The wave counter now tells you when the boss is next.'] },

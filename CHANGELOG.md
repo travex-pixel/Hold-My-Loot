@@ -282,3 +282,36 @@ Known bugs from DESIGN.md section 10 (checks in tests/knownbugs.mjs)
   His tier-4 damage over a wave goes up by about 2%.
 - Odd Jobs only ask for crew you can field: your own six, or anyone recommended on a level you can play. Jobs you
   already had for anyone else are swapped for new ones.
+
+## Build 33
+Gary's Long Weekend (new mode, unlocks at 6 wins)
+- Six stops from Friday arvo to the Monday public holiday, each five of a real level's waves with monsters tougher
+  at every stop. One pile of loot for the whole weekend (2 back between stops). Crew stay behind; half the unspent
+  gold comes along. After each stop pick one of three relics; relics last the weekend and eight pairs combine.
+  Further stops unlock more relics; a whole weekend unlocks the Golden Thong. Same route for everyone each week,
+  weekly best, its own board key, rewards per stop. Saves mid-stop and at the relic pick.
+- Tuned with a bot that plays whole weekends (tests/weekend-sim.mjs): a new crew gets about 1.6 stops in, a
+  mid-game crew about 3, a maxed crew about 4.2 with roughly four in ten seeing Monday.
+- Checked by an independent code review (7 bugs found and fixed before release, each now a test) and a veteran
+  playtest on phones and a laptop (12 findings, fixed).
+
+From build 32's real players
+- About a quarter of "visitors" were a site scanner; it no longer counts as a player.
+- The first game no longer waits forever for a third hire after wave 2: after 8 quiet seconds a mate turns up on
+  the guard pallet (a player sat 20 seconds there and left). Two crew alone could still lose; with the mate, 0 in
+  100 on every placement.
+- Levels 2 and 3: the coach keeps going (leave the gate shut, where to hire, what to upgrade, when to start). A
+  player who only follows the coach now wins The Paddock with nothing stolen; before, they lost on wave 5 or 6.
+- Tapping The Paddock's gate says what it did.
+
+Levels 4-10 (from a playtest as a newcomer)
+- Wave cliffs, bot losses before -> after (150 runs): Beer Garden wave 2 2.16 -> 0.83 (3 stars 57% -> 77%); The
+  Laneways wave 2 3.31 -> 0.90 and the level text says the left door skips the roundabout (3 stars 17% -> 55%);
+  Fairy Ring Woods wave 1 goblins later; Gary's Big Day wave 3 seagulls 6 -> 3 (2.59 -> 0.99, 3 stars 27% -> 44%).
+- Heat only applies on levels you've already won, and the level screen can switch it off.
+- The Laneways, Fairy Ring Woods and Gary's Big Day show their "NEW:" line before you play them.
+- A tap that lands the moment bonus cards pop up no longer picks one (most bonus cards in the playtest were picked
+  by taps meant for the board, cursed ones included).
+- Crew who just joined are in the next level's recommended crew. "Up next" and the crew screen list locked crew in
+  the order they join.
+- Bonus cards no longer undo relics: Sticky Fingers stacks, Gary Snores stacks with the Mozzie Coil.

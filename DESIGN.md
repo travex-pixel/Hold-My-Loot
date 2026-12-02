@@ -203,8 +203,11 @@ The Night Manager.
 
 Difficulty layers on top of a level:
 - Heat (unlocks at 5 wins): +1 per campaign win, -1 per loss, max 10. Each level: monsters +8% hp,
-  +1% speed, more trait monsters; rewards (rocks, Gary XP) +12%. Shown as 🔥N. Can be switched off
-  on the level screen. Testing: Heat 4 bites, Heat 8 beats most strong crews.
+  +1% speed, more trait monsters; rewards (rocks, Gary XP) +12%. Shown as 🔥N. Since build 33 it only applies
+  (and only moves) on levels the player has already won, so a first clear is always at the level's own
+  difficulty; the level screen's Heat row has a Turn off / Turn on button (`meta.heatOff`). Before build 33
+  nothing set heatOff and a newcomer on a winning streak met Heat 5 on level 10's first try.
+  Testing: Heat 4 bites, Heat 8 beats most strong crews.
 - Tiers (after a win): Hard = Hard+Speed modifiers, rewards x2. Nightmare = Hard+Speed+Boss Rush,
   hp x1.12 extra, rewards x2.5, +3 trait monsters per wave; unlocks after beating Hard.
   Nightmare-only outfits: Nightmare Dazza (1 win), Night Terror Nan (3), Nightmare Nap pyjamas (5),
@@ -302,6 +305,35 @@ time-out, if the boss reaches Gary, or if the pile is emptied. Score = damage de
 Measured scores: mid-game crews 13-21k, late crews 19-30k, so Gold needs a serious build. Weekly
 best stored locally; global board key is `raid-<boss>`.
 
+### Gary's Long Weekend (build 33)
+
+A roguelite run, unlocked at 6 wins (a locked teaser from 3). Six stops, Friday arvo to the Monday public
+holiday. Code: `WEEKEND`, `RELICS`, `RELIC_COMBOS`, `weekendRoute`, `weekendLeg`, `startWeekend`, `nextLeg`,
+`weekendProgress` in the simulation; `showWeekend`, `beginLeg`, `showLegDone`, `weekendOver` in the UI.
+- Route: the same for everyone each week (`weekKey` seed): two chapter-1 levels, two chapter-2, two chapter-3,
+  never Level 1, never twice. Sink, Scrap and the Eclipse finale are left out: in the bot runs they ended most
+  weekends whatever the crew.
+- A stop is five of its level's own waves (early, ~30%, ~55%, second-last, the boss wave). `G.waveNo` keeps the
+  level's wave numbers, because monster health grows with the wave number: without it a stop's last wave was up
+  to 40% weaker than the same wave in the campaign. Monsters are x1 / 1.4 / 1.8 / 2.3 / 2.9 / 3.6 by stop.
+- One pile for the weekend: it carries over, +2 between stops (up to the normal size; Spare Undies only last one
+  stop). Crew stay behind; half the unspent gold comes along. Carrying any of the crew's value snowballed (even
+  15% made most crews clear Monday), and carrying all the unspent gold did too (the boss wave's gold can't be
+  spent).
+- After each stop: one of three relics (`relicOffers`, seeded by week, stop and relics held). Relics last the
+  weekend; bonus cards last a stop. Eight pairs combine (Thongs + Zinc Cream = Beach Mode, and so on). Pool
+  Noodle and Mozzie Coil turn up once a player has reached Saturday, Servo Pie and Two-up Pennies once they've
+  reached Sunday, the Golden Thong after a whole weekend (`meta.weekend.bestLeg`).
+- Score = 10 a stop cleared + waves cleared into the next (1-54, or 60 for the whole weekend). Shown as the
+  day and the wave reached, as the HUD shows it. Weekly best kept for the current week only. Pays 25 rocks a stop
+  (+100 for the weekend), a shard a stop (+5), plus the usual loot, boss, XP and Gary XP. Not a campaign win
+  (`meta.wins` untouched), so it can't unlock crew or levels. Global board key `weekend` (server rule in
+  supabase/leaderboard.sql: valid scores only, 12 game seconds a wave).
+- Saves mid-stop and at the relic pick (`between`); Continue and the Weekend tile both go back to it.
+- Tuned with `node tests/weekend-sim.mjs` (the balance bot playing whole weekends; `--check` asserts the bands):
+  new crew (6 wins, low skills) ~1.6 stops, mid-game ~3, maxed ~4.2 with ~40% clearing Monday. The route
+  matters: Smoko and the Long Paddock at stop 4 are where mid crews usually stop.
+
 ## 9. Deliberately unfinished (switched off, config at the top of index.html)
 
 - `HML_SUPPORT = { url: '', codeHash: '' }`. Ko-fi / Buy Me a Coffee link and the SHA-256 of a secret word
@@ -352,9 +384,8 @@ best stored locally; global board key is `raid-<boss>`.
 
 ## 11. Ideas discussed but not built, in priority order
 
-1. The Gauntlet, "Gary's Long Weekend": a roguelite run across 6-8 maps with relics that combine,
-   permadeath, permanent unlocks and its own board. Biggest late-game retention lever; reuses maps,
-   cards, trinkets and the weekly seed. One big update plus a tuning pass.
+1. Built in build 33 as Gary's Long Weekend (section 8). Not yet: a crew picker for the weekend (each stop uses
+   that level's recommended or custom crew), and relics tied to particular crew.
 2. Chapter 4. Only after Chapters 2-3 have real human data; both chapters were walls for average
    players until build 18 and are still only bot-tuned.
 3. Collection sets: group loot into sets (Gary's Starter Kit, Boss Trophies, The Bogan Formal);
@@ -422,6 +453,26 @@ Done fresh from build 30; see CHANGELOG for the list. What matters for later wor
   include link-preview crawlers (they load the page and fire the tutorial events with no input); count build-30
   players as people who placed a crew member or stayed over 30 s. The success rule for build 31 is written down in
   `review/build-31-success-criteria.md`.
+
+## 12b. Build 33
+
+From build 32's real players (PostHog, 20 Nov - 30 Nov): 22 visitors were ~10 scanners and bots (six with the
+user agent "bitdiscovery"), 3 returning players and ~8 newcomers. Where newcomers stopped: right after wave 2 of
+the first game (the game waited for a third hire; one sat 20 s and left), on the first-win results, and on Level
+2's empty board.
+- Analytics skip user agents that don't start "Mozilla/" (scanners).
+- First game: when it's waiting for the third hire and the player does nothing for 8 s (no sheet open), a mate
+  turns up on the guard pallet (`graceWaited`, `G.freeGuard`). Two crew alone could still lose the boss wave
+  (56/100 on one pallet); with the mate it's 0/100 on every placement.
+- Levels 2-3 (until 3 wins), `earlyCoach()`: points at the gate on The Paddock (leave it shut), at pallets beside
+  the road monsters actually use (`bestPads`, gate-aware), a crew card not yet hired, Start, and between waves
+  the next hire (up to five), the best upgrade, Close. A coach-only player now wins The Paddock 12/12.
+- The gate says what tapping it did.
+- Levels 4-10 from a newcomer playtest: wave cliffs softened (Beer Garden w2, The Laneways w2 and its left door
+  explained, Fairy Ring Woods w1, Gary's Big Day w3; numbers in CHANGELOG), Heat as above, chapter-1 "NEW:" lines,
+  bonus-card taps in the first 350 ms ignored, newly joined crew recommended for the next level, crew lists in
+  unlock order.
+- Tests: `knownbugs` and `newplayer` gained the above; `weekend` (sim + browser) and `weekend-sim` (bands) are new.
 
 ## 13. Release check (run before every upload)
 
