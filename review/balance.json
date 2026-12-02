@@ -1,7 +1,7 @@
 {
- "when": "2026-11-06T17:34:38.278Z",
- "build": "31",
- "runs": 30,
+ "when": "2026-12-02T15:19:52.993Z",
+ "build": "32",
+ "runs": 60,
  "configs": [
   {
    "id": "normal",
@@ -90,7 +90,7 @@
    "level": 1,
    "name": "Gary's First Nap",
    "normal": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
     "avgStars": 3,
     "avgLossWave": 0,
@@ -110,7 +110,7 @@
     "avgPile": 12.1
    },
    "nonan": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
     "avgStars": 3,
     "avgLossWave": 0,
@@ -118,7 +118,7 @@
     "lostPerWave": [
      0,
      0,
-     0,
+     0.03,
      0,
      0,
      0,
@@ -127,59 +127,59 @@
      0,
      0
     ],
-    "avgPile": 12.3
+    "avgPile": 11.7
    },
    "hard": {
-    "n": 30,
-    "winRate": 0.967,
-    "avgStars": 2.67,
+    "n": 60,
+    "winRate": 0.983,
+    "avgStars": 2.8,
     "avgLossWave": 3,
-    "earlyLoss": 0.033,
+    "earlyLoss": 0.017,
     "lostPerWave": [
-     0.07,
-     1.1,
+     0.03,
+     0.97,
      0.13,
      0,
-     0.13,
+     0,
      0,
      0,
      0,
      0,
      0
     ],
-    "avgPile": 10.3
+    "avgPile": 10.8
    },
    "hard-nonan": {
-    "n": 30,
-    "winRate": 0.933,
-    "avgStars": 2.33,
-    "avgLossWave": 4,
+    "n": 60,
+    "winRate": 0.917,
+    "avgStars": 2.15,
+    "avgLossWave": 4.8,
     "earlyLoss": 0,
     "lostPerWave": [
-     0.17,
-     1.17,
-     1.07,
-     0.67,
+     0.08,
+     1.15,
+     1.6,
+     0.83,
      0,
      0,
      0,
-     0,
+     0.08,
      0,
      0
     ],
     "avgPile": 8.6
    },
    "nightmare": {
-    "n": 30,
+    "n": 60,
     "winRate": 0.533,
-    "avgStars": 0.77,
+    "avgStars": 0.9,
     "avgLossWave": 3.1,
     "earlyLoss": 0.433,
     "lostPerWave": [
-     0.5,
-     1.5,
-     6.03,
-     0.07,
+     0.42,
+     1.57,
+     5.88,
+     0.15,
      0.03,
      0,
      0,
@@ -187,17 +187,17 @@
      0,
      0
     ],
-    "avgPile": 3.1
+    "avgPile": 3.5
    },
    "m-hard": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.97,
+    "avgStars": 2.93,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
-     0.23,
+     0.4,
      0,
      0,
      0,
@@ -207,17 +207,17 @@
      0,
      0
     ],
-    "avgPile": 11.3
+    "avgPile": 12
    },
    "m-speed": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.97,
+    "avgStars": 2.98,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
-     0.17,
+     0.08,
      0,
      0,
      0,
@@ -227,10 +227,10 @@
      0,
      0
     ],
-    "avgPile": 12.2
+    "avgPile": 12
    },
    "m-nomercy": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
     "avgStars": 3,
     "avgLossWave": 0,
@@ -250,7 +250,7 @@
     "avgPile": 5.1
    },
    "m-chaos": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
     "avgStars": 3,
     "avgLossWave": 0,
@@ -258,10 +258,10 @@
     "lostPerWave": [
      0,
      0,
-     0.03,
-     0.03,
      0.07,
-     0.07,
+     0.02,
+     0.02,
+     0,
      0,
      0,
      0,
@@ -270,7 +270,7 @@
     "avgPile": 12.2
    },
    "m-bossrush": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
     "avgStars": 3,
     "avgLossWave": 0,
@@ -278,7 +278,7 @@
     "lostPerWave": [
      0,
      0,
-     0,
+     0.02,
      0,
      0,
      0,
@@ -287,183 +287,43 @@
      0,
      0
     ],
-    "avgPile": 11.7
+    "avgPile": 11.9
    }
   },
   {
    "level": 2,
    "name": "The Paddock",
    "normal": {
-    "n": 30,
-    "winRate": 0.967,
-    "avgStars": 2.57,
-    "avgLossWave": 5,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     1.77,
-     0,
-     0.2,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 9.2
-   },
-   "nonan": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.87,
+    "avgStars": 2.95,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
-     0.1,
-     0.57,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 10.3
-   },
-   "hard": {
-    "n": 30,
-    "winRate": 0.333,
-    "avgStars": 0.5,
-    "avgLossWave": 3.4,
-    "earlyLoss": 0.5,
-    "lostPerWave": [
-     0.2,
-     1.67,
-     6.7,
-     0.13,
-     0.37,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 1.7
-   },
-   "hard-nonan": {
-    "n": 30,
-    "winRate": 0.233,
-    "avgStars": 0.47,
-    "avgLossWave": 2.8,
-    "earlyLoss": 0.767,
-    "lostPerWave": [
-     1.53,
-     3.9,
-     3.23,
-     0,
-     0,
-     0,
+     0.07,
+     0.28,
      0,
      0.03,
      0,
-     0
-    ],
-    "avgPile": 1.8
-   },
-   "nightmare": {
-    "n": 30,
-    "winRate": 0.033,
-    "avgStars": 0.03,
-    "avgLossWave": 3.1,
-    "earlyLoss": 0.933,
-    "lostPerWave": [
-     0.87,
-     2.4,
-     6.93,
-     0,
-     0.07,
-     0,
      0,
      0,
      0,
      0
     ],
-    "avgPile": 0.2
+    "avgPile": 11.1
    },
-   "m-hard": {
-    "n": 30,
-    "winRate": 0.667,
-    "avgStars": 1.43,
-    "avgLossWave": 3.4,
-    "earlyLoss": 0.267,
-    "lostPerWave": [
-     0,
-     0.97,
-     4.4,
-     0.07,
-     0.73,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 5.5
-   },
-   "m-speed": {
-    "n": 30,
-    "winRate": 0.967,
-    "avgStars": 2.4,
-    "avgLossWave": 3,
-    "earlyLoss": 0.033,
-    "lostPerWave": [
-     0,
-     0.13,
-     1.97,
-     0,
-     0.33,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 8.8
-   },
-   "m-nomercy": {
-    "n": 30,
-    "winRate": 0.8,
-    "avgStars": 2.13,
-    "avgLossWave": 3,
-    "earlyLoss": 0.2,
-    "lostPerWave": [
-     0,
-     0,
-     1.1,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 3
-   },
-   "m-chaos": {
-    "n": 30,
+   "nonan": {
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.9,
+    "avgStars": 2.97,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
-     0.17,
-     0.1,
-     0.3,
-     0.07,
+     0,
+     0.25,
+     0.12,
+     0,
      0,
      0,
      0,
@@ -473,17 +333,137 @@
     ],
     "avgPile": 11.1
    },
-   "m-bossrush": {
-    "n": 30,
-    "winRate": 0.7,
-    "avgStars": 1.5,
-    "avgLossWave": 3,
-    "earlyLoss": 0.3,
+   "hard": {
+    "n": 60,
+    "winRate": 0.633,
+    "avgStars": 1.33,
+    "avgLossWave": 3.6,
+    "earlyLoss": 0.2,
+    "lostPerWave": [
+     0.2,
+     1.92,
+     3.05,
+     0.47,
+     0.92,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 4.7
+   },
+   "hard-nonan": {
+    "n": 60,
+    "winRate": 0.283,
+    "avgStars": 0.47,
+    "avgLossWave": 3.2,
+    "earlyLoss": 0.633,
+    "lostPerWave": [
+     1.5,
+     3.98,
+     3.32,
+     0.1,
+     0.15,
+     0.08,
+     0,
+     0.1,
+     0,
+     0
+    ],
+    "avgPile": 1.6
+   },
+   "nightmare": {
+    "n": 60,
+    "winRate": 0.1,
+    "avgStars": 0.18,
+    "avgLossWave": 3.1,
+    "earlyLoss": 0.85,
+    "lostPerWave": [
+     0.78,
+     2.2,
+     7.08,
+     0.1,
+     0.13,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 0.8
+   },
+   "m-hard": {
+    "n": 60,
+    "winRate": 0.95,
+    "avgStars": 2.48,
+    "avgLossWave": 3.3,
+    "earlyLoss": 0.033,
+    "lostPerWave": [
+     0.03,
+     0.65,
+     1.2,
+     0.2,
+     0.08,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 9.3
+   },
+   "m-speed": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.8,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
     "lostPerWave": [
      0,
+     0.25,
+     0.72,
      0,
-     5.83,
+     0.15,
      0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 10.6
+   },
+   "m-nomercy": {
+    "n": 60,
+    "winRate": 0.95,
+    "avgStars": 2.75,
+    "avgLossWave": 3.7,
+    "earlyLoss": 0.033,
+    "lostPerWave": [
+     0,
+     0.07,
+     0.25,
+     0,
+     0.03,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 4.2
+   },
+   "m-chaos": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.9,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0.28,
+     0.12,
+     0.13,
+     0.05,
      0,
      0,
      0,
@@ -491,21 +471,41 @@
      0,
      0
     ],
-    "avgPile": 5.7
+    "avgPile": 11.4
+   },
+   "m-bossrush": {
+    "n": 60,
+    "winRate": 0.85,
+    "avgStars": 1.68,
+    "avgLossWave": 3,
+    "earlyLoss": 0.15,
+    "lostPerWave": [
+     0,
+     0.07,
+     5.33,
+     0,
+     0.07,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 6.3
    }
   },
   {
    "level": 3,
    "name": "Puddle Crossing",
    "normal": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.93,
+    "avgStars": 2.9,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
-     0.57,
+     0.53,
      0,
      0,
      0,
@@ -515,78 +515,78 @@
      0,
      0
     ],
-    "avgPile": 11.6
+    "avgPile": 11.9
    },
    "nonan": {
-    "n": 30,
+    "n": 60,
     "winRate": 0.967,
-    "avgStars": 2.43,
-    "avgLossWave": 2,
-    "earlyLoss": 0.033,
+    "avgStars": 2.63,
+    "avgLossWave": 4,
+    "earlyLoss": 0.017,
     "lostPerWave": [
-     0.3,
-     1.6,
-     0.07,
-     0.37,
+     0.22,
+     1.37,
      0,
-     0.3,
+     0.22,
+     0,
+     0.2,
      0,
      0,
      0,
      0
     ],
-    "avgPile": 9
+    "avgPile": 9.8
    },
    "hard": {
-    "n": 30,
-    "winRate": 0.667,
-    "avgStars": 1.03,
-    "avgLossWave": 4.9,
+    "n": 60,
+    "winRate": 0.5,
+    "avgStars": 0.82,
+    "avgLossWave": 5.1,
     "earlyLoss": 0.1,
     "lostPerWave": [
-     0.07,
-     4.53,
-     0.27,
-     0.77,
-     0.23,
-     2.13,
+     0.08,
+     4.55,
+     0.53,
+     0.83,
+     0.22,
+     2.3,
      0,
-     0,
+     0.25,
      0,
      0
     ],
-    "avgPile": 4.3
+    "avgPile": 2.9
    },
    "hard-nonan": {
-    "n": 30,
-    "winRate": 0.1,
-    "avgStars": 0.13,
-    "avgLossWave": 2.9,
-    "earlyLoss": 0.733,
+    "n": 60,
+    "winRate": 0.117,
+    "avgStars": 0.2,
+    "avgLossWave": 2.8,
+    "earlyLoss": 0.75,
     "lostPerWave": [
-     2,
-     6.03,
-     1.27,
+     2.05,
+     6.02,
+     1.05,
      0.47,
+     0.03,
+     0.4,
      0,
-     0.43,
-     0,
-     0,
+     0.08,
      0,
      0
     ],
-    "avgPile": 0.2
+    "avgPile": 0.6
    },
    "nightmare": {
-    "n": 30,
+    "n": 60,
     "winRate": 0,
     "avgStars": 0,
     "avgLossWave": 2.9,
     "earlyLoss": 1,
     "lostPerWave": [
-     0.57,
-     4.87,
-     4.97,
+     0.5,
+     5.17,
+     4.77,
      0,
      0,
      0,
@@ -598,54 +598,54 @@
     "avgPile": 0
    },
    "m-hard": {
-    "n": 30,
-    "winRate": 0.8,
-    "avgStars": 1.7,
-    "avgLossWave": 5.7,
-    "earlyLoss": 0,
+    "n": 60,
+    "winRate": 0.883,
+    "avgStars": 1.8,
+    "avgLossWave": 4.6,
+    "earlyLoss": 0.017,
     "lostPerWave": [
      0,
-     3,
-     0.03,
-     0.6,
-     0.3,
-     1.53,
+     3.3,
+     0.07,
+     0.43,
+     0.08,
+     0.98,
      0,
      0,
      0,
      0
     ],
-    "avgPile": 6.1
+    "avgPile": 6.6
    },
    "m-speed": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.47,
-    "avgLossWave": 0,
+    "n": 60,
+    "winRate": 0.983,
+    "avgStars": 2.6,
+    "avgLossWave": 4,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
-     1.63,
+     1.52,
+     0.02,
+     0.05,
      0,
-     0.1,
-     0,
-     0.53,
+     0.37,
      0,
      0,
      0,
      0
     ],
-    "avgPile": 9.5
+    "avgPile": 9.6
    },
    "m-nomercy": {
-    "n": 30,
-    "winRate": 0.967,
+    "n": 60,
+    "winRate": 0.95,
     "avgStars": 2.7,
     "avgLossWave": 2,
-    "earlyLoss": 0.033,
+    "earlyLoss": 0.05,
     "lostPerWave": [
      0,
-     0.47,
+     0.45,
      0,
      0,
      0,
@@ -655,38 +655,38 @@
      0,
      0
     ],
-    "avgPile": 4.6
+    "avgPile": 4.9
    },
    "m-chaos": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.7,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
+    "n": 60,
+    "winRate": 0.983,
+    "avgStars": 2.77,
+    "avgLossWave": 3,
+    "earlyLoss": 0.017,
     "lostPerWave": [
-     0.4,
+     0.27,
+     0,
+     0.93,
+     0.08,
      0.07,
-     0.73,
-     0.43,
      0,
-     0.03,
-     0,
+     0.02,
      0,
      0,
      0
     ],
-    "avgPile": 10.1
+    "avgPile": 10.4
    },
    "m-bossrush": {
-    "n": 30,
-    "winRate": 0.233,
-    "avgStars": 0.6,
+    "n": 60,
+    "winRate": 0.25,
+    "avgStars": 0.67,
     "avgLossWave": 3,
-    "earlyLoss": 0.767,
+    "earlyLoss": 0.75,
     "lostPerWave": [
      0,
-     0.57,
-     8.03,
+     0.53,
+     7.63,
      0,
      0,
      0,
@@ -695,22 +695,22 @@
      0,
      0
     ],
-    "avgPile": 2.5
+    "avgPile": 2.8
    }
   },
   {
    "level": 4,
    "name": "Campfire Corner",
    "normal": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.97,
+    "avgStars": 2.98,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     0.1,
+     0.08,
      0,
      0.07,
      0,
@@ -722,135 +722,135 @@
     "avgPile": 11.5
    },
    "nonan": {
-    "n": 30,
-    "winRate": 0.867,
-    "avgStars": 0.97,
+    "n": 60,
+    "winRate": 0.8,
+    "avgStars": 0.95,
     "avgLossWave": 8,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     1.63,
+     1.6,
      0,
-     2.27,
+     2.4,
      0,
      0,
      5,
      0,
      0
     ],
-    "avgPile": 3.1
+    "avgPile": 3
    },
    "hard": {
-    "n": 30,
+    "n": 60,
     "winRate": 0.8,
     "avgStars": 1.53,
-    "avgLossWave": 8,
-    "earlyLoss": 0,
+    "avgLossWave": 7.5,
+    "earlyLoss": 0.017,
     "lostPerWave": [
-     0.53,
-     1.23,
-     0.73,
+     0.55,
+     1.15,
+     0.8,
      0,
-     1.53,
+     1.23,
      0,
      0,
      2.83,
      0,
      0
     ],
-    "avgPile": 5
+    "avgPile": 5.4
    },
    "hard-nonan": {
-    "n": 30,
-    "winRate": 0.433,
-    "avgStars": 0.47,
-    "avgLossWave": 7.5,
-    "earlyLoss": 0,
+    "n": 60,
+    "winRate": 0.317,
+    "avgStars": 0.33,
+    "avgLossWave": 7.4,
+    "earlyLoss": 0.017,
     "lostPerWave": [
+     0.07,
+     0.5,
+     2.53,
      0,
-     0.17,
-     2.43,
-     0,
-     3.73,
+     3.55,
      0,
      0,
-     4.5,
+     4.33,
      0,
      0
     ],
-    "avgPile": 1.3
+    "avgPile": 0.9
    },
    "nightmare": {
-    "n": 30,
-    "winRate": 0.667,
+    "n": 60,
+    "winRate": 0.617,
     "avgStars": 1,
-    "avgLossWave": 5.9,
-    "earlyLoss": 0.133,
+    "avgLossWave": 5.1,
+    "earlyLoss": 0.2,
     "lostPerWave": [
-     0.53,
-     2.37,
-     1.63,
-     0.03,
-     0.7,
+     0.98,
+     2.33,
+     1.62,
+     0.02,
+     0.48,
      0,
      0,
-     3.5,
+     3.08,
      0,
      0
     ],
-    "avgPile": 3.4
+    "avgPile": 3.5
    },
    "m-hard": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.43,
+    "avgStars": 2.48,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
-     0.27,
+     0.13,
      0,
-     0.33,
+     0.3,
      0,
-     0.43,
+     0.55,
      0,
      0,
-     1.67,
+     1.5,
      0,
      0
     ],
     "avgPile": 9.3
    },
    "m-speed": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.9,
+    "avgStars": 2.88,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     0.17,
+     0.2,
      0,
-     0.3,
+     0.38,
      0,
      0,
-     0.5,
+     0.33,
      0,
      0
     ],
     "avgPile": 10.9
    },
    "m-nomercy": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.93,
+    "avgStars": 2.95,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     0.1,
+     0.08,
      0,
      0.07,
      0,
@@ -862,60 +862,60 @@
     "avgPile": 4.5
    },
    "m-chaos": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.77,
+    "avgStars": 2.73,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     0.1,
-     0.07,
+     0.08,
+     0.03,
+     0.08,
      0,
      0,
-     0,
-     1.2,
+     1.23,
      0,
      0
     ],
-    "avgPile": 10.8
+    "avgPile": 10.3
    },
    "m-bossrush": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 3,
+    "avgStars": 2.98,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     0.1,
+     0.08,
      0,
-     0.07,
+     0.03,
      0,
      0,
-     0,
+     0.08,
      0,
      0
     ],
-    "avgPile": 11.6
+    "avgPile": 11.5
    }
   },
   {
    "level": 5,
    "name": "The Beer Garden",
    "normal": {
-    "n": 30,
+    "n": 60,
     "winRate": 0.9,
-    "avgStars": 2.27,
+    "avgStars": 2.18,
     "avgLossWave": 4,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
-     2.2,
+     2.47,
      0,
-     1.1,
+     1.08,
      0,
      0,
      0,
@@ -923,19 +923,407 @@
      0,
      0
     ],
-    "avgPile": 8.3
+    "avgPile": 8.1
    },
    "nonan": {
-    "n": 30,
-    "winRate": 0.9,
-    "avgStars": 2.57,
-    "avgLossWave": 3.3,
-    "earlyLoss": 0.033,
+    "n": 60,
+    "winRate": 0.883,
+    "avgStars": 2.45,
+    "avgLossWave": 2.9,
+    "earlyLoss": 0.067,
     "lostPerWave": [
-     0.27,
-     1.2,
+     0.18,
+     1.75,
+     0.05,
+     0.28,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 9.2
+   },
+   "hard": {
+    "n": 60,
+    "winRate": 0.017,
+    "avgStars": 0.03,
+    "avgLossWave": 2.2,
+    "earlyLoss": 0.9,
+    "lostPerWave": [
+     2.45,
+     7.5,
+     0.17,
+     0.18,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 0.1
+   },
+   "hard-nonan": {
+    "n": 60,
+    "winRate": 0.017,
+    "avgStars": 0.02,
+    "avgLossWave": 2,
+    "earlyLoss": 0.983,
+    "lostPerWave": [
+     5.22,
+     4.88,
+     0,
      0.1,
-     0.27,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 0
+   },
+   "nightmare": {
+    "n": 60,
+    "winRate": 0,
+    "avgStars": 0,
+    "avgLossWave": 2,
+    "earlyLoss": 1,
+    "lostPerWave": [
+     3.33,
+     7.02,
+     0.1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 0
+   },
+   "m-hard": {
+    "n": 60,
+    "winRate": 0.267,
+    "avgStars": 0.4,
+    "avgLossWave": 2.7,
+    "earlyLoss": 0.517,
+    "lostPerWave": [
+     1.18,
+     6.88,
+     0.3,
+     0.93,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 1.6
+   },
+   "m-speed": {
+    "n": 60,
+    "winRate": 0.7,
+    "avgStars": 1.47,
+    "avgLossWave": 3.4,
+    "earlyLoss": 0.1,
+    "lostPerWave": [
+     0,
+     3.95,
+     0.23,
+     1.7,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 5.5
+   },
+   "m-nomercy": {
+    "n": 60,
+    "winRate": 0.55,
+    "avgStars": 1.43,
+    "avgLossWave": 2.2,
+    "earlyLoss": 0.4,
+    "lostPerWave": [
+     0,
+     1.72,
+     0,
+     0.13,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 2.2
+   },
+   "m-chaos": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.95,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0.02,
+     0.03,
+     0.2,
+     0.13,
+     0.1,
+     0.05,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 11
+   },
+   "m-bossrush": {
+    "n": 60,
+    "winRate": 0.717,
+    "avgStars": 1.58,
+    "avgLossWave": 3.2,
+    "earlyLoss": 0.233,
+    "lostPerWave": [
+     0,
+     2.47,
+     3.32,
+     0.17,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 6
+   }
+  },
+  {
+   "level": 6,
+   "name": "The Laneways",
+   "normal": {
+    "n": 60,
+    "winRate": 0.917,
+    "avgStars": 1.83,
+    "avgLossWave": 4.4,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     2.98,
+     0,
+     1.4,
+     0.58,
+     0.1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 6.6
+   },
+   "nonan": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.42,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     1.73,
+     0,
+     0.03,
+     0.98,
+     0.1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 8.4
+   },
+   "hard": {
+    "n": 60,
+    "winRate": 0.1,
+    "avgStars": 0.12,
+    "avgLossWave": 4.4,
+    "earlyLoss": 0.017,
+    "lostPerWave": [
+     0.03,
+     5.9,
+     0.12,
+     3.75,
+     0.52,
+     0.23,
+     0,
+     0.03,
+     0,
+     0
+    ],
+    "avgPile": 0.2
+   },
+   "hard-nonan": {
+    "n": 60,
+    "winRate": 0.267,
+    "avgStars": 0.35,
+    "avgLossWave": 4.7,
+    "earlyLoss": 0.083,
+    "lostPerWave": [
+     0.42,
+     5.07,
+     0.07,
+     1.52,
+     2.35,
+     0.28,
+     0,
+     0.08,
+     0,
+     0
+    ],
+    "avgPile": 1.1
+   },
+   "nightmare": {
+    "n": 60,
+    "winRate": 0.2,
+    "avgStars": 0.3,
+    "avgLossWave": 3,
+    "earlyLoss": 0.783,
+    "lostPerWave": [
+     0.15,
+     5.83,
+     3.4,
+     0.07,
+     0.17,
+     0.07,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 0.9
+   },
+   "m-hard": {
+    "n": 60,
+    "winRate": 0.433,
+    "avgStars": 0.62,
+    "avgLossWave": 4.3,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     4.92,
+     0,
+     3.15,
+     0.95,
+     0.22,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 2.2
+   },
+   "m-speed": {
+    "n": 60,
+    "winRate": 0.467,
+    "avgStars": 0.83,
+    "avgLossWave": 4.4,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     4.53,
+     0,
+     2.85,
+     0.82,
+     0.18,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 2.7
+   },
+   "m-nomercy": {
+    "n": 60,
+    "winRate": 0.25,
+    "avgStars": 0.57,
+    "avgLossWave": 2.5,
+    "earlyLoss": 0.583,
+    "lostPerWave": [
+     0,
+     2.43,
+     0,
+     0.38,
+     0.07,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 0.9
+   },
+   "m-chaos": {
+    "n": 60,
+    "winRate": 0.95,
+    "avgStars": 2.17,
+    "avgLossWave": 4.7,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     1.02,
+     0.9,
+     1.03,
+     0.42,
+     0.32,
+     0.07,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 8
+   },
+   "m-bossrush": {
+    "n": 60,
+    "winRate": 0.767,
+    "avgStars": 1.9,
+    "avgLossWave": 3,
+    "earlyLoss": 0.233,
+    "lostPerWave": [
+     0,
+     2.98,
+     1.63,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 7
+   }
+  },
+  {
+   "level": 7,
+   "name": "Fairy Ring Woods",
+   "normal": {
+    "n": 60,
+    "winRate": 0.983,
+    "avgStars": 2.48,
+    "avgLossWave": 3,
+    "earlyLoss": 0.017,
+    "lostPerWave": [
+     1.4,
+     0,
+     0.93,
+     0,
      0,
      0,
      0,
@@ -945,17 +1333,77 @@
     ],
     "avgPile": 9.5
    },
-   "hard": {
-    "n": 30,
-    "winRate": 0.033,
-    "avgStars": 0.07,
-    "avgLossWave": 2.4,
-    "earlyLoss": 0.833,
+   "nonan": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.72,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
     "lostPerWave": [
-     2.27,
-     7.43,
-     0.3,
-     0.2,
+     0.55,
+     0,
+     0.88,
+     0,
+     0,
+     0.15,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 10.3
+   },
+   "hard": {
+    "n": 60,
+    "winRate": 0.25,
+    "avgStars": 0.37,
+    "avgLossWave": 2.2,
+    "earlyLoss": 0.717,
+    "lostPerWave": [
+     7.37,
+     0.45,
+     1.3,
+     0.1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 1.2
+   },
+   "hard-nonan": {
+    "n": 60,
+    "winRate": 0.567,
+    "avgStars": 0.65,
+    "avgLossWave": 2.9,
+    "earlyLoss": 0.417,
+    "lostPerWave": [
+     5.5,
+     0.17,
+     3.22,
+     0,
+     0,
+     0.32,
+     0,
+     0.05,
+     0,
+     0
+    ],
+    "avgPile": 2.2
+   },
+   "nightmare": {
+    "n": 60,
+    "winRate": 0.017,
+    "avgStars": 0.03,
+    "avgLossWave": 1.6,
+    "earlyLoss": 0.983,
+    "lostPerWave": [
+     9.13,
+     0.28,
+     0.6,
+     0,
      0,
      0,
      0,
@@ -965,163 +1413,19 @@
     ],
     "avgPile": 0.2
    },
-   "hard-nonan": {
-    "n": 30,
-    "winRate": 0,
-    "avgStars": 0,
-    "avgLossWave": 2,
-    "earlyLoss": 1,
-    "lostPerWave": [
-     5.67,
-     4.5,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 0
-   },
-   "nightmare": {
-    "n": 30,
-    "winRate": 0,
-    "avgStars": 0,
-    "avgLossWave": 2,
-    "earlyLoss": 1,
-    "lostPerWave": [
-     3.33,
-     6.87,
-     0.07,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 0
-   },
    "m-hard": {
-    "n": 30,
-    "winRate": 0.233,
-    "avgStars": 0.33,
-    "avgLossWave": 2.8,
-    "earlyLoss": 0.5,
+    "n": 60,
+    "winRate": 0.85,
+    "avgStars": 1.77,
+    "avgLossWave": 3.2,
+    "earlyLoss": 0.117,
     "lostPerWave": [
-     1.37,
-     6.93,
-     0.4,
-     0.97,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 1.2
-   },
-   "m-speed": {
-    "n": 30,
-    "winRate": 0.767,
-    "avgStars": 1.6,
-    "avgLossWave": 3.7,
-    "earlyLoss": 0.067,
-    "lostPerWave": [
-     0,
-     3.4,
-     0.37,
-     1.77,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 6.1
-   },
-   "m-nomercy": {
-    "n": 30,
-    "winRate": 0.6,
-    "avgStars": 1.63,
-    "avgLossWave": 2.5,
-    "earlyLoss": 0.3,
-    "lostPerWave": [
-     0,
-     1.33,
-     0,
-     0.27,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 2.4
-   },
-   "m-chaos": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 3,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0.03,
-     0,
-     0.07,
-     0.1,
-     0,
-     0.1,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 11.2
-   },
-   "m-bossrush": {
-    "n": 30,
-    "winRate": 0.733,
-    "avgStars": 1.67,
-    "avgLossWave": 3.3,
-    "earlyLoss": 0.2,
-    "lostPerWave": [
-     0,
-     2.2,
      2.9,
+     0.13,
+     1.92,
      0.17,
      0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 6.3
-   }
-  },
-  {
-   "level": 6,
-   "name": "The Laneways",
-   "normal": {
-    "n": 30,
-    "winRate": 0.967,
-    "avgStars": 1.83,
-    "avgLossWave": 5,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     2.83,
-     0,
-     1.4,
-     0.63,
-     0.2,
+     0.02,
      0,
      0,
      0,
@@ -1129,119 +1433,39 @@
     ],
     "avgPile": 6.5
    },
-   "nonan": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.43,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     1.8,
-     0,
-     0.03,
-     0.93,
-     0.2,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 8.3
-   },
-   "hard": {
-    "n": 30,
-    "winRate": 0.067,
-    "avgStars": 0.07,
-    "avgLossWave": 4.4,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     5.93,
-     0,
-     4,
-     0.43,
-     0.27,
-     0,
-     0.03,
-     0,
-     0
-    ],
-    "avgPile": 0.1
-   },
-   "hard-nonan": {
-    "n": 30,
-    "winRate": 0.233,
-    "avgStars": 0.3,
-    "avgLossWave": 5,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0.03,
-     5.07,
-     0,
-     1.77,
-     2.7,
-     0.3,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 1
-   },
-   "nightmare": {
-    "n": 30,
-    "winRate": 0.1,
-    "avgStars": 0.13,
-    "avgLossWave": 3.1,
-    "earlyLoss": 0.867,
-    "lostPerWave": [
-     0.3,
-     6.07,
-     3.6,
-     0,
-     0.07,
-     0.1,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 0.4
-   },
-   "m-hard": {
-    "n": 30,
-    "winRate": 0.467,
-    "avgStars": 0.7,
-    "avgLossWave": 4.4,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     5,
-     0,
-     3,
-     1.1,
-     0.13,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 2.4
-   },
    "m-speed": {
-    "n": 30,
-    "winRate": 0.467,
-    "avgStars": 0.87,
-    "avgLossWave": 4.2,
-    "earlyLoss": 0,
+    "n": 60,
+    "winRate": 0.95,
+    "avgStars": 2.08,
+    "avgLossWave": 3,
+    "earlyLoss": 0.05,
     "lostPerWave": [
+     2.93,
      0,
-     4.5,
+     1.2,
      0,
-     3.1,
-     0.6,
-     0.13,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 7.5
+   },
+   "m-nomercy": {
+    "n": 60,
+    "winRate": 0.65,
+    "avgStars": 1.72,
+    "avgLossWave": 1.8,
+    "earlyLoss": 0.35,
+    "lostPerWave": [
+     1.27,
+     0,
+     0.35,
+     0,
+     0,
+     0,
      0,
      0,
      0,
@@ -1249,56 +1473,36 @@
     ],
     "avgPile": 2.8
    },
-   "m-nomercy": {
-    "n": 30,
-    "winRate": 0.2,
-    "avgStars": 0.37,
-    "avgLossWave": 2.7,
-    "earlyLoss": 0.533,
-    "lostPerWave": [
-     0,
-     2.53,
-     0,
-     0.6,
-     0.13,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 0.7
-   },
    "m-chaos": {
-    "n": 30,
-    "winRate": 0.967,
-    "avgStars": 2.37,
-    "avgLossWave": 5,
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 3,
+    "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
-     0.7,
-     0.83,
-     0.53,
-     0.33,
-     0.47,
+     0,
+     0,
+     0,
+     0,
+     0,
      0,
      0,
      0,
      0,
      0
     ],
-    "avgPile": 8.8
+    "avgPile": 11.6
    },
    "m-bossrush": {
-    "n": 30,
-    "winRate": 0.767,
-    "avgStars": 1.9,
+    "n": 60,
+    "winRate": 0.967,
+    "avgStars": 2.58,
     "avgLossWave": 3,
-    "earlyLoss": 0.233,
+    "earlyLoss": 0.033,
     "lostPerWave": [
+     1.4,
      0,
-     2.83,
-     1.7,
+     0.65,
      0,
      0,
      0,
@@ -1307,46 +1511,46 @@
      0,
      0
     ],
-    "avgPile": 6.8
+    "avgPile": 9.4
    }
   },
   {
-   "level": 7,
-   "name": "Fairy Ring Woods",
+   "level": 8,
+   "name": "Gary's Big Day",
    "normal": {
-    "n": 30,
+    "n": 60,
+    "winRate": 0.967,
+    "avgStars": 2,
+    "avgLossWave": 6,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0.02,
+     0,
+     2.65,
+     0.05,
+     1.57,
+     0,
+     0.47,
+     0.22,
+     0,
+     0
+    ],
+    "avgPile": 6.9
+   },
+   "nonan": {
+    "n": 60,
     "winRate": 1,
     "avgStars": 2.57,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
-     1.5,
-     0,
-     0.63,
      0,
      0,
+     1.42,
      0,
+     0.53,
      0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 9.9
-   },
-   "nonan": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.67,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0.63,
-     0,
-     1.07,
-     0,
-     0,
-     0.17,
-     0,
+     0.1,
      0,
      0,
      0
@@ -1354,59 +1558,59 @@
     "avgPile": 9.8
    },
    "hard": {
-    "n": 30,
-    "winRate": 0.333,
-    "avgStars": 0.5,
-    "avgLossWave": 2.3,
-    "earlyLoss": 0.633,
+    "n": 60,
+    "winRate": 0.267,
+    "avgStars": 0.37,
+    "avgLossWave": 4.4,
+    "earlyLoss": 0.333,
     "lostPerWave": [
-     6.93,
-     0.37,
-     1.5,
-     0.07,
+     1.33,
+     1.53,
+     4.3,
+     0.47,
+     1.73,
      0,
-     0,
-     0,
+     0.62,
      0,
      0,
      0
     ],
-    "avgPile": 1.8
+    "avgPile": 1.2
    },
    "hard-nonan": {
-    "n": 30,
-    "winRate": 0.7,
-    "avgStars": 0.8,
-    "avgLossWave": 3.3,
-    "earlyLoss": 0.267,
+    "n": 60,
+    "winRate": 0.1,
+    "avgStars": 0.15,
+    "avgLossWave": 3.8,
+    "earlyLoss": 0.567,
     "lostPerWave": [
-     4.83,
+     2.6,
+     0.83,
+     5.28,
+     0.13,
+     1.18,
+     0,
      0.07,
-     3.53,
-     0,
-     0,
-     0.4,
-     0,
      0.03,
      0,
      0
     ],
-    "avgPile": 2.6
+    "avgPile": 0.5
    },
    "nightmare": {
-    "n": 30,
-    "winRate": 0,
-    "avgStars": 0,
-    "avgLossWave": 1.8,
-    "earlyLoss": 1,
+    "n": 60,
+    "winRate": 0.017,
+    "avgStars": 0.02,
+    "avgLossWave": 3.1,
+    "earlyLoss": 0.867,
     "lostPerWave": [
-     9,
-     0.3,
-     0.83,
+     2.97,
+     2.05,
+     5.22,
+     0.15,
+     0.23,
      0,
-     0,
-     0,
-     0,
+     0.02,
      0,
      0,
      0
@@ -1414,1056 +1618,444 @@
     "avgPile": 0
    },
    "m-hard": {
-    "n": 30,
-    "winRate": 0.9,
-    "avgStars": 2,
-    "avgLossWave": 3,
-    "earlyLoss": 0.1,
-    "lostPerWave": [
-     2.77,
-     0.2,
-     1.53,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 7.3
-   },
-   "m-speed": {
-    "n": 30,
-    "winRate": 0.933,
-    "avgStars": 2.13,
-    "avgLossWave": 3,
-    "earlyLoss": 0.067,
-    "lostPerWave": [
-     2.97,
-     0,
-     1,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 7.6
-   },
-   "m-nomercy": {
-    "n": 30,
-    "winRate": 0.633,
-    "avgStars": 1.67,
-    "avgLossWave": 1.7,
-    "earlyLoss": 0.367,
-    "lostPerWave": [
-     1.43,
-     0,
-     0.27,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 2.8
-   },
-   "m-chaos": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 3,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 11.7
-   },
-   "m-bossrush": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.67,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     1.5,
-     0,
-     0.43,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 9.5
-   }
-  },
-  {
-   "level": 8,
-   "name": "Gary's Big Day",
-   "normal": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 1.93,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0.03,
-     0,
-     2.8,
-     0.03,
-     1.67,
-     0,
-     0.6,
-     0.27,
-     0,
-     0
-    ],
-    "avgPile": 6.6
-   },
-   "nonan": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.6,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     1.37,
-     0,
-     0.6,
-     0,
-     0.1,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 10.1
-   },
-   "hard": {
-    "n": 30,
-    "winRate": 0.267,
-    "avgStars": 0.43,
-    "avgLossWave": 4.4,
-    "earlyLoss": 0.3,
-    "lostPerWave": [
-     1.33,
-     1.2,
-     4.43,
-     0.7,
-     1.53,
-     0,
-     0.57,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 1.4
-   },
-   "hard-nonan": {
-    "n": 30,
-    "winRate": 0.1,
-    "avgStars": 0.13,
-    "avgLossWave": 3.7,
-    "earlyLoss": 0.6,
-    "lostPerWave": [
-     2.47,
-     1,
-     5.33,
-     0.07,
-     1.3,
-     0,
-     0.07,
-     0.07,
-     0,
-     0
-    ],
-    "avgPile": 0.4
-   },
-   "nightmare": {
-    "n": 30,
-    "winRate": 0.033,
-    "avgStars": 0.03,
-    "avgLossWave": 2.9,
-    "earlyLoss": 0.867,
-    "lostPerWave": [
-     3.4,
-     2.53,
-     4.3,
-     0.2,
-     0.07,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 0.1
-   },
-   "m-hard": {
-    "n": 30,
-    "winRate": 0.5,
-    "avgStars": 0.77,
-    "avgLossWave": 4.8,
-    "earlyLoss": 0.2,
+    "n": 60,
+    "winRate": 0.433,
+    "avgStars": 0.67,
+    "avgLossWave": 4.7,
+    "earlyLoss": 0.25,
     "lostPerWave": [
      0.63,
-     1.17,
-     4.23,
-     0.07,
      0.97,
+     4.72,
+     0.2,
+     1,
      0,
-     1.6,
-     0.33,
+     1.18,
+     0.2,
      0,
      0
     ],
-    "avgPile": 2.6
+    "avgPile": 2.5
    },
    "m-speed": {
-    "n": 30,
+    "n": 60,
     "winRate": 0.833,
-    "avgStars": 1.37,
-    "avgLossWave": 7.4,
+    "avgStars": 1.42,
+    "avgLossWave": 6.7,
     "earlyLoss": 0,
     "lostPerWave": [
-     0.13,
-     0.57,
-     2.3,
-     0.13,
-     2.4,
+     0.15,
+     0.47,
+     2.22,
+     0.08,
+     2.53,
      0,
-     1.47,
-     0.33,
+     1.08,
+     0.2,
      0,
      0
     ],
-    "avgPile": 5.1
+    "avgPile": 5
    },
    "m-nomercy": {
-    "n": 30,
-    "winRate": 0.333,
-    "avgStars": 0.43,
-    "avgLossWave": 3.7,
-    "earlyLoss": 0.467,
+    "n": 60,
+    "winRate": 0.383,
+    "avgStars": 0.6,
+    "avgLossWave": 3.9,
+    "earlyLoss": 0.4,
     "lostPerWave": [
+     0.02,
+     0,
+     2.18,
+     0.02,
+     0.78,
+     0,
+     0.25,
      0.03,
-     0,
-     2.33,
-     0.03,
-     0.83,
-     0,
-     0.27,
-     0,
      0,
      0
     ],
-    "avgPile": 0.9
+    "avgPile": 1.1
    },
    "m-chaos": {
-    "n": 30,
-    "winRate": 0.967,
-    "avgStars": 2.73,
+    "n": 60,
+    "winRate": 0.983,
+    "avgStars": 2.82,
     "avgLossWave": 8,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     0.13,
-     0.07,
-     0.23,
-     0.27,
-     0.1,
-     0.67,
+     0.18,
+     0.12,
+     0.12,
+     0.22,
+     0.08,
+     0.38,
      0,
      0
     ],
-    "avgPile": 10.6
+    "avgPile": 10.8
    },
    "m-bossrush": {
-    "n": 30,
+    "n": 60,
     "winRate": 0.967,
-    "avgStars": 1.87,
+    "avgStars": 1.98,
     "avgLossWave": 5,
     "earlyLoss": 0,
     "lostPerWave": [
+     0.02,
+     0,
+     3.17,
      0.03,
+     1.02,
      0,
-     3.47,
-     0,
-     1.33,
-     0,
-     0.07,
+     0.12,
      0,
      0,
      0
     ],
-    "avgPile": 7.2
+    "avgPile": 7.7
    }
   },
   {
    "level": 9,
    "name": "Servo Stop",
    "normal": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.77,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.27,
-     0,
-     0.13,
-     0,
-     0.43,
-     0.3,
-     0,
-     0
-    ],
-    "avgPile": 9.9
-   },
-   "nonan": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.87,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.67,
-     0,
-     0.13,
-     0,
-     0.33,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 10.2
-   },
-   "hard": {
-    "n": 30,
-    "winRate": 0.2,
-    "avgStars": 0.3,
-    "avgLossWave": 7.1,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0.1,
-     0.27,
-     1.97,
-     0.83,
-     2.63,
-     0,
-     2.57,
-     1.87,
-     0,
-     0
-    ],
-    "avgPile": 1.1
-   },
-   "hard-nonan": {
-    "n": 30,
-    "winRate": 0.7,
-    "avgStars": 1.17,
-    "avgLossWave": 5.8,
-    "earlyLoss": 0.067,
-    "lostPerWave": [
-     0.23,
-     0.27,
-     2.93,
-     0.43,
-     0.8,
-     0,
-     2.3,
-     0.07,
-     0,
-     0
-    ],
-    "avgPile": 3.9
-   },
-   "nightmare": {
-    "n": 30,
-    "winRate": 0.5,
-    "avgStars": 0.9,
-    "avgLossWave": 4.1,
-    "earlyLoss": 0.3,
-    "lostPerWave": [
-     0.07,
-     0.27,
-     5.6,
-     0.33,
-     0.67,
-     0.13,
-     0.17,
-     0.8,
-     0,
-     0
-    ],
-    "avgPile": 3
-   },
-   "m-hard": {
-    "n": 30,
-    "winRate": 0.633,
-    "avgStars": 1.27,
-    "avgLossWave": 7.8,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     1.47,
-     0.07,
-     1.3,
-     0,
-     2.5,
-     1.9,
-     0,
-     0
-    ],
-    "avgPile": 4.2
-   },
-   "m-speed": {
-    "n": 30,
-    "winRate": 0.933,
-    "avgStars": 2.27,
+    "n": 60,
+    "winRate": 0.983,
+    "avgStars": 2.73,
     "avgLossWave": 8,
     "earlyLoss": 0,
     "lostPerWave": [
-     0.03,
-     0,
-     0.43,
-     0,
-     1.03,
-     0,
-     1.07,
-     0.93,
-     0,
-     0
-    ],
-    "avgPile": 8.3
-   },
-   "m-nomercy": {
-    "n": 30,
-    "winRate": 0.8,
-    "avgStars": 2.07,
-    "avgLossWave": 7.3,
-    "earlyLoss": 0,
-    "lostPerWave": [
      0,
      0,
-     0.27,
+     0.47,
      0,
-     0.13,
+     0.12,
      0,
-     0.33,
-     0.3,
+     0.45,
+     0.42,
      0,
      0
     ],
-    "avgPile": 3
+    "avgPile": 9.8
    },
-   "m-chaos": {
-    "n": 30,
+   "nonan": {
+    "n": 60,
     "winRate": 1,
-    "avgStars": 3,
+    "avgStars": 2.93,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
+     0.53,
      0,
+     0.08,
      0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 11.3
-   },
-   "m-bossrush": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 3,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.17,
-     0,
-     0,
-     0,
-     0,
+     0.2,
      0,
      0,
      0
     ],
     "avgPile": 10.5
+   },
+   "hard": {
+    "n": 60,
+    "winRate": 0.267,
+    "avgStars": 0.42,
+    "avgLossWave": 7,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0.13,
+     0.27,
+     1.6,
+     0.97,
+     2.2,
+     0,
+     3.15,
+     1.75,
+     0,
+     0
+    ],
+    "avgPile": 1.4
+   },
+   "hard-nonan": {
+    "n": 60,
+    "winRate": 0.783,
+    "avgStars": 1.37,
+    "avgLossWave": 6,
+    "earlyLoss": 0.033,
+    "lostPerWave": [
+     0.28,
+     0.23,
+     2.68,
+     0.22,
+     1.05,
+     0,
+     2.02,
+     0.15,
+     0,
+     0
+    ],
+    "avgPile": 4.7
+   },
+   "nightmare": {
+    "n": 60,
+    "winRate": 0.4,
+    "avgStars": 0.7,
+    "avgLossWave": 4.4,
+    "earlyLoss": 0.35,
+    "lostPerWave": [
+     0.18,
+     0.55,
+     5.68,
+     0.37,
+     0.68,
+     0.13,
+     0.52,
+     0.6,
+     0,
+     0
+    ],
+    "avgPile": 2.3
+   },
+   "m-hard": {
+    "n": 60,
+    "winRate": 0.683,
+    "avgStars": 1.43,
+    "avgLossWave": 7.8,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     1.23,
+     0.05,
+     1.15,
+     0,
+     2.33,
+     1.7,
+     0,
+     0
+    ],
+    "avgPile": 5.1
+   },
+   "m-speed": {
+    "n": 60,
+    "winRate": 0.933,
+    "avgStars": 2.28,
+    "avgLossWave": 7.8,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0.02,
+     0,
+     0.58,
+     0.07,
+     0.78,
+     0,
+     1.13,
+     1.03,
+     0,
+     0
+    ],
+    "avgPile": 8
+   },
+   "m-nomercy": {
+    "n": 60,
+    "winRate": 0.817,
+    "avgStars": 2.12,
+    "avgLossWave": 6.8,
+    "earlyLoss": 0.017,
+    "lostPerWave": [
+     0,
+     0,
+     0.47,
+     0,
+     0.12,
+     0,
+     0.28,
+     0.25,
+     0,
+     0
+    ],
+    "avgPile": 3.1
+   },
+   "m-chaos": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 3,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.02,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 11.7
+   },
+   "m-bossrush": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.93,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.35,
+     0,
+     0.07,
+     0,
+     0.07,
+     0.07,
+     0,
+     0
+    ],
+    "avgPile": 10.7
    }
   },
   {
    "level": 10,
    "name": "Low Tide",
    "normal": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
     "avgStars": 3,
     "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.17,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 11.7
-   },
-   "nonan": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.6,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.57,
-     0,
-     0.7,
-     0,
-     0.57,
-     0.1,
-     0,
-     0
-    ],
-    "avgPile": 9.8
-   },
-   "hard": {
-    "n": 30,
-    "winRate": 0.933,
-    "avgStars": 2.03,
-    "avgLossWave": 4,
-    "earlyLoss": 0.033,
-    "lostPerWave": [
-     0.4,
-     0.37,
-     1.27,
-     0,
-     1.8,
-     0,
-     0,
-     0.27,
-     0,
-     0
-    ],
-    "avgPile": 7.4
-   },
-   "hard-nonan": {
-    "n": 30,
-    "winRate": 0.433,
-    "avgStars": 0.7,
-    "avgLossWave": 6.9,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0.2,
-     1.73,
-     0,
-     5.27,
-     0,
-     1.3,
-     0.83,
-     0,
-     0
-    ],
-    "avgPile": 2.5
-   },
-   "nightmare": {
-    "n": 30,
-    "winRate": 0.733,
-    "avgStars": 1.63,
-    "avgLossWave": 2.8,
-    "earlyLoss": 0.233,
-    "lostPerWave": [
-     1.4,
-     0.9,
-     1.33,
-     0,
-     1.2,
-     0.17,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 6.1
-   },
-   "m-hard": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.77,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0.37,
-     0.6,
-     0,
-     0.3,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 10.5
-   },
-   "m-speed": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.93,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0.17,
-     0,
-     0.73,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 11.2
-   },
-   "m-nomercy": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.97,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.17,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 4.7
-   },
-   "m-chaos": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 3,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.1,
-     0.03,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 11.6
-   },
-   "m-bossrush": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 3,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.37,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 11.6
-   }
-  },
-  {
-   "level": 11,
-   "name": "Smoko Ridge",
-   "normal": {
-    "n": 30,
-    "winRate": 0.867,
-    "avgStars": 2.13,
-    "avgLossWave": 7.5,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0,
-     1.53,
-     0.33,
-     0,
-     1.77,
-     0.07,
-     0,
-     0
-    ],
-    "avgPile": 8.2
-   },
-   "nonan": {
-    "n": 30,
-    "winRate": 0.867,
-    "avgStars": 1.23,
-    "avgLossWave": 8,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     1.07,
-     1.43,
-     0.1,
-     0,
-     0.1,
-     5,
-     0,
-     0
-    ],
-    "avgPile": 4.3
-   },
-   "hard": {
-    "n": 30,
-    "winRate": 0.167,
-    "avgStars": 0.2,
-    "avgLossWave": 6.8,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
      0.23,
-     5.73,
-     1.13,
-     0,
-     3.4,
-     0.73,
-     0,
-     0
-    ],
-    "avgPile": 0.6
-   },
-   "hard-nonan": {
-    "n": 30,
-    "winRate": 0.333,
-    "avgStars": 0.37,
-    "avgLossWave": 7.5,
-    "earlyLoss": 0,
-    "lostPerWave": [
      0,
      0,
-     1.43,
-     3.53,
-     0.77,
-     0,
-     1.37,
-     3.67,
-     0,
-     0
-    ],
-    "avgPile": 1.2
-   },
-   "nightmare": {
-    "n": 30,
-    "winRate": 0.5,
-    "avgStars": 0.87,
-    "avgLossWave": 6.8,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.87,
-     4.97,
-     0.43,
-     0,
-     1.13,
-     1.27,
-     0,
-     0
-    ],
-    "avgPile": 3.2
-   },
-   "m-hard": {
-    "n": 30,
-    "winRate": 0.433,
-    "avgStars": 0.63,
-    "avgLossWave": 6.6,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.13,
-     4.57,
-     1.33,
-     0,
-     3.2,
-     0.73,
-     0,
-     0
-    ],
-    "avgPile": 2.1
-   },
-   "m-speed": {
-    "n": 30,
-    "winRate": 0.4,
-    "avgStars": 0.6,
-    "avgLossWave": 6.8,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.33,
-     4.67,
-     0.77,
-     0,
-     2.8,
-     0.6,
-     0,
-     0
-    ],
-    "avgPile": 2.1
-   },
-   "m-nomercy": {
-    "n": 30,
-    "winRate": 0.6,
-    "avgStars": 1.53,
-    "avgLossWave": 5.3,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0,
-     1.2,
-     0.17,
-     0,
-     0.8,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 2.4
-   },
-   "m-chaos": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.93,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.07,
-     0,
-     0,
-     0,
-     0,
-     0.4,
-     0,
-     0
-    ],
-    "avgPile": 11.3
-   },
-   "m-bossrush": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.8,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.07,
-     0.8,
-     0.2,
-     0,
-     0,
-     0.17,
-     0,
-     0
-    ],
-    "avgPile": 10.4
-   }
-  },
-  {
-   "level": 12,
-   "name": "The Long Paddock",
-   "normal": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.97,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0.03,
-     0,
-     0.13,
-     0.07,
      0,
      0,
      0,
      0,
      0
     ],
-    "avgPile": 11
+    "avgPile": 11.6
    },
    "nonan": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 3,
+    "avgStars": 2.55,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
-     0.03,
      0,
      0,
+     0.67,
      0,
+     0.93,
      0,
-     0,
-     0,
-     0,
+     0.42,
+     0.12,
      0,
      0
     ],
-    "avgPile": 11.7
+    "avgPile": 9.5
    },
    "hard": {
-    "n": 30,
-    "winRate": 0.833,
-    "avgStars": 1.93,
-    "avgLossWave": 3.8,
-    "earlyLoss": 0.067,
+    "n": 60,
+    "winRate": 0.933,
+    "avgStars": 2.13,
+    "avgLossWave": 3.5,
+    "earlyLoss": 0.05,
     "lostPerWave": [
-     0.03,
-     0.87,
-     0.77,
-     2.17,
-     0.5,
+     0.32,
+     0.43,
+     1.25,
+     0,
+     1.5,
      0,
      0,
-     0,
+     0.25,
      0,
      0
     ],
-    "avgPile": 7.2
+    "avgPile": 7.7
    },
    "hard-nonan": {
-    "n": 30,
-    "winRate": 0.933,
-    "avgStars": 2.3,
-    "avgLossWave": 3,
-    "earlyLoss": 0.033,
-    "lostPerWave": [
-     2.6,
-     0,
-     0.27,
-     0.03,
-     0.2,
-     0,
-     0.03,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 8.5
-   },
-   "nightmare": {
-    "n": 30,
-    "winRate": 0.4,
-    "avgStars": 0.97,
-    "avgLossWave": 3.9,
-    "earlyLoss": 0.4,
-    "lostPerWave": [
-     0.2,
-     1.9,
-     3.8,
-     1.1,
-     0.03,
-     0.73,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 3.4
-   },
-   "m-hard": {
-    "n": 30,
-    "winRate": 0.967,
-    "avgStars": 2.5,
-    "avgLossWave": 4,
+    "n": 60,
+    "winRate": 0.433,
+    "avgStars": 0.67,
+    "avgLossWave": 6.9,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
-     0.3,
-     0.27,
-     1.3,
-     0.3,
-     0.07,
+     0.28,
+     1.82,
+     0,
+     5.37,
+     0,
+     1.18,
+     0.73,
+     0,
+     0
+    ],
+    "avgPile": 2.2
+   },
+   "nightmare": {
+    "n": 60,
+    "winRate": 0.7,
+    "avgStars": 1.63,
+    "avgLossWave": 3.4,
+    "earlyLoss": 0.217,
+    "lostPerWave": [
+     1.07,
+     1.1,
+     1.88,
+     0,
+     1.02,
+     0.2,
      0,
      0,
      0,
      0
     ],
-    "avgPile": 9.6
+    "avgPile": 6
    },
-   "m-speed": {
-    "n": 30,
+   "m-hard": {
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.87,
+    "avgStars": 2.85,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
-     0.33,
+     0.18,
+     0.5,
      0,
-     0.3,
+     0.22,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 11.1
+   },
+   "m-speed": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.88,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0.13,
+     0.05,
+     0.77,
+     0,
      0.07,
      0,
      0,
@@ -2474,143 +2066,347 @@
     "avgPile": 11.1
    },
    "m-nomercy": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.83,
+    "avgStars": 2.88,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
-     0.03,
      0,
-     0.13,
-     0.07,
+     0.23,
+     0,
+     0,
      0,
      0,
      0,
      0,
      0
     ],
-    "avgPile": 4
+    "avgPile": 4.6
    },
    "m-chaos": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 3,
+    "avgStars": 2.95,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
+     0.22,
+     0.07,
+     0,
+     0,
+     0,
+     0.05,
+     0,
+     0
+    ],
+    "avgPile": 11.2
+   },
+   "m-bossrush": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.98,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.3,
      0,
      0,
      0,
      0,
      0,
      0,
+     0
+    ],
+    "avgPile": 11.4
+   }
+  },
+  {
+   "level": 11,
+   "name": "Smoko Ridge",
+   "normal": {
+    "n": 60,
+    "winRate": 0.883,
+    "avgStars": 2.15,
+    "avgLossWave": 7,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0,
+     1.88,
+     0.43,
+     0,
+     1.27,
+     0.12,
+     0,
+     0
+    ],
+    "avgPile": 8.2
+   },
+   "nonan": {
+    "n": 60,
+    "winRate": 0.867,
+    "avgStars": 1.23,
+    "avgLossWave": 8,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     1.03,
+     1.48,
+     0.15,
+     0,
+     0.15,
+     5,
+     0,
+     0
+    ],
+    "avgPile": 4.1
+   },
+   "hard": {
+    "n": 60,
+    "winRate": 0.15,
+    "avgStars": 0.17,
+    "avgLossWave": 6.6,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.52,
+     5.18,
+     1.25,
+     0,
+     3.12,
+     1.1,
+     0,
+     0
+    ],
+    "avgPile": 0.5
+   },
+   "hard-nonan": {
+    "n": 60,
+    "winRate": 0.25,
+    "avgStars": 0.27,
+    "avgLossWave": 7.3,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     1.52,
+     4.05,
+     0.57,
+     0,
+     1.68,
+     3.33,
+     0,
+     0
+    ],
+    "avgPile": 0.8
+   },
+   "nightmare": {
+    "n": 60,
+    "winRate": 0.467,
+    "avgStars": 0.83,
+    "avgLossWave": 6.7,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.78,
+     5.08,
+     0.68,
+     0,
+     1.4,
+     1.1,
+     0,
+     0
+    ],
+    "avgPile": 3
+   },
+   "m-hard": {
+    "n": 60,
+    "winRate": 0.433,
+    "avgStars": 0.7,
+    "avgLossWave": 6.7,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.1,
+     4.05,
+     1.25,
+     0,
+     3.38,
+     0.57,
+     0,
+     0
+    ],
+    "avgPile": 2.4
+   },
+   "m-speed": {
+    "n": 60,
+    "winRate": 0.45,
+    "avgStars": 0.7,
+    "avgLossWave": 6.8,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.27,
+     4.27,
+     0.75,
+     0,
+     3.23,
+     0.55,
+     0,
+     0
+    ],
+    "avgPile": 2.4
+   },
+   "m-nomercy": {
+    "n": 60,
+    "winRate": 0.583,
+    "avgStars": 1.48,
+    "avgLossWave": 5.1,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0,
+     1.38,
+     0.2,
+     0,
+     0.53,
+     0.08,
+     0,
+     0
+    ],
+    "avgPile": 2.4
+   },
+   "m-chaos": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.93,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.05,
+     0,
+     0,
+     0,
+     0,
+     0.37,
      0,
      0
     ],
     "avgPile": 11.5
    },
    "m-bossrush": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 3,
+    "avgStars": 2.85,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
-     0.03,
+     0,
+     0.05,
+     0.77,
+     0.12,
      0,
      0,
-     0,
-     0,
-     0,
-     0,
+     0.08,
      0,
      0
     ],
-    "avgPile": 11.5
+    "avgPile": 10.7
    }
   },
   {
-   "level": 13,
-   "name": "Mushroom Maze",
+   "level": 12,
+   "name": "The Long Paddock",
    "normal": {
-    "n": 30,
-    "winRate": 0.967,
-    "avgStars": 2,
-    "avgLossWave": 7,
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.93,
+    "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
+     0.13,
      0,
-     1.03,
+     0.27,
+     0.05,
      0,
-     2.8,
      0,
-     0.57,
-     0.03,
+     0,
      0,
      0
     ],
-    "avgPile": 7.9
+    "avgPile": 10.8
    },
    "nonan": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
     "avgStars": 3,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
+     0.02,
+     0,
+     0.02,
      0,
      0,
-     0.17,
-     0,
-     0.03,
      0,
      0,
      0,
      0,
      0
     ],
-    "avgPile": 11.2
+    "avgPile": 11.6
    },
    "hard": {
-    "n": 30,
-    "winRate": 0.667,
-    "avgStars": 1.23,
-    "avgLossWave": 6.2,
-    "earlyLoss": 0,
+    "n": 60,
+    "winRate": 0.85,
+    "avgStars": 1.9,
+    "avgLossWave": 3.8,
+    "earlyLoss": 0.083,
     "lostPerWave": [
+     0.03,
+     1.05,
+     0.85,
+     1.68,
+     0.57,
+     0.35,
+     0.02,
      0,
-     0.37,
-     2.27,
-     0.47,
-     2.73,
-     0,
-     1.3,
-     0.27,
      0,
      0
     ],
-    "avgPile": 4.2
+    "avgPile": 6.9
    },
    "hard-nonan": {
-    "n": 30,
-    "winRate": 0.933,
-    "avgStars": 2.4,
-    "avgLossWave": 5,
-    "earlyLoss": 0,
+    "n": 60,
+    "winRate": 0.967,
+    "avgStars": 2.28,
+    "avgLossWave": 3,
+    "earlyLoss": 0.017,
     "lostPerWave": [
-     0.07,
+     2.52,
+     0.08,
+     0.35,
+     0.08,
+     0.22,
      0,
-     1.1,
-     0,
-     2.17,
-     0,
-     0,
+     0.02,
      0,
      0,
      0
@@ -2618,131 +2414,151 @@
     "avgPile": 8.4
    },
    "nightmare": {
-    "n": 30,
-    "winRate": 0.667,
-    "avgStars": 1.03,
-    "avgLossWave": 5.1,
-    "earlyLoss": 0.133,
+    "n": 60,
+    "winRate": 0.6,
+    "avgStars": 1.52,
+    "avgLossWave": 3.8,
+    "earlyLoss": 0.283,
     "lostPerWave": [
-     0,
-     0.23,
-     4.33,
-     0.03,
-     2.77,
-     0,
-     0.67,
+     0.15,
+     1.65,
+     2.87,
+     0.75,
+     0.02,
      0.47,
+     0,
+     0,
      0,
      0
     ],
-    "avgPile": 3.6
+    "avgPile": 5.5
    },
    "m-hard": {
-    "n": 30,
-    "winRate": 0.933,
-    "avgStars": 1.97,
-    "avgLossWave": 7.5,
+    "n": 60,
+    "winRate": 0.983,
+    "avgStars": 2.63,
+    "avgLossWave": 4,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
+     0.17,
+     0.13,
+     1.05,
+     0.18,
+     0.18,
      0,
-     0.9,
-     0.07,
-     2.47,
      0,
-     0.6,
-     0.03,
      0,
      0
     ],
-    "avgPile": 7.3
+    "avgPile": 10
    },
    "m-speed": {
-    "n": 30,
-    "winRate": 0.867,
-    "avgStars": 1.53,
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.85,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0.02,
+     0.2,
+     0.02,
+     0.45,
+     0.15,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 10.8
+   },
+   "m-nomercy": {
+    "n": 60,
+    "winRate": 0.967,
+    "avgStars": 2.77,
+    "avgLossWave": 3,
+    "earlyLoss": 0.017,
+    "lostPerWave": [
+     0,
+     0.1,
+     0,
+     0.17,
+     0.03,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 3.9
+   },
+   "m-chaos": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.98,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0.08,
+     0,
+     0,
+     0,
+     0.03,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 11.5
+   },
+   "m-bossrush": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.98,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0.13,
+     0.03,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 11.1
+   }
+  },
+  {
+   "level": 13,
+   "name": "Mushroom Maze",
+   "normal": {
+    "n": 60,
+    "winRate": 0.967,
+    "avgStars": 2.2,
     "avgLossWave": 6,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     1.97,
-     0.03,
-     3.2,
+     0.95,
      0,
-     0.47,
-     0.07,
+     2.5,
+     0,
+     0.3,
+     0.02,
      0,
      0
     ],
-    "avgPile": 5.9
+    "avgPile": 8.2
    },
-   "m-nomercy": {
-    "n": 30,
-    "winRate": 0.433,
-    "avgStars": 0.83,
-    "avgLossWave": 4.5,
-    "earlyLoss": 0.167,
-    "lostPerWave": [
-     0,
-     0,
-     0.97,
-     0,
-     2,
-     0,
-     0.13,
-     0.03,
-     0,
-     0
-    ],
-    "avgPile": 1.6
-   },
-   "m-chaos": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.77,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.37,
-     0.43,
-     0.23,
-     0.1,
-     0.07,
-     0.07,
-     0,
-     0
-    ],
-    "avgPile": 11.1
-   },
-   "m-bossrush": {
-    "n": 30,
-    "winRate": 0.967,
-    "avgStars": 1.8,
-    "avgLossWave": 8,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     1.03,
-     0,
-     3.7,
-     0,
-     0.2,
-     0.1,
-     0,
-     0
-    ],
-    "avgPile": 6.7
-   }
-  },
-  {
-   "level": 14,
-   "name": "Pub Crawl",
-   "normal": {
-    "n": 30,
+   "nonan": {
+    "n": 60,
     "winRate": 1,
     "avgStars": 3,
     "avgLossWave": 0,
@@ -2750,7 +2566,351 @@
     "lostPerWave": [
      0,
      0,
+     0.15,
+     0,
+     0.03,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 11.2
+   },
+   "hard": {
+    "n": 60,
+    "winRate": 0.65,
+    "avgStars": 1.15,
+    "avgLossWave": 6.5,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0.02,
+     0.28,
+     2.08,
+     0.37,
+     2.72,
+     0,
+     1.63,
+     0.42,
+     0,
+     0
+    ],
+    "avgPile": 4
+   },
+   "hard-nonan": {
+    "n": 60,
+    "winRate": 0.967,
+    "avgStars": 2.6,
+    "avgLossWave": 5,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0.08,
+     0,
+     1,
+     0,
+     1.43,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 9.4
+   },
+   "nightmare": {
+    "n": 60,
+    "winRate": 0.733,
+    "avgStars": 1.08,
+    "avgLossWave": 5.5,
+    "earlyLoss": 0.067,
+    "lostPerWave": [
+     0.05,
+     0.23,
+     3.68,
+     0.07,
+     2.77,
+     0.02,
+     0.92,
+     0.37,
+     0,
+     0
+    ],
+    "avgPile": 3.9
+   },
+   "m-hard": {
+    "n": 60,
+    "winRate": 0.867,
+    "avgStars": 1.78,
+    "avgLossWave": 7,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     1.2,
      0.1,
+     2.77,
+     0,
+     0.73,
+     0.08,
+     0,
+     0
+    ],
+    "avgPile": 6.5
+   },
+   "m-speed": {
+    "n": 60,
+    "winRate": 0.917,
+    "avgStars": 1.53,
+    "avgLossWave": 6.2,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0.02,
+     1.95,
+     0.02,
+     3.28,
+     0,
+     0.58,
+     0.05,
+     0,
+     0
+    ],
+    "avgPile": 5.8
+   },
+   "m-nomercy": {
+    "n": 60,
+    "winRate": 0.55,
+    "avgStars": 1.07,
+    "avgLossWave": 4.6,
+    "earlyLoss": 0.1,
+    "lostPerWave": [
+     0,
+     0,
+     0.9,
+     0,
+     1.75,
+     0,
+     0.07,
+     0.02,
+     0,
+     0
+    ],
+    "avgPile": 1.9
+   },
+   "m-chaos": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.83,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.2,
+     0.32,
+     0.2,
+     0.12,
+     0.05,
+     0.03,
+     0,
+     0
+    ],
+    "avgPile": 11.3
+   },
+   "m-bossrush": {
+    "n": 60,
+    "winRate": 0.983,
+    "avgStars": 2.05,
+    "avgLossWave": 8,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     1,
+     0,
+     2.97,
+     0,
+     0.12,
+     0.05,
+     0,
+     0
+    ],
+    "avgPile": 7.4
+   }
+  },
+  {
+   "level": 14,
+   "name": "Pub Crawl",
+   "normal": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 3,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.12,
+     0,
+     0.1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 11.6
+   },
+   "nonan": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.85,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.2,
+     0,
+     0.67,
+     0,
+     0.03,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 10.6
+   },
+   "hard": {
+    "n": 60,
+    "winRate": 0.817,
+    "avgStars": 1.77,
+    "avgLossWave": 5.2,
+    "earlyLoss": 0.067,
+    "lostPerWave": [
+     0,
+     0,
+     3.03,
+     0.13,
+     1.23,
+     0,
+     0.63,
+     0.17,
+     0,
+     0
+    ],
+    "avgPile": 6.6
+   },
+   "hard-nonan": {
+    "n": 60,
+    "winRate": 0.683,
+    "avgStars": 1.28,
+    "avgLossWave": 4.7,
+    "earlyLoss": 0.05,
+    "lostPerWave": [
+     0,
+     0,
+     3.3,
+     0.15,
+     3.2,
+     0,
+     0.08,
+     0.02,
+     0,
+     0
+    ],
+    "avgPile": 4.6
+   },
+   "nightmare": {
+    "n": 60,
+    "winRate": 0.9,
+    "avgStars": 1.88,
+    "avgLossWave": 3,
+    "earlyLoss": 0.1,
+    "lostPerWave": [
+     0,
+     0,
+     4.08,
+     0,
+     0.82,
+     0,
+     0.02,
+     0.08,
+     0,
+     0
+    ],
+    "avgPile": 6.9
+   },
+   "m-hard": {
+    "n": 60,
+    "winRate": 0.983,
+    "avgStars": 2.58,
+    "avgLossWave": 3,
+    "earlyLoss": 0.017,
+    "lostPerWave": [
+     0,
+     0,
+     1.23,
+     0.03,
+     0.48,
+     0,
+     0.33,
+     0.08,
+     0,
+     0
+    ],
+    "avgPile": 9.9
+   },
+   "m-speed": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.78,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.6,
+     0,
+     0.25,
+     0,
+     0.27,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 10.4
+   },
+   "m-nomercy": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.88,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.12,
+     0,
+     0.1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 4.5
+   },
+   "m-chaos": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.97,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0.08,
+     0,
+     0.05,
      0,
      0.1,
      0,
@@ -2761,176 +2921,16 @@
     ],
     "avgPile": 11.7
    },
-   "nonan": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.83,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.23,
-     0,
-     0.8,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 10.6
-   },
-   "hard": {
-    "n": 30,
-    "winRate": 0.833,
-    "avgStars": 1.83,
-    "avgLossWave": 4.8,
-    "earlyLoss": 0.1,
-    "lostPerWave": [
-     0,
-     0,
-     3.2,
-     0.27,
-     0.87,
-     0,
-     0.8,
-     0.13,
-     0,
-     0
-    ],
-    "avgPile": 7
-   },
-   "hard-nonan": {
-    "n": 30,
-    "winRate": 0.7,
-    "avgStars": 1.3,
-    "avgLossWave": 4.4,
-    "earlyLoss": 0.067,
-    "lostPerWave": [
-     0,
-     0,
-     3.4,
-     0.27,
-     3,
-     0,
-     0.07,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 4.6
-   },
-   "nightmare": {
-    "n": 30,
-    "winRate": 0.9,
-    "avgStars": 1.8,
-    "avgLossWave": 3,
-    "earlyLoss": 0.1,
-    "lostPerWave": [
-     0,
-     0,
-     4.23,
-     0,
-     0.93,
-     0,
-     0.03,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 6.2
-   },
-   "m-hard": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.73,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.8,
-     0.07,
-     0.47,
-     0,
-     0.3,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 10.2
-   },
-   "m-speed": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.77,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.67,
-     0,
-     0.2,
-     0,
-     0.23,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 9.9
-   },
-   "m-nomercy": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.93,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.1,
-     0,
-     0.1,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 4.7
-   },
-   "m-chaos": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.97,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0.13,
-     0,
-     0.1,
-     0,
-     0.1,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 11.3
-   },
    "m-bossrush": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.97,
+    "avgStars": 2.95,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     0.4,
+     0.38,
      0,
      0,
      0,
@@ -2946,7 +2946,7 @@
    "level": 15,
    "name": "Head Office",
    "normal": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
     "avgStars": 3,
     "avgLossWave": 0,
@@ -2954,7 +2954,7 @@
     "lostPerWave": [
      0,
      0,
-     0,
+     0.02,
      0,
      0,
      0,
@@ -2963,18 +2963,18 @@
      0,
      0
     ],
-    "avgPile": 12.3
+    "avgPile": 12.1
    },
    "nonan": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 3,
+    "avgStars": 2.98,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
-     0,
-     0.1,
+     0.05,
+     0.15,
      0,
      0,
      0,
@@ -2983,58 +2983,58 @@
      0,
      0
     ],
-    "avgPile": 11.3
+    "avgPile": 11.5
    },
    "hard": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.93,
+    "avgStars": 2.83,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
-     0.2,
+     0.15,
      0,
-     0.5,
+     0.63,
+     0.02,
+     0.23,
      0,
-     0.07,
+     0.22,
+     0.17,
+     0,
+     0
+    ],
+    "avgPile": 10.3
+   },
+   "hard-nonan": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.75,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0.23,
+     0,
+     0.6,
      0,
      0.03,
      0,
      0,
-     0
-    ],
-    "avgPile": 11.2
-   },
-   "hard-nonan": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.73,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0.37,
-     0,
-     0.53,
-     0,
-     0.07,
-     0,
-     0,
-     0.5,
+     0.67,
      0,
      0
     ],
-    "avgPile": 9.7
+    "avgPile": 9.9
    },
    "nightmare": {
-    "n": 30,
+    "n": 60,
     "winRate": 0.7,
     "avgStars": 1.5,
     "avgLossWave": 3,
     "earlyLoss": 0.3,
     "lostPerWave": [
-     0.9,
-     0,
-     4.67,
+     0.6,
+     0.02,
+     4.98,
      0,
      0,
      0,
@@ -3046,29 +3046,29 @@
     "avgPile": 5.8
    },
    "m-hard": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.93,
+    "avgStars": 2.95,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
+     0.02,
      0,
+     0.27,
      0,
-     0.13,
+     0.08,
      0,
-     0.1,
-     0,
-     0.17,
+     0.08,
      0,
      0,
      0
     ],
-    "avgPile": 11.5
+    "avgPile": 11.2
    },
    "m-speed": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.97,
+    "avgStars": 2.98,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
@@ -3076,9 +3076,9 @@
      0,
      0.03,
      0,
+     0.02,
      0,
-     0,
-     0,
+     0.03,
      0,
      0,
      0
@@ -3086,15 +3086,15 @@
     "avgPile": 11.3
    },
    "m-nomercy": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 3,
+    "avgStars": 2.98,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     0,
+     0.02,
      0,
      0,
      0,
@@ -3103,10 +3103,10 @@
      0,
      0
     ],
-    "avgPile": 5.3
+    "avgPile": 5.1
    },
    "m-chaos": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
     "avgStars": 3,
     "avgLossWave": 0,
@@ -3115,7 +3115,7 @@
      0,
      0,
      0,
-     0,
+     0.03,
      0,
      0,
      0,
@@ -3126,7 +3126,7 @@
     "avgPile": 11.7
    },
    "m-bossrush": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
     "avgStars": 3,
     "avgLossWave": 0,
@@ -3134,519 +3134,7 @@
     "lostPerWave": [
      0,
      0,
-     0.03,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 11.8
-   }
-  },
-  {
-   "level": 16,
-   "name": "Rat Kingdom",
-   "normal": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.83,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.17,
-     0,
-     0.7,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 10.3
-   },
-   "nonan": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.97,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0,
-     0,
-     0.1,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 11.3
-   },
-   "hard": {
-    "n": 30,
-    "winRate": 0.733,
-    "avgStars": 1.47,
-    "avgLossWave": 3.9,
-    "earlyLoss": 0.1,
-    "lostPerWave": [
-     0,
-     1.8,
-     0.97,
-     0,
-     3.17,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 5.2
-   },
-   "hard-nonan": {
-    "n": 30,
-    "winRate": 0.967,
-    "avgStars": 2.6,
-    "avgLossWave": 2,
-    "earlyLoss": 0.033,
-    "lostPerWave": [
-     0,
-     0.57,
-     0.17,
-     0,
-     1.07,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 9.8
-   },
-   "nightmare": {
-    "n": 30,
-    "winRate": 0.633,
-    "avgStars": 1.27,
-    "avgLossWave": 3.4,
-    "earlyLoss": 0.2,
-    "lostPerWave": [
-     0,
-     2.3,
-     1.23,
-     0,
-     3.17,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 4.4
-   },
-   "m-hard": {
-    "n": 30,
-    "winRate": 0.967,
-    "avgStars": 2.27,
-    "avgLossWave": 2,
-    "earlyLoss": 0.033,
-    "lostPerWave": [
-     0,
-     0.33,
-     0.1,
-     0,
-     2.83,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 8.5
-   },
-   "m-speed": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.57,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0.13,
-     0.37,
-     0,
-     1.8,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 9.3
-   },
-   "m-nomercy": {
-    "n": 30,
-    "winRate": 0.9,
-    "avgStars": 2.47,
-    "avgLossWave": 5,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.17,
-     0,
-     0.6,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 3.4
-   },
-   "m-chaos": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 3,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0,
-     0,
-     0.07,
-     0.07,
-     0,
-     0.07,
-     0,
-     0
-    ],
-    "avgPile": 11.1
-   },
-   "m-bossrush": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.97,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.13,
-     0,
-     0.33,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 11.2
-   }
-  },
-  {
-   "level": 17,
-   "name": "Steve's Revenge",
-   "normal": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.83,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0,
-     0,
-     0.83,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 10.9
-   },
-   "nonan": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 1.77,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.23,
-     0,
-     5.27,
-     0,
-     0,
-     0.17,
-     0,
-     0
-    ],
-    "avgPile": 5.7
-   },
-   "hard": {
-    "n": 30,
-    "winRate": 0.833,
-    "avgStars": 1.4,
-    "avgLossWave": 6,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.13,
-     0,
-     5.47,
-     0,
-     1,
-     0.27,
-     0,
-     0
-    ],
-    "avgPile": 4.9
-   },
-   "hard-nonan": {
-    "n": 30,
-    "winRate": 0.4,
-    "avgStars": 0.57,
-    "avgLossWave": 6.3,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     1.13,
-     0,
-     7.73,
-     0,
-     0.03,
-     1.17,
-     0,
-     0
-    ],
-    "avgPile": 1.6
-   },
-   "nightmare": {
-    "n": 30,
-    "winRate": 0.833,
-    "avgStars": 1.47,
-    "avgLossWave": 6,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0.07,
-     0,
-     0.43,
-     0,
-     6.4,
-     0,
-     0.17,
-     0.2,
-     0,
-     0
-    ],
-    "avgPile": 5.3
-   },
-   "m-hard": {
-    "n": 30,
-    "winRate": 0.867,
-    "avgStars": 1.5,
-    "avgLossWave": 5,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.13,
-     0,
-     5.97,
-     0,
-     0.13,
-     0.07,
-     0,
-     0
-    ],
-    "avgPile": 5.4
-   },
-   "m-speed": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.37,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.03,
-     0,
-     3.1,
-     0,
-     0.03,
-     0.03,
-     0,
-     0
-    ],
-    "avgPile": 9.1
-   },
-   "m-nomercy": {
-    "n": 30,
-    "winRate": 0.867,
-    "avgStars": 2.57,
-    "avgLossWave": 5,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0,
-     0,
-     0.67,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 4
-   },
-   "m-chaos": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 3,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 11.8
-   },
-   "m-bossrush": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.73,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0,
-     0,
-     1.33,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 10.3
-   }
-  },
-  {
-   "level": 18,
-   "name": "The Final Nap",
-   "normal": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 3,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 12.9
-   },
-   "nonan": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 3,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0,
-     0,
-     0.1,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 12.3
-   },
-   "hard": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.93,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.2,
-     0,
-     0.1,
-     0,
-     0.13,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 12.2
-   },
-   "hard-nonan": {
-    "n": 30,
-    "winRate": 0.967,
-    "avgStars": 2.53,
-    "avgLossWave": 7,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.87,
-     0,
-     1.23,
-     0,
-     0.07,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 10.6
-   },
-   "nightmare": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.97,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.33,
+     0.08,
      0,
      0,
      0,
@@ -3656,9 +3144,377 @@
      0
     ],
     "avgPile": 11.9
+   }
+  },
+  {
+   "level": 16,
+   "name": "Rat Kingdom",
+   "normal": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.9,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.08,
+     0,
+     0.57,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 10.9
+   },
+   "nonan": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.98,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0,
+     0,
+     0.08,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 11.4
+   },
+   "hard": {
+    "n": 60,
+    "winRate": 0.8,
+    "avgStars": 1.55,
+    "avgLossWave": 3.8,
+    "earlyLoss": 0.083,
+    "lostPerWave": [
+     0,
+     1.43,
+     0.97,
+     0,
+     3.47,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 5.8
+   },
+   "hard-nonan": {
+    "n": 60,
+    "winRate": 0.983,
+    "avgStars": 2.65,
+    "avgLossWave": 2,
+    "earlyLoss": 0.017,
+    "lostPerWave": [
+     0,
+     0.28,
+     0.13,
+     0,
+     1.32,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 10
+   },
+   "nightmare": {
+    "n": 60,
+    "winRate": 0.633,
+    "avgStars": 1.27,
+    "avgLossWave": 3.2,
+    "earlyLoss": 0.217,
+    "lostPerWave": [
+     0,
+     2.45,
+     1,
+     0,
+     3.2,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 4.3
    },
    "m-hard": {
-    "n": 30,
+    "n": 60,
+    "winRate": 0.95,
+    "avgStars": 2.23,
+    "avgLossWave": 2,
+    "earlyLoss": 0.05,
+    "lostPerWave": [
+     0,
+     0.55,
+     0.17,
+     0,
+     2.57,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 8.6
+   },
+   "m-speed": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.65,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0.07,
+     0.37,
+     0,
+     1.48,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 9.4
+   },
+   "m-nomercy": {
+    "n": 60,
+    "winRate": 0.933,
+    "avgStars": 2.62,
+    "avgLossWave": 5,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.08,
+     0,
+     0.48,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 4
+   },
+   "m-chaos": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.98,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.03,
+     0.07,
+     0.03,
+     0.03,
+     0,
+     0.12,
+     0,
+     0
+    ],
+    "avgPile": 11.4
+   },
+   "m-bossrush": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.9,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.08,
+     0,
+     0.63,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 10.9
+   }
+  },
+  {
+   "level": 17,
+   "name": "Steve's Revenge",
+   "normal": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.82,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0,
+     0,
+     0.95,
+     0,
+     0.02,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 10.6
+   },
+   "nonan": {
+    "n": 60,
+    "winRate": 0.967,
+    "avgStars": 1.77,
+    "avgLossWave": 8,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.23,
+     0,
+     5.18,
+     0,
+     0,
+     0.25,
+     0,
+     0
+    ],
+    "avgPile": 5.7
+   },
+   "hard": {
+    "n": 60,
+    "winRate": 0.817,
+    "avgStars": 1.48,
+    "avgLossWave": 6.5,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.18,
+     0.02,
+     5.17,
+     0,
+     0.78,
+     0.35,
+     0,
+     0
+    ],
+    "avgPile": 5.2
+   },
+   "hard-nonan": {
+    "n": 60,
+    "winRate": 0.467,
+    "avgStars": 0.6,
+    "avgLossWave": 6.4,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0.02,
+     0,
+     1.08,
+     0,
+     7.52,
+     0,
+     0.02,
+     1.35,
+     0,
+     0
+    ],
+    "avgPile": 1.7
+   },
+   "nightmare": {
+    "n": 60,
+    "winRate": 0.833,
+    "avgStars": 1.4,
+    "avgLossWave": 5.8,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0.03,
+     0,
+     0.53,
+     0,
+     6.23,
+     0,
+     0.15,
+     0.2,
+     0,
+     0
+    ],
+    "avgPile": 5
+   },
+   "m-hard": {
+    "n": 60,
+    "winRate": 0.833,
+    "avgStars": 1.5,
+    "avgLossWave": 5.5,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.22,
+     0,
+     5.73,
+     0,
+     0.23,
+     0.08,
+     0,
+     0
+    ],
+    "avgPile": 5.4
+   },
+   "m-speed": {
+    "n": 60,
+    "winRate": 0.967,
+    "avgStars": 2.23,
+    "avgLossWave": 5,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.03,
+     0,
+     3.57,
+     0,
+     0.13,
+     0.02,
+     0,
+     0
+    ],
+    "avgPile": 8.7
+   },
+   "m-nomercy": {
+    "n": 60,
+    "winRate": 0.883,
+    "avgStars": 2.57,
+    "avgLossWave": 5,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0,
+     0,
+     0.72,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 3.8
+   },
+   "m-chaos": {
+    "n": 60,
     "winRate": 1,
     "avgStars": 3,
     "avgLossWave": 0,
@@ -3666,7 +3522,171 @@
     "lostPerWave": [
      0,
      0,
-     0.17,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 11.5
+   },
+   "m-bossrush": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.82,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.02,
+     0,
+     0.95,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 10.9
+   }
+  },
+  {
+   "level": 18,
+   "name": "The Final Nap",
+   "normal": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 3,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 12.5
+   },
+   "nonan": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 3,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.03,
+     0,
+     0.05,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 12.3
+   },
+   "hard": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.95,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.23,
+     0,
+     0.08,
+     0,
+     0.07,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 12.1
+   },
+   "hard-nonan": {
+    "n": 60,
+    "winRate": 0.967,
+    "avgStars": 2.5,
+    "avgLossWave": 7,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.77,
+     0,
+     1.42,
+     0,
+     0.2,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 10.2
+   },
+   "nightmare": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.98,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 12.1
+   },
+   "m-hard": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 3,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.08,
+     0,
+     0.02,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 12.1
+   },
+   "m-speed": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 3,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.07,
      0,
      0,
      0,
@@ -3677,28 +3697,8 @@
     ],
     "avgPile": 12.2
    },
-   "m-speed": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 3,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.13,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 11.8
-   },
    "m-nomercy": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
     "avgStars": 3,
     "avgLossWave": 0,
@@ -3715,10 +3715,10 @@
      0,
      0
     ],
-    "avgPile": 5.9
+    "avgPile": 5.5
    },
    "m-chaos": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
     "avgStars": 3,
     "avgLossWave": 0,
@@ -3735,10 +3735,10 @@
      0,
      0
     ],
-    "avgPile": 12.6
+    "avgPile": 12.5
    },
    "m-bossrush": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
     "avgStars": 3,
     "avgLossWave": 0,
@@ -3762,155 +3762,155 @@
    "level": 19,
    "name": "Scrapyard Magnet",
    "normal": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.97,
+    "avgStars": 2.98,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
+     0,
+     0.42,
+     0,
+     0.05,
+     0,
+     0.02,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 11.4
+   },
+   "nonan": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.87,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0.13,
      0,
      0.63,
      0,
-     0.07,
+     0.35,
      0,
+     0.05,
      0.03,
      0,
-     0,
      0
     ],
-    "avgPile": 10.9
-   },
-   "nonan": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.83,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0.27,
-     0,
-     0.7,
-     0,
-     0.4,
-     0,
-     0.07,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 10.6
+    "avgPile": 11
    },
    "hard": {
-    "n": 30,
-    "winRate": 0.6,
-    "avgStars": 1.3,
+    "n": 60,
+    "winRate": 0.567,
+    "avgStars": 1.18,
     "avgLossWave": 5,
-    "earlyLoss": 0.167,
+    "earlyLoss": 0.15,
     "lostPerWave": [
-     2,
-     0.47,
-     1.9,
+     2.33,
+     0.43,
+     1.92,
      0,
-     1.63,
-     0.17,
-     0.77,
-     0.07,
+     1.33,
+     0.08,
+     1.07,
+     0.18,
      0,
      0
     ],
-    "avgPile": 4.5
+    "avgPile": 4.2
    },
    "hard-nonan": {
-    "n": 30,
-    "winRate": 0.8,
-    "avgStars": 1.17,
-    "avgLossWave": 5.5,
-    "earlyLoss": 0.033,
+    "n": 60,
+    "winRate": 0.667,
+    "avgStars": 1,
+    "avgLossWave": 4.8,
+    "earlyLoss": 0.133,
     "lostPerWave": [
-     2.5,
-     0.77,
-     1.87,
+     2.77,
+     0.88,
+     1.88,
      0,
-     1.53,
+     1.3,
      0,
-     0.53,
-     0.33,
+     0.57,
+     0.43,
      0,
      0
     ],
-    "avgPile": 3.7
+    "avgPile": 3.4
    },
    "nightmare": {
-    "n": 30,
+    "n": 60,
     "winRate": 0.6,
-    "avgStars": 1.13,
+    "avgStars": 1.02,
     "avgLossWave": 3.4,
-    "earlyLoss": 0.267,
+    "earlyLoss": 0.3,
     "lostPerWave": [
-     3.57,
-     0.93,
-     1.77,
-     0,
-     0.97,
-     0.23,
+     3.1,
+     1.22,
+     2.22,
+     0.1,
+     0.95,
+     0.12,
+     0.08,
      0.03,
-     0.07,
      0,
      0
     ],
-    "avgPile": 4.4
+    "avgPile": 3.6
    },
    "m-hard": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.3,
-    "avgLossWave": 0,
+    "n": 60,
+    "winRate": 0.983,
+    "avgStars": 2.42,
+    "avgLossWave": 7,
     "earlyLoss": 0,
     "lostPerWave": [
-     0.37,
-     0.17,
-     0.93,
+     0.25,
+     0.2,
+     0.78,
      0,
-     1.27,
+     1.05,
      0,
-     0.6,
-     0.23,
+     0.7,
+     0.12,
      0,
      0
     ],
-    "avgPile": 8.1
+    "avgPile": 8.7
    },
    "m-speed": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.8,
+    "avgStars": 2.78,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
-     0.3,
+     0.2,
      0,
-     0.87,
+     0.92,
      0,
-     0.53,
+     0.47,
      0,
      0.2,
      0,
      0,
      0
     ],
-    "avgPile": 10.2
+    "avgPile": 10.1
    },
    "m-nomercy": {
-    "n": 30,
-    "winRate": 0.967,
-    "avgStars": 2.47,
+    "n": 60,
+    "winRate": 0.983,
+    "avgStars": 2.67,
     "avgLossWave": 3,
-    "earlyLoss": 0.033,
+    "earlyLoss": 0.017,
     "lostPerWave": [
      0,
      0,
-     0.6,
+     0.4,
      0,
      0.03,
      0,
@@ -3919,40 +3919,40 @@
      0,
      0
     ],
-    "avgPile": 3.9
+    "avgPile": 4.4
    },
    "m-chaos": {
-    "n": 30,
-    "winRate": 0.967,
-    "avgStars": 2.8,
+    "n": 60,
+    "winRate": 0.983,
+    "avgStars": 2.87,
     "avgLossWave": 4,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
+     0.32,
      0.3,
-     0.47,
-     0.13,
+     0.07,
      0,
      0,
      0,
      0,
      0
     ],
-    "avgPile": 11.2
+    "avgPile": 11.4
    },
    "m-bossrush": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.97,
+    "avgStars": 2.98,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     0.43,
+     0.37,
      0,
-     0,
+     0.02,
      0,
      0,
      0,
@@ -3966,189 +3966,189 @@
    "level": 20,
    "name": "Blackout Storm",
    "normal": {
-    "n": 30,
+    "n": 60,
     "winRate": 0.967,
-    "avgStars": 2.53,
+    "avgStars": 2.5,
     "avgLossWave": 8,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     0.03,
+     0.05,
      0,
-     0.9,
+     1.03,
      0,
-     0.17,
-     1.27,
+     0.35,
+     1.07,
      0,
      0
     ],
-    "avgPile": 10
+    "avgPile": 9.5
    },
    "nonan": {
-    "n": 30,
+    "n": 60,
     "winRate": 0.9,
-    "avgStars": 1.07,
+    "avgStars": 1.17,
     "avgLossWave": 8,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     0.47,
+     0.38,
      0,
-     0.03,
+     0.07,
      0,
      0.23,
-     6.43,
+     6.63,
      0,
      0
     ],
-    "avgPile": 3.7
+    "avgPile": 4.1
    },
    "hard": {
-    "n": 30,
-    "winRate": 0.267,
-    "avgStars": 0.43,
-    "avgLossWave": 7.5,
+    "n": 60,
+    "winRate": 0.35,
+    "avgStars": 0.58,
+    "avgLossWave": 7.6,
     "earlyLoss": 0,
     "lostPerWave": [
-     0.17,
+     0.18,
      0,
-     0.7,
+     0.5,
      0,
-     2.67,
-     1.1,
-     2.1,
-     4.07,
+     2.38,
+     0.87,
+     2.03,
+     4.62,
      0,
      0
     ],
-    "avgPile": 1.6
+    "avgPile": 1.9
    },
    "hard-nonan": {
-    "n": 30,
-    "winRate": 0.467,
+    "n": 60,
+    "winRate": 0.433,
     "avgStars": 0.47,
-    "avgLossWave": 7.9,
+    "avgLossWave": 8,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     1.33,
+     1.23,
      0,
-     0.23,
+     0.45,
      0,
-     1.8,
-     7.4,
+     2.07,
+     7.02,
      0,
      0
     ],
     "avgPile": 1.6
    },
    "nightmare": {
-    "n": 30,
-    "winRate": 0.4,
-    "avgStars": 0.83,
-    "avgLossWave": 5.9,
-    "earlyLoss": 0.1,
+    "n": 60,
+    "winRate": 0.367,
+    "avgStars": 0.72,
+    "avgLossWave": 5.8,
+    "earlyLoss": 0.133,
     "lostPerWave": [
-     0.17,
-     0.27,
-     3.2,
-     0.1,
-     1.9,
-     1.23,
-     0.1,
-     1.9,
+     0.48,
+     0.25,
+     3.42,
+     0.08,
+     1.93,
+     0.97,
+     0.3,
+     1.75,
      0,
      0
     ],
-    "avgPile": 2.9
+    "avgPile": 2.4
    },
    "m-hard": {
-    "n": 30,
-    "winRate": 0.533,
-    "avgStars": 1.07,
-    "avgLossWave": 7.6,
+    "n": 60,
+    "winRate": 0.617,
+    "avgStars": 1.03,
+    "avgLossWave": 7.7,
     "earlyLoss": 0,
     "lostPerWave": [
-     0.07,
+     0.03,
      0,
-     0.23,
+     0.22,
      0,
-     2.23,
-     0.43,
-     1.73,
-     3.93,
+     2.13,
+     0.33,
+     1.38,
+     4.47,
      0,
      0
     ],
-    "avgPile": 3.7
+    "avgPile": 3.6
    },
    "m-speed": {
-    "n": 30,
-    "winRate": 0.833,
+    "n": 60,
+    "winRate": 0.867,
     "avgStars": 1.97,
     "avgLossWave": 8,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
+     0.07,
+     0.15,
      0,
-     0.17,
+     1.35,
      0,
-     1,
-     0,
-     0.73,
-     2.7,
+     1.1,
+     2.12,
      0,
      0
     ],
-    "avgPile": 7.2
+    "avgPile": 7.1
    },
    "m-nomercy": {
-    "n": 30,
-    "winRate": 0.767,
-    "avgStars": 1.97,
-    "avgLossWave": 6.1,
+    "n": 60,
+    "winRate": 0.8,
+    "avgStars": 1.92,
+    "avgLossWave": 5.9,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     0.03,
+     0.05,
      0,
-     0.9,
+     0.98,
      0,
-     0.17,
-     0.77,
+     0.23,
+     0.57,
      0,
      0
     ],
-    "avgPile": 3
+    "avgPile": 2.9
    },
    "m-chaos": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.73,
+    "avgStars": 2.77,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     0.03,
-     0.07,
+     0.02,
+     0.08,
      0.07,
      0,
      0,
-     1.13,
+     0.95,
      0,
      0
     ],
-    "avgPile": 10.3
+    "avgPile": 10.8
    },
    "m-bossrush": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.93,
+    "avgStars": 2.92,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
@@ -4156,21 +4156,21 @@
      0,
      0.07,
      0,
-     0.17,
+     0.37,
      0,
-     0.03,
-     0.2,
+     0.02,
+     0.1,
      0,
      0
     ],
-    "avgPile": 12.2
+    "avgPile": 11.6
    }
   },
   {
    "level": 21,
    "name": "Conveyor Factory",
    "normal": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
     "avgStars": 3,
     "avgLossWave": 0,
@@ -4183,182 +4183,182 @@
      0,
      0,
      0,
-     0.03,
+     0.07,
      0,
      0
     ],
-    "avgPile": 11.8
+    "avgPile": 11.5
    },
    "nonan": {
-    "n": 30,
-    "winRate": 0.9,
-    "avgStars": 1.7,
-    "avgLossWave": 7.3,
+    "n": 60,
+    "winRate": 0.933,
+    "avgStars": 1.8,
+    "avgLossWave": 7.5,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
-     0,
-     1.33,
-     0,
-     2.93,
-     0,
-     0.7,
-     0.47,
-     0,
-     0
-    ],
-    "avgPile": 6.7
-   },
-   "hard": {
-    "n": 30,
-    "winRate": 0.867,
-    "avgStars": 1.7,
-    "avgLossWave": 5.8,
-    "earlyLoss": 0.033,
-    "lostPerWave": [
-     2.3,
-     0.37,
-     0.67,
-     0.57,
-     0.3,
-     0,
-     0.5,
-     1.23,
-     0,
-     0
-    ],
-    "avgPile": 6.3
-   },
-   "hard-nonan": {
-    "n": 30,
-    "winRate": 0.3,
-    "avgStars": 0.33,
-    "avgLossWave": 6.1,
-    "earlyLoss": 0.067,
-    "lostPerWave": [
-     0,
-     0,
-     4.1,
-     0,
-     4.43,
      0,
      1.3,
-     0.5,
+     0,
+     2.8,
+     0,
+     0.77,
+     0.27,
      0,
      0
     ],
-    "avgPile": 1
+    "avgPile": 6.6
+   },
+   "hard": {
+    "n": 60,
+    "winRate": 0.9,
+    "avgStars": 1.82,
+    "avgLossWave": 6.2,
+    "earlyLoss": 0.017,
+    "lostPerWave": [
+     1.58,
+     0.33,
+     0.45,
+     0.63,
+     0.37,
+     0.1,
+     0.63,
+     1.05,
+     0,
+     0
+    ],
+    "avgPile": 6.8
+   },
+   "hard-nonan": {
+    "n": 60,
+    "winRate": 0.367,
+    "avgStars": 0.48,
+    "avgLossWave": 6.3,
+    "earlyLoss": 0.033,
+    "lostPerWave": [
+     0,
+     0,
+     3.8,
+     0,
+     4.35,
+     0,
+     1.33,
+     0.4,
+     0,
+     0
+    ],
+    "avgPile": 1.6
    },
    "nightmare": {
-    "n": 30,
-    "winRate": 0.167,
-    "avgStars": 0.33,
+    "n": 60,
+    "winRate": 0.2,
+    "avgStars": 0.42,
     "avgLossWave": 3,
-    "earlyLoss": 0.8,
+    "earlyLoss": 0.783,
     "lostPerWave": [
-     2.1,
-     0.27,
-     6.83,
-     0.1,
+     1.88,
+     0.42,
+     6.87,
+     0.05,
      0,
      0,
-     0,
+     0.03,
      0,
      0,
      0
     ],
-    "avgPile": 1.2
+    "avgPile": 1.6
    },
    "m-hard": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.9,
+    "avgStars": 2.88,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0.2,
      0,
+     0.05,
+     0.22,
+     0.08,
      0,
-     0.27,
-     0.07,
-     0,
-     0.2,
-     0,
+     0.17,
+     0.02,
      0,
      0
     ],
-    "avgPile": 11.5
+    "avgPile": 11.6
    },
    "m-speed": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.93,
+    "avgStars": 2.95,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
-     0.17,
+     0.08,
      0,
      0,
-     0,
-     0,
-     0,
-     0.13,
-     0.03,
-     0,
-     0
-    ],
-    "avgPile": 11.7
-   },
-   "m-nomercy": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 3,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0.03,
-     0,
-     0
-    ],
-    "avgPile": 4.8
-   },
-   "m-chaos": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 3,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
+     0.08,
+     0.02,
      0,
      0.07,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
+     0.02,
      0,
      0
     ],
     "avgPile": 11.5
    },
-   "m-bossrush": {
-    "n": 30,
-    "winRate": 0.867,
-    "avgStars": 2.23,
-    "avgLossWave": 3,
-    "earlyLoss": 0.133,
+   "m-nomercy": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.97,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     3.2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.07,
+     0,
+     0
+    ],
+    "avgPile": 4.5
+   },
+   "m-chaos": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 3,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0.03,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 12
+   },
+   "m-bossrush": {
+    "n": 60,
+    "winRate": 0.85,
+    "avgStars": 2.22,
+    "avgLossWave": 3,
+    "earlyLoss": 0.15,
+    "lostPerWave": [
+     0,
+     0,
+     3.23,
      0,
      0,
      0,
@@ -4374,7 +4374,27 @@
    "level": 22,
    "name": "Ice Rink",
    "normal": {
-    "n": 30,
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.93,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.12,
+     0,
+     0.47,
+     0,
+     0.02,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 11.4
+   },
+   "nonan": {
+    "n": 60,
     "winRate": 1,
     "avgStars": 2.9,
     "avgLossWave": 0,
@@ -4382,9 +4402,149 @@
     "lostPerWave": [
      0,
      0,
+     0.27,
+     0,
+     0.18,
+     0,
+     0.25,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 10.9
+   },
+   "hard": {
+    "n": 60,
+    "winRate": 0.733,
+    "avgStars": 1.37,
+    "avgLossWave": 6.2,
+    "earlyLoss": 0.017,
+    "lostPerWave": [
+     0,
+     0.42,
+     0.53,
+     1.12,
+     2.78,
+     0.25,
+     1.02,
+     0.8,
+     0,
+     0
+    ],
+    "avgPile": 4.7
+   },
+   "hard-nonan": {
+    "n": 60,
+    "winRate": 0.8,
+    "avgStars": 1.47,
+    "avgLossWave": 6.8,
+    "earlyLoss": 0.017,
+    "lostPerWave": [
+     0.15,
+     0.07,
+     1.77,
+     0.05,
+     1.18,
+     0,
+     2.42,
+     0.92,
+     0,
+     0
+    ],
+    "avgPile": 5.2
+   },
+   "nightmare": {
+    "n": 60,
+    "winRate": 0.567,
+    "avgStars": 0.9,
+    "avgLossWave": 4.3,
+    "earlyLoss": 0.183,
+    "lostPerWave": [
+     0.02,
+     0.4,
+     3.68,
+     0.28,
+     2.3,
+     0.92,
+     0.13,
+     0.5,
+     0,
+     0
+    ],
+    "avgPile": 3.3
+   },
+   "m-hard": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.7,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.22,
+     0.1,
+     1.12,
+     0,
+     0.23,
      0.17,
      0,
-     0.4,
+     0
+    ],
+    "avgPile": 10.2
+   },
+   "m-speed": {
+    "n": 60,
+    "winRate": 0.983,
+    "avgStars": 2.55,
+    "avgLossWave": 7,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0.23,
+     0.2,
+     0.15,
+     1.67,
+     0.02,
+     0.15,
+     0.1,
+     0,
+     0
+    ],
+    "avgPile": 9
+   },
+   "m-nomercy": {
+    "n": 60,
+    "winRate": 0.95,
+    "avgStars": 2.65,
+    "avgLossWave": 4.3,
+    "earlyLoss": 0.017,
+    "lostPerWave": [
+     0,
+     0,
+     0.12,
+     0,
+     0.43,
+     0,
+     0.02,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 4.3
+   },
+   "m-chaos": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.92,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.3,
+     0.15,
+     0.03,
      0,
      0,
      0,
@@ -4393,168 +4553,8 @@
     ],
     "avgPile": 11.8
    },
-   "nonan": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.83,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.27,
-     0,
-     0.33,
-     0,
-     0.3,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 11.2
-   },
-   "hard": {
-    "n": 30,
-    "winRate": 0.7,
-    "avgStars": 1.4,
-    "avgLossWave": 6.1,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0.37,
-     0.67,
-     0.97,
-     3,
-     0.43,
-     0.8,
-     0.57,
-     0,
-     0
-    ],
-    "avgPile": 4.9
-   },
-   "hard-nonan": {
-    "n": 30,
-    "winRate": 0.833,
-    "avgStars": 1.53,
-    "avgLossWave": 6.8,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0.1,
-     0.13,
-     1.57,
-     0.1,
-     1.17,
-     0,
-     2.13,
-     0.97,
-     0,
-     0
-    ],
-    "avgPile": 5.3
-   },
-   "nightmare": {
-    "n": 30,
-    "winRate": 0.533,
-    "avgStars": 0.9,
-    "avgLossWave": 4.2,
-    "earlyLoss": 0.2,
-    "lostPerWave": [
-     0,
-     0.37,
-     4.23,
-     0.23,
-     2.2,
-     0.37,
-     0.07,
-     0.43,
-     0,
-     0
-    ],
-    "avgPile": 3.4
-   },
-   "m-hard": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.7,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.13,
-     0.17,
-     1,
-     0,
-     0.23,
-     0.1,
-     0,
-     0
-    ],
-    "avgPile": 10.4
-   },
-   "m-speed": {
-    "n": 30,
-    "winRate": 0.967,
-    "avgStars": 2.53,
-    "avgLossWave": 7,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0.3,
-     0.17,
-     0.23,
-     1.37,
-     0.03,
-     0.07,
-     0.13,
-     0,
-     0
-    ],
-    "avgPile": 9.1
-   },
-   "m-nomercy": {
-    "n": 30,
-    "winRate": 0.933,
-    "avgStars": 2.63,
-    "avgLossWave": 4,
-    "earlyLoss": 0.033,
-    "lostPerWave": [
-     0,
-     0,
-     0.17,
-     0,
-     0.33,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 4.8
-   },
-   "m-chaos": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.93,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.4,
-     0.1,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 11.4
-   },
    "m-bossrush": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
     "avgStars": 2.9,
     "avgLossWave": 0,
@@ -4562,183 +4562,431 @@
     "lostPerWave": [
      0,
      0,
-     0.1,
+     0.12,
      0,
-     0.47,
+     0.5,
      0,
      0,
      0,
      0,
      0
     ],
-    "avgPile": 11.1
+    "avgPile": 11
    }
   },
   {
    "level": 23,
    "name": "Cliff Top Gusts",
    "normal": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.97,
+    "avgStars": 2.93,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     0.07,
-     0,
-     0,
-     0,
-     0.13,
      0.03,
+     0,
+     0,
+     0,
+     0.18,
+     0.23,
      0,
      0
     ],
-    "avgPile": 12.3
+    "avgPile": 11.6
    },
    "nonan": {
-    "n": 30,
-    "winRate": 0.7,
-    "avgStars": 1.07,
-    "avgLossWave": 7,
+    "n": 60,
+    "winRate": 0.567,
+    "avgStars": 0.88,
+    "avgLossWave": 7.1,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     1.43,
+     1.37,
      0,
-     1.77,
+     2.03,
      0,
-     4.43,
-     0.4,
+     4.53,
+     0.47,
      0,
      0
     ],
-    "avgPile": 3.8
+    "avgPile": 3.2
    },
    "hard": {
-    "n": 30,
-    "winRate": 0.967,
-    "avgStars": 2.27,
+    "n": 60,
+    "winRate": 0.95,
+    "avgStars": 2.3,
     "avgLossWave": 8,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     0.23,
+     0.3,
      0,
+     0.02,
      0,
-     0,
-     0.97,
-     2.17,
+     1.28,
+     1.78,
      0,
      0
     ],
     "avgPile": 8.3
    },
    "hard-nonan": {
-    "n": 30,
-    "winRate": 0.033,
-    "avgStars": 0.03,
+    "n": 60,
+    "winRate": 0.083,
+    "avgStars": 0.1,
+    "avgLossWave": 7.2,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     2.25,
+     0,
+     2.43,
+     0,
+     5.92,
+     0.75,
+     0,
+     0
+    ],
+    "avgPile": 0.3
+   },
+   "nightmare": {
+    "n": 60,
+    "winRate": 0.933,
+    "avgStars": 2.02,
+    "avgLossWave": 6.3,
+    "earlyLoss": 0.017,
+    "lostPerWave": [
+     0.07,
+     0.08,
+     2.43,
+     0,
+     0.05,
+     0,
+     1,
+     0.73,
+     0,
+     0
+    ],
+    "avgPile": 7.1
+   },
+   "m-hard": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.82,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.15,
+     0,
+     0.02,
+     0,
+     0.83,
+     0.22,
+     0,
+     0
+    ],
+    "avgPile": 10.7
+   },
+   "m-speed": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.82,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.02,
+     0,
+     0.03,
+     0,
+     0.33,
+     0.62,
+     0,
+     0
+    ],
+    "avgPile": 11.1
+   },
+   "m-nomercy": {
+    "n": 60,
+    "winRate": 0.95,
+    "avgStars": 2.77,
+    "avgLossWave": 7.7,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.03,
+     0,
+     0,
+     0,
+     0.18,
+     0.2,
+     0,
+     0
+    ],
+    "avgPile": 4.6
+   },
+   "m-chaos": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 3,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.02,
+     0.03,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 11.6
+   },
+   "m-bossrush": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.98,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.05,
+     0,
+     0,
+     0,
+     0.03,
+     0.08,
+     0,
+     0
+    ],
+    "avgPile": 11.6
+   }
+  },
+  {
+   "level": 24,
+   "name": "Sinkhole Street",
+   "normal": {
+    "n": 60,
+    "winRate": 0.833,
+    "avgStars": 1.48,
     "avgLossWave": 7.3,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
+     0.1,
+     0.08,
      0,
-     2.53,
+     1.6,
      0,
-     2.27,
-     0,
-     6.07,
-     0.87,
+     4.12,
+     0.53,
      0,
      0
     ],
-    "avgPile": 0.1
+    "avgPile": 5.4
    },
-   "nightmare": {
-    "n": 30,
-    "winRate": 0.9,
-    "avgStars": 2.03,
-    "avgLossWave": 6,
-    "earlyLoss": 0.033,
+   "nonan": {
+    "n": 60,
+    "winRate": 1,
+    "avgStars": 2.82,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
     "lostPerWave": [
-     0.13,
      0,
-     2.4,
      0,
+     0.55,
+     0,
+     0.02,
+     0,
+     0.57,
      0.1,
      0,
-     1.27,
-     0.47,
+     0
+    ],
+    "avgPile": 10.1
+   },
+   "hard": {
+    "n": 60,
+    "winRate": 0.05,
+    "avgStars": 0.07,
+    "avgLossWave": 5.5,
+    "earlyLoss": 0.1,
+    "lostPerWave": [
+     0.03,
+     3.9,
+     0.87,
+     0.48,
+     3.8,
+     0.02,
+     1.62,
+     0.17,
      0,
      0
     ],
-    "avgPile": 7.4
+    "avgPile": 0.3
+   },
+   "hard-nonan": {
+    "n": 60,
+    "winRate": 0.667,
+    "avgStars": 1.23,
+    "avgLossWave": 7.5,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0.03,
+     0,
+     2,
+     0,
+     0.55,
+     0,
+     2.87,
+     1.98,
+     0,
+     0
+    ],
+    "avgPile": 4.4
+   },
+   "nightmare": {
+    "n": 60,
+    "winRate": 0,
+    "avgStars": 0,
+    "avgLossWave": 3.4,
+    "earlyLoss": 0.833,
+    "lostPerWave": [
+     0.07,
+     3.75,
+     5.98,
+     0.03,
+     0.37,
+     0,
+     0.28,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 0
    },
    "m-hard": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.77,
-    "avgLossWave": 0,
+    "n": 60,
+    "winRate": 0.283,
+    "avgStars": 0.42,
+    "avgLossWave": 7.1,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
+     0.38,
+     0.28,
+     0.07,
+     3.95,
      0,
-     0.17,
-     0,
-     0,
-     0,
-     1.2,
-     0.17,
+     4.93,
+     0.4,
      0,
      0
     ],
-    "avgPile": 10.4
+    "avgPile": 1.6
    },
    "m-speed": {
-    "n": 30,
+    "n": 60,
+    "winRate": 0.417,
+    "avgStars": 0.58,
+    "avgLossWave": 6.8,
+    "earlyLoss": 0.017,
+    "lostPerWave": [
+     0,
+     1.42,
+     0.17,
+     0.17,
+     3.23,
+     0,
+     3.92,
+     0.58,
+     0,
+     0
+    ],
+    "avgPile": 2
+   },
+   "m-nomercy": {
+    "n": 60,
+    "winRate": 0.35,
+    "avgStars": 0.63,
+    "avgLossWave": 6.2,
+    "earlyLoss": 0.017,
+    "lostPerWave": [
+     0,
+     0.1,
+     0.08,
+     0,
+     1.4,
+     0,
+     1.77,
+     0.07,
+     0,
+     0
+    ],
+    "avgPile": 1.1
+   },
+   "m-chaos": {
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.83,
+    "avgStars": 2.9,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     0.03,
-     0,
-     0,
-     0,
+     0.25,
      0.23,
-     0.57,
+     0,
+     0,
+     0,
+     0,
      0,
      0
     ],
-    "avgPile": 11.3
+    "avgPile": 11.7
    },
-   "m-nomercy": {
-    "n": 30,
-    "winRate": 0.967,
-    "avgStars": 2.87,
-    "avgLossWave": 7,
-    "earlyLoss": 0,
+   "m-bossrush": {
+    "n": 60,
+    "winRate": 0.983,
+    "avgStars": 2.73,
+    "avgLossWave": 3,
+    "earlyLoss": 0.017,
     "lostPerWave": [
      0,
+     0.1,
+     0.78,
      0,
-     0.07,
+     0.27,
      0,
-     0,
-     0,
-     0.13,
-     0.03,
+     0.38,
+     0.02,
      0,
      0
     ],
-    "avgPile": 5.3
-   },
-   "m-chaos": {
-    "n": 30,
+    "avgPile": 10
+   }
+  },
+  {
+   "level": 25,
+   "name": "Trampoline Park",
+   "normal": {
+    "n": 60,
     "winRate": 1,
     "avgStars": 3,
     "avgLossWave": 0,
@@ -4757,336 +5005,88 @@
     ],
     "avgPile": 11.9
    },
-   "m-bossrush": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 3,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0.07,
-     0,
-     0
-    ],
-    "avgPile": 11.8
-   }
-  },
-  {
-   "level": 24,
-   "name": "Sinkhole Street",
-   "normal": {
-    "n": 30,
-    "winRate": 0.9,
-    "avgStars": 1.53,
-    "avgLossWave": 7.3,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0.1,
-     0.03,
-     0,
-     1.73,
-     0,
-     3.73,
-     0.6,
-     0,
-     0
-    ],
-    "avgPile": 5.1
-   },
    "nonan": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.83,
+    "avgStars": 2.38,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     0.6,
+     0.87,
      0,
-     0.03,
-     0,
-     0.5,
-     0.1,
-     0,
-     0
-    ],
-    "avgPile": 10.2
-   },
-   "hard": {
-    "n": 30,
-    "winRate": 0.033,
-    "avgStars": 0.03,
-    "avgLossWave": 5.5,
-    "earlyLoss": 0.067,
-    "lostPerWave": [
-     0.07,
-     4,
-     0.73,
-     0.5,
-     4.1,
-     0.03,
-     1.83,
-     0.03,
-     0,
-     0
-    ],
-    "avgPile": 0.2
-   },
-   "hard-nonan": {
-    "n": 30,
-    "winRate": 0.7,
-    "avgStars": 1.27,
-    "avgLossWave": 7.6,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0.03,
-     0,
-     2.03,
-     0,
-     0.4,
-     0,
-     2.97,
      1.77,
      0,
-     0
-    ],
-    "avgPile": 4.5
-   },
-   "nightmare": {
-    "n": 30,
-    "winRate": 0,
-    "avgStars": 0,
-    "avgLossWave": 3.3,
-    "earlyLoss": 0.9,
-    "lostPerWave": [
-     0,
-     3.5,
-     6.17,
-     0,
-     0.1,
-     0,
-     0.43,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 0
-   },
-   "m-hard": {
-    "n": 30,
-    "winRate": 0.267,
-    "avgStars": 0.37,
-    "avgLossWave": 7,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0.2,
-     0.33,
-     0,
-     4.47,
-     0,
-     5.3,
-     0.3,
-     0,
-     0
-    ],
-    "avgPile": 1.4
-   },
-   "m-speed": {
-    "n": 30,
-    "winRate": 0.4,
-    "avgStars": 0.57,
-    "avgLossWave": 6.9,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     1.1,
-     0.23,
-     0.27,
-     3.63,
-     0,
-     3.53,
-     0.57,
-     0,
-     0
-    ],
-    "avgPile": 2
-   },
-   "m-nomercy": {
-    "n": 30,
-    "winRate": 0.333,
-    "avgStars": 0.67,
-    "avgLossWave": 5.8,
-    "earlyLoss": 0.033,
-    "lostPerWave": [
-     0,
-     0.1,
-     0.03,
-     0,
-     1.43,
-     0,
-     1.6,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 1
-   },
-   "m-chaos": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.97,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.17,
-     0.1,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 11.6
-   },
-   "m-bossrush": {
-    "n": 30,
-    "winRate": 0.967,
-    "avgStars": 2.6,
-    "avgLossWave": 3,
-    "earlyLoss": 0.033,
-    "lostPerWave": [
-     0,
-     0.1,
-     1.2,
-     0,
-     0.23,
-     0,
-     0.53,
-     0.03,
-     0,
-     0
-    ],
-    "avgPile": 9.2
-   }
-  },
-  {
-   "level": 25,
-   "name": "Trampoline Park",
-   "normal": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 3,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 11.8
-   },
-   "nonan": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.37,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     0.93,
-     0,
-     1.73,
-     0,
-     0.33,
-     0,
+     0.22,
+     0.02,
      0,
      0
     ],
     "avgPile": 8.5
    },
    "hard": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 3,
+    "avgStars": 2.98,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
-     0,
-     0,
-     0.13,
-     0,
-     0.03,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 11.6
-   },
-   "hard-nonan": {
-    "n": 30,
-    "winRate": 0.567,
-    "avgStars": 0.8,
-    "avgLossWave": 6.9,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     3.07,
-     0,
-     4.03,
-     0,
-     1.83,
-     0.23,
-     0,
-     0
-    ],
-    "avgPile": 2.5
-   },
-   "nightmare": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.7,
-    "avgLossWave": 0,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0.03,
-     1.13,
      0,
      0,
      0.17,
      0,
-     0.07,
+     0.02,
+     0,
+     0,
+     0,
      0,
      0
     ],
-    "avgPile": 10.5
+    "avgPile": 11.8
+   },
+   "hard-nonan": {
+    "n": 60,
+    "winRate": 0.583,
+    "avgStars": 0.85,
+    "avgLossWave": 6.8,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     2.88,
+     0,
+     4.07,
+     0,
+     1.62,
+     0.27,
+     0,
+     0
+    ],
+    "avgPile": 3
+   },
+   "nightmare": {
+    "n": 60,
+    "winRate": 0.95,
+    "avgStars": 2.58,
+    "avgLossWave": 4,
+    "earlyLoss": 0.033,
+    "lostPerWave": [
+     0,
+     0.02,
+     1.45,
+     0,
+     0,
+     0.28,
+     0,
+     0.03,
+     0,
+     0
+    ],
+    "avgPile": 10
    },
    "m-hard": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
     "avgStars": 3,
     "avgLossWave": 0,
@@ -5094,19 +5094,19 @@
     "lostPerWave": [
      0,
      0,
+     0.02,
      0,
-     0,
-     0.03,
+     0.02,
      0,
      0,
      0,
      0,
      0
     ],
-    "avgPile": 10.9
+    "avgPile": 11.7
    },
    "m-speed": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
     "avgStars": 3,
     "avgLossWave": 0,
@@ -5126,7 +5126,7 @@
     "avgPile": 12
    },
    "m-nomercy": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
     "avgStars": 3,
     "avgLossWave": 0,
@@ -5143,10 +5143,10 @@
      0,
      0
     ],
-    "avgPile": 4.8
+    "avgPile": 4.9
    },
    "m-chaos": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
     "avgStars": 3,
     "avgLossWave": 0,
@@ -5163,10 +5163,10 @@
      0,
      0
     ],
-    "avgPile": 11.7
+    "avgPile": 11.6
    },
    "m-bossrush": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
     "avgStars": 3,
     "avgLossWave": 0,
@@ -5174,7 +5174,7 @@
     "lostPerWave": [
      0,
      0,
-     0,
+     0.02,
      0,
      0,
      0,
@@ -5183,104 +5183,104 @@
      0,
      0
     ],
-    "avgPile": 11.3
+    "avgPile": 11.5
    }
   },
   {
    "level": 26,
    "name": "Sprinkler Lawn",
    "normal": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.87,
+    "avgStars": 2.83,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
+     0.13,
      0,
+     0.37,
+     0.03,
+     0.13,
      0,
+     0.12,
      0.3,
-     0,
-     0.23,
-     0,
-     0.1,
-     0.23,
      0,
      0
     ],
     "avgPile": 10.8
    },
    "nonan": {
-    "n": 30,
-    "winRate": 0.733,
-    "avgStars": 1.37,
-    "avgLossWave": 7.8,
+    "n": 60,
+    "winRate": 0.667,
+    "avgStars": 1.3,
+    "avgLossWave": 7.5,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     1.7,
+     1.88,
      0,
-     1.57,
+     1.6,
      0,
-     1.9,
-     1.2,
+     2.17,
+     1.1,
      0,
      0
     ],
-    "avgPile": 5
+    "avgPile": 4.5
    },
    "hard": {
-    "n": 30,
-    "winRate": 0.3,
-    "avgStars": 0.43,
-    "avgLossWave": 4.7,
-    "earlyLoss": 0.333,
+    "n": 60,
+    "winRate": 0.217,
+    "avgStars": 0.35,
+    "avgLossWave": 4.4,
+    "earlyLoss": 0.4,
     "lostPerWave": [
-     0.5,
-     1.07,
-     4.97,
-     1.13,
-     0.67,
+     1.72,
+     0.82,
+     4.57,
+     1.38,
+     0.42,
      0.07,
-     0.63,
-     0.7,
+     0.37,
+     0.58,
      0,
      0
     ],
-    "avgPile": 1.5
+    "avgPile": 1.1
    },
    "hard-nonan": {
-    "n": 30,
-    "winRate": 0.1,
-    "avgStars": 0.17,
-    "avgLossWave": 5.3,
-    "earlyLoss": 0.233,
+    "n": 60,
+    "winRate": 0.05,
+    "avgStars": 0.08,
+    "avgLossWave": 5.5,
+    "earlyLoss": 0.25,
     "lostPerWave": [
-     0.1,
-     0.4,
-     5.5,
-     0.43,
-     2.33,
      0.07,
-     1.37,
-     0.23,
+     0.2,
+     5.53,
+     0.27,
+     2.57,
+     0.07,
+     1.72,
+     0.27,
      0,
      0
     ],
-    "avgPile": 0.5
+    "avgPile": 0.3
    },
    "nightmare": {
-    "n": 30,
+    "n": 60,
     "winRate": 0,
     "avgStars": 0,
-    "avgLossWave": 2.9,
-    "earlyLoss": 1,
+    "avgLossWave": 2.8,
+    "earlyLoss": 0.983,
     "lostPerWave": [
-     2.4,
-     1.73,
-     6.53,
+     3.17,
+     1.33,
+     6.22,
      0,
-     0,
+     0.02,
      0,
      0,
      0,
@@ -5290,200 +5290,200 @@
     "avgPile": 0
    },
    "m-hard": {
-    "n": 30,
-    "winRate": 0.667,
-    "avgStars": 1.47,
-    "avgLossWave": 5.3,
-    "earlyLoss": 0.067,
+    "n": 60,
+    "winRate": 0.733,
+    "avgStars": 1.58,
+    "avgLossWave": 5.1,
+    "earlyLoss": 0.05,
     "lostPerWave": [
-     0,
-     0.1,
-     2.57,
-     1.5,
      0.23,
-     0,
-     0.77,
-     1.67,
+     0.1,
+     2.28,
+     1.33,
+     0.32,
+     0.13,
+     0.48,
+     1.35,
      0,
      0
     ],
-    "avgPile": 5
+    "avgPile": 5.5
    },
    "m-speed": {
-    "n": 30,
-    "winRate": 0.9,
-    "avgStars": 2.2,
-    "avgLossWave": 4.7,
-    "earlyLoss": 0.033,
+    "n": 60,
+    "winRate": 0.883,
+    "avgStars": 2.12,
+    "avgLossWave": 5.9,
+    "earlyLoss": 0.017,
     "lostPerWave": [
-     0.3,
-     0.17,
+     0.57,
+     0.22,
      1.1,
-     0.63,
+     0.57,
      0.2,
      0,
-     0.67,
-     0.57,
+     0.6,
+     0.63,
      0,
      0
     ],
-    "avgPile": 8.1
+    "avgPile": 7.8
    },
    "m-nomercy": {
-    "n": 30,
-    "winRate": 0.9,
-    "avgStars": 2.47,
-    "avgLossWave": 6,
-    "earlyLoss": 0,
+    "n": 60,
+    "winRate": 0.883,
+    "avgStars": 2.35,
+    "avgLossWave": 4.4,
+    "earlyLoss": 0.033,
     "lostPerWave": [
-     0,
-     0,
-     0.3,
-     0,
-     0.23,
-     0,
      0.1,
-     0.23,
+     0,
+     0.37,
+     0.03,
+     0.13,
+     0,
+     0.12,
+     0.3,
      0,
      0
     ],
     "avgPile": 3.8
    },
    "m-chaos": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.9,
+    "avgStars": 2.93,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
-     0,
+     0.07,
+     0.08,
      0.17,
-     0.3,
-     0.07,
+     0.05,
      0,
-     0.07,
+     0.03,
      0,
      0,
      0,
      0
     ],
-    "avgPile": 11
+    "avgPile": 11.4
    },
    "m-bossrush": {
-    "n": 30,
-    "winRate": 0.867,
-    "avgStars": 2.3,
+    "n": 60,
+    "winRate": 0.933,
+    "avgStars": 2.47,
     "avgLossWave": 3,
-    "earlyLoss": 0.133,
+    "earlyLoss": 0.067,
     "lostPerWave": [
+     0.13,
      0,
+     2.42,
      0,
-     3,
-     0,
-     0.17,
+     0.12,
      0,
      0,
      0,
      0,
      0
     ],
-    "avgPile": 8.3
+    "avgPile": 8.9
    }
   },
   {
    "level": 27,
    "name": "Swing Bridge",
    "normal": {
-    "n": 30,
-    "winRate": 1,
-    "avgStars": 2.7,
-    "avgLossWave": 0,
+    "n": 60,
+    "winRate": 0.983,
+    "avgStars": 2.75,
+    "avgLossWave": 8,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
-     0.93,
+     0.73,
+     0.02,
+     0,
+     0.07,
      0,
      0,
-     0.1,
-     0,
-     0,
-     0.37,
+     0.38,
      0,
      0
     ],
-    "avgPile": 10.1
+    "avgPile": 10.8
    },
    "nonan": {
-    "n": 30,
-    "winRate": 0.967,
-    "avgStars": 2.8,
+    "n": 60,
+    "winRate": 0.983,
+    "avgStars": 2.85,
     "avgLossWave": 8,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
+     0.27,
+     0,
      0.23,
      0,
-     0.4,
-     0,
      0.13,
-     0.3,
+     0.28,
      0,
      0
     ],
-    "avgPile": 10.5
+    "avgPile": 10.8
    },
    "hard": {
-    "n": 30,
-    "winRate": 0.533,
+    "n": 60,
+    "winRate": 0.467,
     "avgStars": 0.87,
-    "avgLossWave": 5.1,
-    "earlyLoss": 0.1,
+    "avgLossWave": 5.7,
+    "earlyLoss": 0.083,
     "lostPerWave": [
      0.03,
      3.5,
-     0.27,
-     1.03,
-     1.43,
-     0,
-     0.97,
+     0.42,
      0.93,
+     1.43,
+     0.07,
+     1.07,
+     1.05,
      0,
      0
     ],
-    "avgPile": 3.2
+    "avgPile": 3
    },
    "hard-nonan": {
-    "n": 30,
-    "winRate": 0.233,
-    "avgStars": 0.33,
-    "avgLossWave": 6.8,
-    "earlyLoss": 0.033,
+    "n": 60,
+    "winRate": 0.2,
+    "avgStars": 0.3,
+    "avgLossWave": 7.1,
+    "earlyLoss": 0.017,
     "lostPerWave": [
-     0.17,
-     0.97,
-     1.83,
-     0.37,
-     2.87,
-     0,
-     2.17,
-     2.13,
+     0.2,
+     0.78,
+     1.87,
+     0.2,
+     2.8,
+     0.05,
+     2.27,
+     2.9,
      0,
      0
     ],
-    "avgPile": 1.3
+    "avgPile": 1.1
    },
    "nightmare": {
-    "n": 30,
-    "winRate": 0.133,
-    "avgStars": 0.23,
+    "n": 60,
+    "winRate": 0.083,
+    "avgStars": 0.15,
     "avgLossWave": 2.9,
-    "earlyLoss": 0.8,
+    "earlyLoss": 0.85,
     "lostPerWave": [
-     0.03,
-     4.8,
-     4.8,
-     0.33,
+     0.05,
+     5.13,
+     4.77,
+     0.28,
      0,
      0,
      0,
@@ -5491,99 +5491,99 @@
      0,
      0
     ],
-    "avgPile": 0.6
+    "avgPile": 0.4
    },
    "m-hard": {
-    "n": 30,
-    "winRate": 0.867,
-    "avgStars": 2,
-    "avgLossWave": 7,
+    "n": 60,
+    "winRate": 0.883,
+    "avgStars": 2.05,
+    "avgLossWave": 7.4,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
-     1.1,
-     0.07,
+     0.95,
      0.03,
-     0.83,
-     0.33,
-     0.93,
-     1.1,
+     0.13,
+     0.87,
+     0.18,
+     0.82,
+     1.2,
      0,
      0
     ],
     "avgPile": 7.3
    },
    "m-speed": {
-    "n": 30,
-    "winRate": 0.9,
-    "avgStars": 2.07,
-    "avgLossWave": 5.7,
-    "earlyLoss": 0.033,
+    "n": 60,
+    "winRate": 0.917,
+    "avgStars": 2.12,
+    "avgLossWave": 6.4,
+    "earlyLoss": 0.017,
     "lostPerWave": [
      0,
-     2.3,
+     2.1,
      0,
-     0.3,
-     0.57,
+     0.18,
+     0.47,
      0,
-     0.23,
-     0.8,
+     0.32,
+     0.72,
      0,
      0
     ],
-    "avgPile": 7.5
+    "avgPile": 7.7
    },
    "m-nomercy": {
-    "n": 30,
-    "winRate": 0.8,
-    "avgStars": 2.2,
+    "n": 60,
+    "winRate": 0.833,
+    "avgStars": 2.35,
     "avgLossWave": 3.5,
-    "earlyLoss": 0.133,
+    "earlyLoss": 0.117,
     "lostPerWave": [
      0,
-     0.77,
+     0.62,
+     0.02,
+     0,
+     0.07,
      0,
      0,
-     0.1,
-     0,
-     0,
-     0.2,
+     0.18,
      0,
      0
     ],
-    "avgPile": 3.2
+    "avgPile": 3.8
    },
    "m-chaos": {
-    "n": 30,
+    "n": 60,
     "winRate": 0.733,
-    "avgStars": 2.07,
+    "avgStars": 1.97,
     "avgLossWave": 8,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
-     0,
+     0.2,
      0.03,
      0,
      0,
      0,
      0,
-     3.83,
+     3.92,
      0,
      0
     ],
-    "avgPile": 8.2
+    "avgPile": 8
    },
    "m-bossrush": {
-    "n": 30,
-    "winRate": 0.7,
-    "avgStars": 1.7,
+    "n": 60,
+    "winRate": 0.733,
+    "avgStars": 1.88,
     "avgLossWave": 3,
-    "earlyLoss": 0.3,
+    "earlyLoss": 0.267,
     "lostPerWave": [
      0,
-     0.93,
-     4.07,
-     0.07,
+     0.73,
+     3.55,
+     0.03,
      0,
      0,
      0,
@@ -5591,211 +5591,211 @@
      0,
      0
     ],
-    "avgPile": 6.3
+    "avgPile": 7.2
    }
   },
   {
    "level": 28,
    "name": "Eclipse Night Market",
    "normal": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.87,
+    "avgStars": 2.75,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     0.17,
+     0.22,
      0,
-     0.77,
+     1.02,
      0,
-     0.17,
+     0.25,
      0,
      0,
      0
     ],
-    "avgPile": 11
+    "avgPile": 10.5
    },
    "nonan": {
-    "n": 30,
+    "n": 60,
     "winRate": 0.967,
-    "avgStars": 1.97,
+    "avgStars": 2.07,
     "avgLossWave": 7,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     1.8,
+     1.77,
      0,
-     1.37,
+     1.3,
      0,
-     1.23,
+     1.03,
      0,
      0,
-     0
+     0.02
     ],
-    "avgPile": 7.8
+    "avgPile": 8.1
    },
    "hard": {
-    "n": 30,
-    "winRate": 0.5,
-    "avgStars": 0.8,
-    "avgLossWave": 6.2,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0,
-     1.57,
-     0.77,
-     3.93,
-     0,
-     2.7,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 3.1
-   },
-   "hard-nonan": {
-    "n": 30,
-    "winRate": 0.467,
-    "avgStars": 0.67,
+    "n": 60,
+    "winRate": 0.583,
+    "avgStars": 0.82,
     "avgLossWave": 6.4,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     3.5,
+     1.63,
+     0.57,
+     4.08,
      0,
-     3.7,
-     0,
-     2.47,
-     0,
-     0,
-     0.07
-    ],
-    "avgPile": 2.2
-   },
-   "nightmare": {
-    "n": 30,
-    "winRate": 0.833,
-    "avgStars": 1.6,
-    "avgLossWave": 6.6,
-    "earlyLoss": 0,
-    "lostPerWave": [
-     0,
-     0.07,
-     2.27,
-     0,
-     2.27,
-     0,
-     1.3,
+     3,
      0,
      0,
      0
     ],
-    "avgPile": 5.6
+    "avgPile": 3.3
    },
-   "m-hard": {
-    "n": 30,
-    "winRate": 0.967,
-    "avgStars": 2.23,
-    "avgLossWave": 7,
+   "hard-nonan": {
+    "n": 60,
+    "winRate": 0.483,
+    "avgStars": 0.72,
+    "avgLossWave": 6.2,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     0.7,
-     0.03,
-     1.6,
+     3.67,
+     0,
+     3.65,
+     0,
+     1.83,
+     0,
+     0,
+     0.05
+    ],
+    "avgPile": 2.6
+   },
+   "nightmare": {
+    "n": 60,
+    "winRate": 0.783,
+    "avgStars": 1.37,
+    "avgLossWave": 5.8,
+    "earlyLoss": 0.017,
+    "lostPerWave": [
+     0.02,
+     0.05,
+     2.5,
+     0.12,
+     2.82,
      0,
      1.27,
      0,
      0,
      0
     ],
-    "avgPile": 8.5
+    "avgPile": 4.8
    },
-   "m-speed": {
-    "n": 30,
-    "winRate": 0.9,
-    "avgStars": 1.97,
+   "m-hard": {
+    "n": 60,
+    "winRate": 0.983,
+    "avgStars": 2.25,
     "avgLossWave": 7,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     0.77,
+     0.65,
+     0.07,
+     1.77,
      0,
-     2.03,
-     0,
-     1.73,
+     1.05,
      0,
      0,
      0
     ],
-    "avgPile": 8.3
+    "avgPile": 8.6
+   },
+   "m-speed": {
+    "n": 60,
+    "winRate": 0.883,
+    "avgStars": 1.9,
+    "avgLossWave": 7,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0,
+     0,
+     0.87,
+     0,
+     2.15,
+     0,
+     1.92,
+     0,
+     0,
+     0
+    ],
+    "avgPile": 7.5
    },
    "m-nomercy": {
-    "n": 30,
-    "winRate": 0.933,
-    "avgStars": 2.37,
-    "avgLossWave": 5,
+    "n": 60,
+    "winRate": 0.833,
+    "avgStars": 2.15,
+    "avgLossWave": 5.2,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     0.17,
+     0.22,
      0,
-     0.73,
+     0.93,
      0,
-     0.1,
+     0.08,
      0,
      0,
      0
     ],
-    "avgPile": 4.1
+    "avgPile": 3.6
    },
    "m-chaos": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.9,
+    "avgStars": 2.88,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     0.07,
-     0.3,
      0.03,
-     0.17,
-     0,
+     0.28,
+     0.12,
+     0.1,
+     0.07,
      0,
      0,
      0
     ],
-    "avgPile": 11
+    "avgPile": 11.4
    },
    "m-bossrush": {
-    "n": 30,
+    "n": 60,
     "winRate": 1,
-    "avgStars": 2.9,
+    "avgStars": 2.85,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     0.33,
+     0.28,
      0,
-     0.6,
+     0.68,
      0,
-     0,
+     0.03,
      0,
      0,
      0
     ],
-    "avgPile": 11.5
+    "avgPile": 11.4
    }
   }
  ]

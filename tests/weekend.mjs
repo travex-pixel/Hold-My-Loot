@@ -13,7 +13,9 @@ const WEEK = 20261130;
 // ---------- the route ----------
 { const r1 = S.weekendRoute(WEEK), r2 = S.weekendRoute(WEEK), others = [7, 14, 21, 28].map(d => S.weekendRoute(WEEK + d).join());
   check('route: the same six levels for everyone in a week, two from each chapter, none twice', r1.join() === r2.join() && new Set(r1).size === 6 && r1.map(i => S.MAPS[i].chapter || 1).join() === '1,1,2,2,3,3' && !r1.includes(0), r1.map(i => S.MAPS[i].id).join(','));
-  check('route: changes from week to week', others.some(o => o !== r1.join())); }
+  check('route: changes from week to week', others.some(o => o !== r1.join()));
+  const all = []; for (let k = 0; k < 60; k++) all.push(...S.weekendRoute(WEEK + 7 * k).map(i => S.MAPS[i].id));
+  check('route: never Sink, Scrap or the finale (they ended most weekends whatever the crew)', !all.some(id => ['sink', 'scrap', 'eclipse'].includes(id))); }
 
 // ---------- a stop ----------
 { const G = S.startWeekend(vet(), 5, WEEK), w = G.map.waves;
@@ -31,7 +33,8 @@ const WEEK = 20261130;
   check('relics: three different offers, none of them locked yet', offers.length === 3 && new Set(offers).size === 3 && offers.every(id => !S.RELICS.find(r => r.id === id).unlock), offers.join(','));
   check('relics: a relic that wasn’t offered is refused', S.nextLeg(G, S.RELICS.find(r => !offers.includes(r.id)).id, 9) === null);
   const N = S.nextLeg(G, offers[0], 9);
-  check('next stop: the pile carries over with 2 back; unspent gold comes along; crew don’t', N && N.wk.leg === 1 && N.pile === 8 && N.gold === N.map.gold + 20 * S.shedLevel(m, 'float') + 333 + (N.gold - N.map.gold - 20 * S.shedLevel(m, 'float') - 333) && N.towers.every(t => !t) && N.wk.relics[0] === offers[0], N && JSON.stringify({ pile: N.pile, gold: N.gold, mapGold: N.map.gold }));
+  const base = S.weekendLeg(m, 1, Object.assign({}, N.wk, { gold: 0 })).gold;
+  check('next stop: the pile carries over with 2 back; half the unspent gold comes along; crew don’t', N && N.wk.leg === 1 && N.pile === 8 && N.gold === base + 167 && N.towers.every(t => !t) && N.wk.relics[0] === offers[0], N && JSON.stringify({ pile: N.pile, gold: N.gold, base }));
   check('next stop: kills, loot and XP keep adding up across the weekend', N.stats === G.stats && N.stats.kills === 50 && N.xp === G.xp && N.stats.waveLost.length === 0);
   const L = S.startWeekend(m, 5, WEEK); L.wk.leg = 5; L.won = true; L.over = true;
   const U = S.startWeekend(m, 5, WEEK); U.over = true; U.won = false;
@@ -50,7 +53,14 @@ const WEEK = 20261130;
 // ---------- relics and pairs ----------
 { const m = vet(); const mk = ids => S.weekendLeg(m, 3, { week: WEEK, route: S.weekendRoute(WEEK), leg: 2, relics: ids, pile: 4, gold: 0, t: 0, bossKills: 0 });
   const base = mk([]), esky = mk(['esky']), beach = mk(['thongs', 'zinc']), hoist = mk(['hoist']);
-  check('relics: each one changes what it says (Esky: kills pay 20% more)', Math.abs(esky.mods.goldMult / base.mods.goldMult - 1.2) < 1e-9);
+  check('relics: each one changes what it says (Esky: kills pay 30% more)', Math.abs(esky.mods.goldMult / base.mods.goldMult - 1.3) < 1e-9);
+  // bonus cards used to undo relics: Sticky Fingers set loot speed and snatch pay outright, Gary Snores replaced the Mozzie Coil
+  const tw = mk(['towel']), sf = S.CARDS.find(c => c.id === 'magnet'); const tw0 = { a: tw.mods.autoMult, g: tw.mods.snatchGold }; sf.apply(tw);
+  check('relics: Sticky Fingers adds to the Beach Towel instead of undoing it', tw.mods.autoMult <= tw0.a && tw.mods.snatchGold === tw0.g + 15, JSON.stringify([tw0, tw.mods.autoMult, tw.mods.snatchGold]));
+  const coil = mk(['coil']); S.CARDS.find(c => c.id === 'snore').apply(coil);
+  check('relics: the Mozzie Coil stacks with Gary Snores (it did nothing next to it)', coil.coil === .3 && coil.mods.snore === .35);
+  const cold = mk(['esky', 'stubby']); S.startWave(cold); for (let f = 0; f < 60 * 8 && !cold.enemies.length; f++) S.update(cold, 1 / 60); const tip = cold.enemies.find(x => !x.boss);
+  check('relics: Stubby Holder makes Cold Ones\u2019 tipsy last longer (it was a fixed 6 seconds)', tip && tip.tipsy > 6 * 1.3, tip && tip.tipsy.toFixed(2));
   check('relics: a pair combines (Thongs + Zinc Cream = Beach Mode: 10% faster twice; +2 pile)', Math.abs(beach.mods.fireRate / base.mods.fireRate - 1.21) < 1e-9 && beach.pileMax === base.pileMax + 2 && S.relicCombos(['thongs', 'zinc'])[0].id === 'beach');
   S.applyDeep(hoist);
   check('relics: Hills Hoist survives the dream being swapped (it changes the base charge rate)', Math.abs(hoist.chargeMult / base.chargeMult - 1.2) < 1e-9);
@@ -102,7 +112,9 @@ const openWith = async (save, vp) => { const { ctx, page } = await newPage(brows
   await page.evaluate(() => { const g = window.__hml(); g.pile -= 3; g.gold = 250; g.wave = g.waveCount; g.won = true; g.over = true; ev(g, 'over', { won: true }); });
   await settle(page, 2800);
   const cards = await page.$$eval('[data-relic]', e => e.map(x => x.dataset.relic)), pairs = await page.$$eval('.relics small.pair', e => e.length);
-  check('stop cleared: pick one of three relics, each saying what it pairs with', cards.length === 3 && pairs >= 3 && /sorted/.test(await page.innerText('#modalCard h2')), cards.join(','));
+  check('stop cleared: pick one of three relics, each saying what it pairs with and what the pair does', cards.length === 3 && pairs >= 3 && /sorted/.test(await page.innerText('#modalCard h2')) && /Pairs with .+ for .+: /.test(await page.innerText('#modalCard')), cards.join(','));
+  const lede = await page.$eval('#modalCard .lede', e => e.textContent), want = await page.evaluate(() => Math.min(window.__hml().pile + 2, window.__hml().pileMax));
+  check('stop cleared: says how many items Gary starts the next stop with', new RegExp('with ' + want + '\\b').test(lede), lede);
   // close the app at the relic pick and come back
   await page.reload({ waitUntil: 'load' }); await settle(page, 1300);
   const lbl = await page.$eval('#contBtn', e => e.textContent).catch(() => '');
@@ -112,16 +124,25 @@ const openWith = async (save, vp) => { const { ctx, page } = await newPage(brows
   await settle(page, 700); await page.click('[data-relic="' + cards[1] + '"]'); await settle(page, 1200);
   const s2 = await g();
   check('stop 2: Friday night, with the relic, the pile plus 2 and the unspent gold', s2.leg === 1 && s2.relics === cards[1] && s2.pile === s1.pile - 3 + 2 && s2.gold >= 250 && /^Fri night/.test(s2.hud), JSON.stringify(s2));
-  await page.reload({ waitUntil: 'load' }); await settle(page, 1300); await page.click('#contBtn', { force: true }); await settle(page, 900);
+  await page.evaluate(() => { document.getElementById('menuBtn').click(); }); await settle(page, 400);
+  const menuTxt = await page.innerText('#modalCard');
+  check('pause menu: lists this weekend\u2019s relics with what they do', /This weekend\u2019s relics/.test(menuTxt) && menuTxt.includes((await page.evaluate(id => RELICS.find(r => r.id === id).desc, cards[1]))), menuTxt.slice(0, 160).replace(/\n+/g, ' / '));
+  await page.click('#quitBtn'); await settle(page, 700);
+  await page.click('#weekendBtn'); await settle(page, 500);
+  const intro2 = await page.evaluate(() => ({ cont: document.getElementById('wkCont') && document.getElementById('wkCont').textContent, play: document.getElementById('wkPlay').textContent }));
+  await page.click('#wkPlay'); await settle(page, 300);
+  const confirmTxt = await page.$eval('#wkPlay', e => e.textContent).catch(() => '');
+  check('home: the Long Weekend tile offers Continue for a saved weekend, and starting again needs a second tap', /Continue: Friday night/.test(intro2.cont || '') && /Tap again/.test(confirmTxt), JSON.stringify([intro2, confirmTxt]));
+  await page.click('#wkCont'); await settle(page, 900);
   const s3 = await g();
   check('saving: Continue mid-weekend comes back to stop 2 with the relic', s3.leg === 1 && s3.relics === cards[1] && s3.pile === s2.pile, JSON.stringify(s3));
   const wins0 = await page.evaluate(() => window.__hmlSave.meta().wins);
   await page.evaluate(() => { const g = window.__hml(); startWave(g); g.wave = 3; g.lastWaveCleared = 2; g.pile = 0; g.over = true; g.won = false; g.waveActive = false; ev(g, 'over', { won: false }); });
   await settle(page, 3500);
   const txt = await page.innerText('#modalCard'), mw = await page.evaluate(() => ({ w: window.__hmlSave.meta().weekend, wins: window.__hmlSave.meta().wins }));
-  check('weekend over: says how far Gary got, keeps this week’s best, and it isn’t a campaign win', /WEEKEND’S OVER/.test(txt) && /Friday night, wave 2/.test(txt) && mw.w && mw.w.week[String(await page.evaluate(() => weekKey()))] === 12 && mw.wins === wins0, txt.slice(0, 120).replace(/\n+/g, ' / '));
+  check('weekend over: says how far Gary got (the wave the HUD showed), keeps this week’s best, and it isn’t a campaign win', /WEEKEND’S OVER/.test(txt) && /Friday night, wave 3/.test(txt) && mw.w && mw.w.week[String(await page.evaluate(() => weekKey()))] === 12 && mw.wins === wins0, txt.slice(0, 120).replace(/\n+/g, ' / '));
   await page.click('#wkHome'); await settle(page, 600);
-  check('home afterwards shows this week’s Long Weekend best', /This week: Friday night, wave 2/.test(await page.$eval('#weekendBtn', e => e.textContent)));
+  check('home afterwards shows this week’s Long Weekend best', /This week: Friday night, wave 3/.test(await page.$eval('#weekendBtn', e => e.textContent)));
   check('no page errors through a weekend', page.errors.length === 0, page.errors[0]);
   await ctx.close(); }
 // a tampered "between stops" save on the last stop is dropped instead of hanging Continue

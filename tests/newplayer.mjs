@@ -106,6 +106,59 @@ for (const [ua, want] of [['bitdiscovery', 0], [null, 1]]) {
   check('the paddock: tapping the gate says it now sends monsters the short way', /SHORT road/.test(t) && await page.evaluate(() => window.__hml().gate === 1), t);
   check('no page errors on level 2 with the coach', page.errors.length === 0, page.errors[0]);
   await ctx.close(); }
+// ---------- build 33: levels 4-10, from a newcomer playtest ----------
+// the four wave cliffs stay softened (bot, 40 runs each)
+{ const out = [];
+  for (const [id, w, max] of [['garden', 2, 1.2], ['lanes', 2, 1.3], ['woods', 1, 1.2], ['bigday', 3, 1.3]]) {
+    const mi = S.MAPS.findIndex(m => m.id === id); let lost = 0; for (let k = 0; k < 40; k++) lost += playLevel(S, mi, { seed: 900 + k, crew: 'auto' }).lost[w - 1] || 0;
+    out.push({ id, w, avg: lost / 40, max }); }
+  check('levels 5-8: no wave cliff (Beer Garden w2, Laneways w2, Fairy Ring Woods w1, Big Day w3 each under ~1.2 items lost)', out.every(o => o.avg < o.max), out.map(o => o.id + ' w' + o.w + ' ' + o.avg.toFixed(2)).join(', ')); }
+const fix = JSON.parse(fs.readFileSync(new URL('./fixtures/save-build30.json', import.meta.url))); fix.settings.analytics = false; fix.seenBuild = 99;
+const openSave = async (save) => { const { ctx, page } = await newPage(browser, VIEWPORTS.se);
+  await ctx.addInitScript(x => { if (sessionStorage.getItem('x')) return; sessionStorage.setItem('x', 1); localStorage.clear(); localStorage.setItem('hml.meta.v3', x); }, JSON.stringify(save));
+  await page.goto(BASE, { waitUntil: 'load' }); await settle(page, 1300); return { ctx, page }; };
+// Heat: only on levels already won, and it can be switched off
+{ const sv = JSON.parse(JSON.stringify(fix)); sv.heat = 5; sv.heatSeen = true; delete sv.heatOff; const un = S.MAPS.findIndex(m => !(sv.maps[m.id] && sv.maps[m.id].wins)), wonI = S.MAPS.findIndex(m => sv.maps[m.id] && sv.maps[m.id].wins);
+  const { ctx, page } = await openSave(sv);
+  const play = async i => { await page.evaluate(i => document.querySelector('.level[data-map="' + i + '"]').click(), i); await settle(page, 500); const row = await page.$eval('.heatrow', e => e.innerText).catch(() => ''); await page.evaluate(() => document.getElementById('lvPlay').click()); await settle(page, 900); const h = await page.evaluate(() => window.__hml().heat); await page.evaluate(() => { document.getElementById('menuBtn').click(); }); await settle(page, 300); await page.click('#quitBtn').catch(() => {}); await settle(page, 700); return { row, h }; };
+  const a = await play(un), b = await play(wonI);
+  check('heat: a level not won yet plays at its normal difficulty; a won one at the player’s Heat', a.h === 0 && b.h === 5 && /only applies to levels you/.test(a.row), JSON.stringify([a, b]));
+  await page.evaluate(i => document.querySelector('.level[data-map="' + i + '"]').click(), wonI); await settle(page, 500);
+  await page.click('#heatTog'); await settle(page, 400);
+  const off = await page.evaluate(() => ({ off: window.__hmlSave.meta().heatOff, row: document.querySelector('.heatrow').innerText }));
+  await page.evaluate(() => document.getElementById('lvPlay').click()); await settle(page, 900);
+  check('heat: the level screen can turn it off (it said it could; nothing did), and then nothing heats up', off.off === true && /Heat is off/.test(off.row) && await page.evaluate(() => window.__hml().heat) === 0, JSON.stringify(off));
+  check('no page errors with Heat', page.errors.length === 0, page.errors[0]); await ctx.close(); }
+// chapter-1 levels with more than one entrance or fairy rings say so before you play them
+{ const sv = JSON.parse(JSON.stringify(fix)); sv.wins = 5; for (const id of ['lanes', 'woods', 'bigday']) delete sv.maps[id];
+  const { ctx, page } = await openSave(sv);
+  await page.evaluate(() => document.querySelector('.level[data-map="5"]').click()); await settle(page, 500);
+  const t5 = await page.$eval('.lvnew', e => e.textContent).catch(() => '');
+  check('level screen: The Laneways says NEW: more than one entrance (chapter-1 levels never showed theirs)', /more than one entrance/.test(t5), t5);
+  await ctx.close(); }
+// a tap that lands as a bonus card pops up doesn't pick it; a real tap does
+{ const sv = JSON.parse(JSON.stringify(fix)); const { ctx, page } = await openSave(sv);
+  await page.evaluate(() => document.querySelector('.level[data-map="0"]').click()); await settle(page, 400); await page.evaluate(() => document.getElementById('lvPlay').click()); await settle(page, 1200);
+  await page.evaluate(() => { const g = window.__hml(); g.gold = 9999; for (const i of [1, 2, 3, 4]) build(g, i, 'nan'); startWave(g); });
+  await page.waitForFunction(() => !document.getElementById('modal').hidden && document.querySelector('#modalCard .dcard'), null, { timeout: 120000, polling: 16 });
+  const r = await page.evaluate(() => { const b = document.querySelector('#modalCard .dcard').getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; });
+  await page.mouse.click(r.x, r.y); await settle(page, 700);
+  const early = await page.evaluate(() => ({ cards: window.__hml().cards.length, open: !document.getElementById('modal').hidden }));
+  await page.mouse.click(r.x, r.y); await settle(page, 500);
+  const late = await page.evaluate(() => ({ cards: window.__hml().cards.length, open: !document.getElementById('modal').hidden }));
+  check('bonus cards: a tap the moment the cards pop up is ignored; a tap after that picks one', early.cards === 0 && early.open && late.cards === 1 && !late.open, JSON.stringify([early, late]));
+  await ctx.close(); }
+// new crew get a go, and "Up next" names whoever joins soonest
+{ const sv = JSON.parse(JSON.stringify(fix)); sv.wins = 3; sv.crewMode = 'auto';
+  const { ctx, page } = await openSave(sv);
+  await page.evaluate(() => document.querySelector('.level[data-map="3"]').click()); await settle(page, 500);
+  const crew = await page.$$eval('.crewstrip canvas', e => e.map(c => c.dataset.type));
+  check('crew: DJ Brendo, who just joined, is in the next level’s recommended crew', crew.includes('dj'), crew.join(','));
+  await ctx.close();
+  const sv2 = JSON.parse(JSON.stringify(fix)); sv2.wins = 4; const o = await openSave(sv2);
+  const goal = await o.page.evaluate(() => [...document.querySelectorAll('.goal')].map(g => g.innerText.replace(/\n+/g, ' ')).find(t => /joins in/.test(t)) || '');
+  check('home: "Up next" names Banjo (joins in 1 win), not Big Kev (in 8)', /Banjo/.test(goal) && /joins in 1 win/.test(goal), goal);
+  await o.ctx.close(); }
 await browser.close();
 console.log(results.every(Boolean) ? 'ALL PASS' : 'SOME FAILED');
 process.exit(results.every(Boolean) ? 0 : 1);
