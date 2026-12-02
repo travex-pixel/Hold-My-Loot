@@ -736,6 +736,19 @@ small.spare { display: block; color: var(--muted); font-weight: 800; margin: 3px
 .pathtag { display: block; font-style: normal; font-size: 9px; font-weight: 900; color: #5A4E9A; margin-top: 1px; }
 .goal.pathgoal { cursor: pointer; }
 .btn.reroll { width: 100%; margin-top: 10px; background: linear-gradient(180deg, #EEE8FF, #D9CFFF); border-color: #B59BFF; color: #3A2A80; }
+.mode.weekend { background: linear-gradient(135deg, #FFE7B0, #A9DDEB); border-color: #DDBA78; } .mode.weekend:disabled { opacity: .6; }
+.row3 .btn.wide { grid-column: 1 / -1; }
+.wkhero { border-radius: 16px; padding: 12px; margin: 6px 0; background: linear-gradient(135deg, #FFE7B0, #A9DDEB); }
+.wkhero b { font: 700 20px Fraunces, Georgia, serif; display: block; } .wkhero span { font-size: 13px; font-weight: 800; }
+.wkroute { list-style: none; padding: 0; margin: 8px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.wkroute li { background: var(--paper2); border: 1.5px solid var(--line); border-radius: 12px; padding: 6px 7px; display: flex; flex-direction: column; gap: 1px; min-height: 52px; }
+.wkroute li b { font-size: 12px; font-weight: 900; } .wkroute li span { font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.15; }
+.wkroute li.done { background: #E3F2DA; border-color: #9BC98A; } .wkroute li.lost { background: #F8DCD6; border-color: #E2A698; } .wkroute li.here { border-color: #D49A2E; box-shadow: 0 0 0 2px #FFE07A; }
+.wkstep { margin: 0; font-size: 12px; font-weight: 900; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); text-align: center; }
+.relics .dcard small.pair { display: block; margin-top: 4px; font-size: 12px; font-weight: 800; color: #7A5A12; }
+.relics .dcard small.pair.done { color: #2E7D32; }
+.wkrelics { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; } .wkrelics span { background: var(--paper2); border-radius: 10px; padding: 4px 8px; font-size: 13px; font-weight: 800; }
+.wkrelics span.combo { background: #FFE9A8; }
 .mode.raid { background: linear-gradient(135deg, #3A2840, #1E1424); border-color: #4A3050; color: #FFE0D8; } .mode.raid span, .mode.raid small { color: #E8B8C0; }
 .raidhero { border-radius: 16px; padding: 12px; margin: 6px 0; display: flex; flex-direction: column; gap: 4px; color: #FFE0D8; background: linear-gradient(135deg, #3A2840, #1E1424); }
 .raidhero b { font: 700 22px Fraunces, Georgia, serif; } .raidhero span { font-size: 13px; font-weight: 800; font-style: italic; }
@@ -5951,6 +5964,8 @@ const R = (function () {
     m.equip = (Array.isArray(m.equip) ? m.equip : []).concat([null, null, null]).slice(0, 3).map(x => typeof x === 'string' && m.stash[x] ? x : null);
     m.jobs = (Array.isArray(m.jobs) ? m.jobs : []).filter(j => j && typeof j.id === 'string' && isFinite(+j.n));
     m.daily = Object.assign({ done: {}, count: 0 }, obj(m.daily)); m.daily.done = obj(m.daily.done); m.daily.count = n(m.daily.count);
+    if (m.weekend != null) { const w = obj(m.weekend), wk = obj(w.week), clean = {}; for (const k in wk) if (/^\d{1,9}$/.test(k)) clean[k] = n(wk[k], 66);
+      m.weekend = { bestLeg: n(w.bestLeg, WEEKEND.legs + 1), best: n(w.best, 66), runs: n(w.runs), clears: n(w.clears), week: clean }; }
     for (const k of ['endlessBest', 'synergies', 'owned', 'crewLook', 'tstars', 'paths', 'raidBest', 'weekBest', 'firsts', 'lossReasons']) if (m[k] != null) m[k] = obj(m[k]);
     if (m.crew != null && !Array.isArray(m.crew)) m.crew = null;
     return m;
@@ -6007,14 +6022,15 @@ const R = (function () {
   const inAppBrowser = /FBAN|FBAV|FB_IAB|Instagram|Snapchat|Line\/|MicroMessenger|musical_ly|TikTok|Discord|Twitter|GSA\//i.test(navigator.userAgent || '');
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => { if (!p) navigator.storage.persist().catch(() => {}); }).catch(() => {}); } catch (e) {}
   function saveRun() {
-    if (!G || G.over || G.waveActive) return;
-    try { localStorage.setItem(RUNKEY, JSON.stringify(Object.assign(snapshot(G), { crew: G.crew }))); lastSaved = new Date(); flashSaved(); } catch (e) { storageOk = false; }
+    const between = G && G.mode === 'weekend' && G.over && G.won && G.wk && G.wk.leg < WEEKEND.legs - 1;   // at the relic pick
+    if (!G || (G.over && !between) || G.waveActive) return;
+    try { localStorage.setItem(RUNKEY, JSON.stringify(Object.assign(snapshot(G), { crew: G.crew }, between ? { between: true } : null))); lastSaved = new Date(); flashSaved(); } catch (e) { storageOk = false; }
   }
   function loadRun() {
     try {
       const r = localStorage.getItem(RUNKEY); if (!r) return null;
       const s2 = JSON.parse(r), m2 = s2 && MAPS[s2.map];
-      if (!m2 || !Array.isArray(s2.towers) || s2.towers.length > m2.pads.length || !(s2.wave >= 0) || !(s2.pile > 0) || !['campaign', 'daily', 'endless'].includes(s2.mode || 'campaign')) { clearRun(); return null; }
+      if (!m2 || !Array.isArray(s2.towers) || s2.towers.length > m2.pads.length || !(s2.wave >= 0) || !(s2.pile > 0) || !['campaign', 'daily', 'endless', 'weekend'].includes(s2.mode || 'campaign') || (s2.mode === 'weekend' && !(s2.wk && Array.isArray(s2.wk.route) && s2.wk.route.length === WEEKEND.legs && s2.wk.route.every(i => MAPS[i]) && s2.wk.leg >= 0 && s2.wk.leg < WEEKEND.legs && s2.wk.route[s2.wk.leg] === s2.map && Array.isArray(s2.wk.relics)))) { clearRun(); return null; }
       return s2;
     } catch (e) { clearRun(); return null; }
   }
@@ -6046,7 +6062,7 @@ const R = (function () {
     if (key !== lastHud) {
       lastHud = key;
       $('gold').textContent = G ? G.gold : '\u2013';
-      $('wave').textContent = G && G.mode === 'raid' ? '\u23f1 ' + Math.floor(Math.max(0, G.raidT) / 60) + ':' + String(Math.floor(Math.max(0, G.raidT) % 60)).padStart(2, '0') + '  \ud83d\udca5 ' + fmtK(G.raidDmg || 0) : G ? 'Wave ' + Math.max(1, G.wave) + (isFinite(G.waveCount) ? '/' + G.waveCount : '') + (G.tier === 'nightmare' ? ' \ud83d\udc80' : G.tier === 'hard' ? ' \ud83d\udd25' : '') + (G.heat ? ' \ud83d\udd25' + G.heat : '') + (G.mode === 'campaign' && isFinite(G.waveCount) && G.wave === G.waveCount - 1 && !G.waveActive ? ' \u00b7 boss next!' : '') : 'Hold My Loot';
+      $('wave').textContent = G && G.mode === 'raid' ? '\u23f1 ' + Math.floor(Math.max(0, G.raidT) / 60) + ':' + String(Math.floor(Math.max(0, G.raidT) % 60)).padStart(2, '0') + '  \ud83d\udca5 ' + fmtK(G.raidDmg || 0) : G ? (G.wk ? WEEKEND.short[G.wk.leg] + ' \u00b7 ' : '') + 'Wave ' + Math.max(1, G.wave) + (isFinite(G.waveCount) ? '/' + G.waveCount : '') + (G.tier === 'nightmare' ? ' \ud83d\udc80' : G.tier === 'hard' ? ' \ud83d\udd25' : '') + (G.heat ? ' \ud83d\udd25' + G.heat : '') + (G.mode === 'campaign' && isFinite(G.waveCount) && G.wave === G.waveCount - 1 && !G.waveActive ? ' \u00b7 boss next!' : '') : 'Hold My Loot';
       const pips = []; if (G) for (let i = 0; i < G.pileMax; i++) pips.push('<i class="pip' + (i < G.pile ? '' : ' gone') + '"></i>');
       $('pile').innerHTML = pips.join(''); if (G) $('pile').setAttribute('aria-label', 'Gary\u2019s pile: ' + Math.max(0, G.pile) + ' of ' + G.pileMax + ' items left');
       const playing = G && state === 'play';
@@ -6432,7 +6448,7 @@ const R = (function () {
     if (banjoBanner) { meta.banjoSeen = true; saveMeta(); }
     openModal(
       '<button class="homegear" id="homeGear" aria-label="Settings">\u2699\ufe0f</button><h1 class="title hometitle">Hold My Loot' + (meta.supporter ? ' <span class="supbadge" title="Supporter">\u2665</span>' : '') + '</h1><p class="lede">Gary\u2019s gone AFK. Monsters want his stuff.</p>' + saveBanner() + playNextHTML(run) + whatsNewCard() + jezzaBanner + bevBanner + djBanner + peteBanner + banjoBanner +
-      (runMap ? '<button class="btn primary big cont" id="contBtn" data-focus>Continue: ' + (run.mode === 'endless' ? 'Long Nap' : run.mode === 'daily' ? 'Daily Nap' : runMap.name) + ', wave ' + (run.wave + 1) + '</button>' : '') +
+      (runMap ? '<button class="btn primary big cont" id="contBtn" data-focus>Continue: ' + (run.mode === 'weekend' && run.wk ? 'Long Weekend, ' + WEEKEND.days[run.wk.leg] + (run.between ? ' done' : ', wave ' + (run.wave + 1)) : (run.mode === 'endless' ? 'Long Nap' : run.mode === 'daily' ? 'Daily Nap' : runMap.name) + ', wave ' + (run.wave + 1)) + '</button>' : '') +
       consentCard() + giftHTML() + '<h2 class="h2 tight">Up next</h2>' + goalsHTML() + a2hsCard('home') + supporterCard() +
       garyCard() +
       '<div class="rockrow"><span class="rockic" aria-hidden="true"></span><span><b>' + (meta.rocks || 0) + '</b> Shiny Rocks</span><button class="btn' + (shedAffordable() ? ' glow' : '') + '" id="shedBtn">Clive\u2019s Shed' + (shedAffordable() ? ' <i class="dot"></i>' : '') + '</button></div>' +
@@ -6440,6 +6456,7 @@ const R = (function () {
       '<h2 class="h2">Play</h2>' +
       '<div class="modes">' + dailyHTML(won, dsu, dDone) +
       (raidUnlocked() ? '<button class="mode raid" id="raidBtn"><b>\ud83d\udc79 Raid: ' + ENEMIES[raidBossFor(weekKey())].name.replace(/^The /, '') + '</b><span>3 minutes. As much damage as you can. New boss every Monday.</span><small>' + (raidBest(raidBossFor(weekKey())) ? 'Your best: ' + fmtK(raidBest(raidBossFor(weekKey()))) : 'Not tried this week') + '</small></button>' : '') +
+      weekendHTML() +
       '<button class="mode" id="longBtn"' + (won ? '' : ' disabled') + '><b>\ud83c\udfc6 The Long Nap</b><span>' + (won ? 'Endless, and harder every wave. Same waves for everyone this week.' : 'Win a level to unlock.') + '</span><small>' + (bestEndless ? 'Best: wave ' + bestEndless : 'How long can Gary sleep?') + '</small></button></div>' +
       '<h2 class="h2">Levels</h2><div class="levels">' + levels + '</div>' +
       (run ? '<p class="small">Starting something new replaces your saved run.</p>' : '') +
@@ -6465,6 +6482,7 @@ const R = (function () {
     $('gearBtn').onclick = () => showGear('dreams');
     if (won) { $('dailyBtn').onclick = () => startDaily(); $('longBtn').onclick = () => pickLong(); }
     if ($('raidBtn')) $('raidBtn').onclick = () => showRaid();
+    if ($('weekendBtn') && weekendUnlocked(meta)) $('weekendBtn').onclick = () => showWeekend();
     $('modalCard').querySelectorAll('.level').forEach(b => {
       b.onclick = () => showLevel(+b.dataset.map);
       b.onfocus = b.onmouseenter = () => { homeMap = +b.dataset.map; };
@@ -6755,6 +6773,88 @@ const R = (function () {
   function raidBest(boss) { return ((meta.raidBest || {})[weekKey() + '|' + boss]) || 0; }
   const fmtK = n => n >= 1000 ? (n / 1000).toFixed(n >= 100000 ? 0 : 1) + 'k' : String(Math.round(n));
   const MEDAL = ['', '\ud83e\udd49 Bronze', '\ud83e\udd48 Silver', '\ud83e\udd47 Gold'];
+  // ===== Gary's Long Weekend (simulation: WEEKEND, weekendLeg, nextLeg in the first script) =====
+  const wkBest = () => (((meta.weekend || {}).week || {})[String(weekKey())]) || 0;
+  function weekendLabel(score) { const legs = Math.floor(score / 10), w = score % 10; return legs >= WEEKEND.legs ? 'the whole weekend' : WEEKEND.days[legs] + (w ? ', wave ' + w : ''); }
+  function weekendHTML() {
+    if ((meta.wins || 0) < 3) return '';
+    const on = weekendUnlocked(meta), b = wkBest();
+    return '<button class="mode weekend" id="weekendBtn"' + (on ? '' : ' disabled') + '><b>🏖️ Gary’s Long Weekend</b><span>' + (on ? 'Six stops, Friday arvo to Monday. One pile of loot for the lot.' : 'Win ' + WEEKEND.unlockWins + ' levels to unlock.') + '</span><small>' + (b ? 'This week: ' + weekendLabel(b) : 'New route every Monday') + '</small></button>';
+  }
+  function routeHTML(wk, upto, lost) {
+    return '<ol class="wkroute">' + wk.route.map((mi, k) => '<li class="' + (k < upto ? 'done' : k === upto && lost ? 'lost' : k === upto ? 'here' : '') + '"><b>' + (k < upto ? '✅ ' : k === upto && lost ? '💤 ' : '') + WEEKEND.days[k] + '</b><span>' + MAPS[mi].name + '</span></li>').join('') + '</ol>';
+  }
+  function relicChips(ids) {
+    if (!ids.length) return '';
+    return '<div class="wkrelics">' + ids.map(id => { const r = RELICS.find(x => x.id === id); return r ? '<span title="' + r.desc + '">' + r.icon + ' ' + r.name + '</span>' : ''; }).join('') + relicCombos(ids).map(c => '<span class="combo" title="' + c.desc + '">✨ ' + c.name + '</span>').join('') + '</div>';
+  }
+  function showWeekend() {
+    const wk = weekKey(), route = weekendRoute(wk), W = meta.weekend || {}, found = RELICS.filter(x => !x.unlock || (W.bestLeg || 0) >= x.unlock).length;
+    openModal('<div class="menu-head"><h2 class="title sm">🏖️ Gary’s Long Weekend</h2><button class="btn" id="wkBack">Back</button></div>' +
+      '<div class="wkhero"><b>Friday arvo to the Monday public holiday.</b><span>Gary’s napping the whole long weekend. Six stops, one pile of loot for the lot.</span></div>' +
+      routeHTML({ route }, -1, false) +
+      '<ul class="raidrules"><li>🎒 Gary’s pile carries over. If it’s emptied, the weekend’s over. 2 items come back between stops.</li><li>🌊 Five waves a stop. Monsters get tougher every stop.</li><li>🧊 After each stop, pick a relic. Relics last the whole weekend, and some pairs combine.</li><li>💰 Crew stay behind at each stop. Unspent gold comes with you.</li></ul>' +
+      '<div class="mybest">This week: <b>' + (wkBest() ? weekendLabel(wkBest()) : 'not yet') + '</b>' + (W.clears ? ' · Whole weekends: ' + W.clears : '') + '</div>' +
+      '<p class="small">Same route for everyone this week. New one every Monday. Relics found: ' + found + ' of ' + RELICS.length + '.</p>' +
+      '<div class="row3"><button class="btn primary big wide" id="wkPlay">Start the weekend →</button></div>', 'menu');
+    $('wkBack').onclick = showHome; $('wkPlay').onclick = () => startWeekendUI();
+    trackEvent('weekend_view', { best: wkBest() });
+  }
+  function startWeekendUI() {
+    clearRun(); closeModal();
+    const N = startWeekend(meta, (Date.now() ^ (Math.random() * 1e9)) >>> 0, weekKey());
+    trackEvent('weekend_start', { route: N.wk.route.map(i => MAPS[i].id).join(',') });
+    beginLeg(N);
+  }
+  function beginLeg(N) {
+    G = N; G.crew = crewFor(G.mapIdx); G.fieldCrew = fieldCrew(); G.showLocks = (meta.runs || 0) >= 3 || shedLevel(meta, 'pallets') > 0;
+    trackEvent('level_start', { level_id: G.map.id, level_name: G.map.name, chapter: G.map.chapter || 1, mode: 'weekend', leg: G.wk.leg + 1, relics: G.wk.relics.join(','), crew: G.crew.join(',') });
+    homeMap = G.mapIdx; begin(); mapHint();
+    const leg = N.wk.leg; setTimeout(() => { if (G === N && G.wave === 0) banner(WEEKEND.days[leg], N.map.name + ' · stop ' + (leg + 1) + ' of ' + WEEKEND.legs, 'event'); }, 350);
+    if (leg === 0) toast('One pile of loot for the whole weekend. Five waves a stop.', 'big');
+    saveRun();
+  }
+  // a stop is cleared: the pile gets a top-up on the way, then pick a relic
+  function showLegDone() {
+    state = 'draft'; saveRun();
+    const wk = G.wk, offers = relicOffers(wk, meta), nextDay = WEEKEND.days[wk.leg + 1], nextMap = MAPS[wk.route[wk.leg + 1]];
+    const pairOf = id => RELIC_COMBOS.filter(c => c.a === id || c.b === id).map(c => { const other = c.a === id ? c.b : c.a, o = RELICS.find(x => x.id === other); return wk.relics.includes(other) ? '<small class="pair done">✨ Completes ' + c.name + ': ' + c.desc + '</small>' : '<small class="pair">Pairs with ' + o.icon + ' ' + o.name + ' (' + c.name + ')</small>'; }).join('');
+    openModal('<p class="wkstep">Stop ' + (wk.leg + 1) + ' of ' + WEEKEND.legs + '</p><h2 class="title sm">' + WEEKEND.days[wk.leg] + ': sorted!</h2>' +
+      '<p class="lede">Gary kept ' + G.pile + ' items. ' + WEEKEND.heal + ' more come back on the way to ' + nextMap.name + ' (' + nextDay + ').' + (G.gold >= 1 ? ' ' + Math.round(G.gold) + ' unspent gold comes too.' : '') + '</p>' +
+      routeHTML(wk, wk.leg + 1, false) +
+      (offers.length ? '<h3 class="h2 tight">Pick a relic for the weekend</h3><div class="armbar" aria-hidden="true"><i></i></div><div class="drafts relics">' + offers.map(id => { const r = RELICS.find(x => x.id === id); return '<button class="dcard" data-relic="' + id + '"><span class="dicon">' + r.icon + '</span><span class="dtext"><b>' + r.name + '</b><span>' + r.desc + '</span>' + pairOf(id) + '</span></button>'; }).join('') + '</div>' : '') +
+      relicChips(wk.relics) +
+      (offers.length ? '' : '<div class="row3"><button class="btn primary big" id="wkOn">On to ' + nextDay + ' →</button></div>'), '', offers.length ? 600 : 0);
+    const go = id => { const N = nextLeg(G, id, (Date.now() ^ (Math.random() * 1e9)) >>> 0); if (!N) return; if (id) trackEvent('relic_pick', { relic: id, leg: wk.leg + 1, offered: offers.join(',') }); SFX.play('pick'); closeModal(); beginLeg(N); };
+    $('modalCard').querySelectorAll('[data-relic]').forEach(b => b.onclick = ev => { if (!deliberate(ev, b)) return; go(b.dataset.relic); });
+    if ($('wkOn')) $('wkOn').onclick = () => go(null);
+  }
+  function weekendOver() {
+    if (!G || state === 'results') return;
+    hideCoach(); closeSheet();
+    if (G.won && G.wk.leg < WEEKEND.legs - 1) return showLegDone();
+    state = 'results';
+    const r = G._result || (G._result = finishRun(G)); clearRun(); saveMeta();
+    const w = r.weekend, wk = G.wk;
+    trackEvent('weekend_end', { legs: w.legs, waves: w.waves, score: w.score, cleared: w.cleared, relics: wk.relics.join(','), secs: Math.round(G.t) });
+    if (boardOn() && meta.nick && w.newBest) boardSubmit('weekend', w.score, G.crew, G.t).then(ok => trackEvent('leaderboard_submit', { level_id: 'weekend', wave: w.score, ok }));
+    const strip = wk.route.map((_, k) => k < w.legs ? '✅' : k === w.legs && !w.cleared ? '💤' : '⬜').join('');
+    openModal('<div class="rhero ' + (w.cleared ? 'win' : 'lose') + '"><h2>' + (w.cleared ? 'LONG WEEKENDER!' : 'WEEKEND’S OVER') + '</h2><p class="rbig">' + (w.cleared ? 'Gary slept through the whole long weekend.' : 'Made it to ' + weekendLabel(w.score) + '.') + '</p></div>' +
+      routeHTML(wk, w.legs, !w.cleared) + relicChips(wk.relics) +
+      '<div class="mybest">' + (w.newBest ? '🎉 New best this week!' : 'Best this week: <b>' + weekendLabel(w.weekBest) + '</b>') + '</div>' +
+      (w.unlocked.length ? '<p class="small"><b>New relics can turn up now:</b> ' + w.unlocked.map(id => { const x = RELICS.find(y => y.id === id); return x.icon + ' ' + x.name; }).join(', ') + '.</p>' : '') +
+      '<p class="small">+' + r.rocks + ' Shiny Rock' + (r.rocks === 1 ? '' : 's') + ' · +' + r.shards + ' Dream Shard' + (r.shards === 1 ? '' : 's') + ' · ' + G.stats.kills + ' monster' + (G.stats.kills === 1 ? '' : 's') + '</p>' +
+      '<p id="wkShareMsg" class="small" aria-live="polite"></p>' +
+      '<div class="row3"><button class="btn primary big" id="wkAgain">Go again</button><button class="btn" id="wkHome">Home</button></div><p class="center"><button class="wnlink" id="wkShare">📤 Share</button></p>', 'menu');
+    $('wkAgain').onclick = () => startWeekendUI(); $('wkHome').onclick = () => showHome();
+    $('wkShare').onclick = async () => {
+      const link = window.HML_PORTAL ? '' : ' ' + (location.protocol.startsWith('http') ? location.origin + location.pathname.replace(/index\.html$/, '') : 'https://holdmyloot.com/') + '?ref=share-weekend';
+      const text = 'Gary’s Long Weekend 🏖️ ' + (w.cleared ? 'slept through the whole thing' : 'made it to ' + weekendLabel(w.score)) + '\n' + strip + link;
+      trackEvent('share', { kind: 'weekend' });
+      try { if (navigator.share && !window.HML_PORTAL) { await navigator.share({ text }); return; } } catch (e) { return; }
+      try { await navigator.clipboard.writeText(text); $('wkShareMsg').textContent = 'Copied. Paste it in the group chat.'; } catch (e) { $('wkShareMsg').textContent = text; }
+    };
+  }
   async function showRaid() {
     const boss = raidBossFor(weekKey()), E = ENEMIES[boss], best = raidBest(boss);
     openModal('<div class="menu-head"><h2 class="title sm">\ud83d\udc79 This week\u2019s Raid</h2><button class="btn" id="rdBack">Back</button></div>' +
@@ -6830,6 +6930,7 @@ const R = (function () {
     closeModal();
     try { G = restoreRun(meta, run); G.crew = (run.crew && run.crew.length) ? run.crew : crewFor(G.mapIdx); G.fieldCrew = fieldCrew(); } catch (e) { clearRun(); showHome(); return; }
     homeMap = G.mapIdx; begin();
+    if (run.between && G.wk) { G.over = true; G.won = true; G.wave = G.waveCount; return showLegDone(); }   // back at the relic pick
     toast('Back on ' + G.map.name + '. Tap Start wave when ready.', 'big');
   }
   let autoAt = 0;
@@ -7045,6 +7146,7 @@ const R = (function () {
   }
   function showResults() {
     if (state === 'results' || !G) return;
+    if (G.mode === 'weekend') return weekendOver();
     hideCoach();
     state = 'results'; closeSheet();
     // The payout runs exactly once per level, even if results are shown again (e.g. after a crew reveal).
