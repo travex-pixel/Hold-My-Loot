@@ -1,6 +1,7 @@
 # Plan after build 32
 
-Written 2 December 2026. Nothing here is started. Work begins when the owner says go.
+Written 2 December 2026. The owner chose A1, B1 and C; all three shipped in build 33 (see review/build-33-report.html
+and CHANGELOG.md). Track A2-A4 and B2 still wait on the owner's uploads, posts and Supabase project.
 
 ## Where things stand
 

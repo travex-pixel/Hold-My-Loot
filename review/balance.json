@@ -1,6 +1,6 @@
 {
- "when": "2026-12-02T15:19:52.993Z",
- "build": "32",
+ "when": "2026-12-02T16:54:19.954Z",
+ "build": "33",
  "runs": 60,
  "configs": [
   {
@@ -907,15 +907,15 @@
    "name": "The Beer Garden",
    "normal": {
     "n": 60,
-    "winRate": 0.9,
-    "avgStars": 2.18,
+    "winRate": 0.983,
+    "avgStars": 2.45,
     "avgLossWave": 4,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
-     2.47,
+     0.98,
      0,
-     1.08,
+     1.35,
      0,
      0,
      0,
@@ -923,19 +923,19 @@
      0,
      0
     ],
-    "avgPile": 8.1
+    "avgPile": 9.7
    },
    "nonan": {
     "n": 60,
-    "winRate": 0.883,
-    "avgStars": 2.45,
-    "avgLossWave": 2.9,
-    "earlyLoss": 0.067,
+    "winRate": 0.95,
+    "avgStars": 2.5,
+    "avgLossWave": 3.3,
+    "earlyLoss": 0.017,
     "lostPerWave": [
      0.18,
-     1.75,
-     0.05,
-     0.28,
+     1.65,
+     0.1,
+     0.32,
      0,
      0,
      0,
@@ -943,19 +943,19 @@
      0,
      0
     ],
-    "avgPile": 9.2
+    "avgPile": 9.3
    },
    "hard": {
     "n": 60,
-    "winRate": 0.017,
-    "avgStars": 0.03,
-    "avgLossWave": 2.2,
-    "earlyLoss": 0.9,
+    "winRate": 0.067,
+    "avgStars": 0.1,
+    "avgLossWave": 2.4,
+    "earlyLoss": 0.85,
     "lostPerWave": [
      2.45,
-     7.5,
-     0.17,
-     0.18,
+     6.27,
+     1.05,
+     0.43,
      0,
      0,
      0,
@@ -963,19 +963,19 @@
      0,
      0
     ],
-    "avgPile": 0.1
+    "avgPile": 0.3
    },
    "hard-nonan": {
     "n": 60,
-    "winRate": 0.017,
-    "avgStars": 0.02,
-    "avgLossWave": 2,
-    "earlyLoss": 0.983,
+    "winRate": 0,
+    "avgStars": 0,
+    "avgLossWave": 2.1,
+    "earlyLoss": 0.95,
     "lostPerWave": [
      5.22,
-     4.88,
-     0,
-     0.1,
+     4.85,
+     0.02,
+     0.12,
      0,
      0,
      0,
@@ -989,12 +989,12 @@
     "n": 60,
     "winRate": 0,
     "avgStars": 0,
-    "avgLossWave": 2,
+    "avgLossWave": 2.2,
     "earlyLoss": 1,
     "lostPerWave": [
      3.33,
-     7.02,
-     0.1,
+     6.52,
+     0.67,
      0,
      0,
      0,
@@ -1007,15 +1007,15 @@
    },
    "m-hard": {
     "n": 60,
-    "winRate": 0.267,
-    "avgStars": 0.4,
-    "avgLossWave": 2.7,
-    "earlyLoss": 0.517,
+    "winRate": 0.333,
+    "avgStars": 0.55,
+    "avgLossWave": 3,
+    "earlyLoss": 0.4,
     "lostPerWave": [
      1.18,
-     6.88,
-     0.3,
-     0.93,
+     5.18,
+     0.72,
+     1.85,
      0,
      0,
      0,
@@ -1023,19 +1023,19 @@
      0,
      0
     ],
-    "avgPile": 1.6
+    "avgPile": 2.1
    },
    "m-speed": {
     "n": 60,
-    "winRate": 0.7,
-    "avgStars": 1.47,
-    "avgLossWave": 3.4,
-    "earlyLoss": 0.1,
+    "winRate": 0.8,
+    "avgStars": 1.85,
+    "avgLossWave": 3.9,
+    "earlyLoss": 0.017,
     "lostPerWave": [
      0,
-     3.95,
-     0.23,
-     1.7,
+     2.1,
+     0.43,
+     2.25,
      0,
      0,
      0,
@@ -1043,19 +1043,19 @@
      0,
      0
     ],
-    "avgPile": 5.5
+    "avgPile": 7
    },
    "m-nomercy": {
     "n": 60,
-    "winRate": 0.55,
-    "avgStars": 1.43,
-    "avgLossWave": 2.2,
-    "earlyLoss": 0.4,
+    "winRate": 0.667,
+    "avgStars": 1.83,
+    "avgLossWave": 3.2,
+    "earlyLoss": 0.133,
     "lostPerWave": [
      0,
-     1.72,
+     0.83,
      0,
-     0.13,
+     0.78,
      0,
      0,
      0,
@@ -1063,7 +1063,7 @@
      0,
      0
     ],
-    "avgPile": 2.2
+    "avgPile": 3.1
    },
    "m-chaos": {
     "n": 60,
@@ -1087,15 +1087,15 @@
    },
    "m-bossrush": {
     "n": 60,
-    "winRate": 0.717,
+    "winRate": 0.767,
     "avgStars": 1.58,
-    "avgLossWave": 3.2,
-    "earlyLoss": 0.233,
+    "avgLossWave": 3.6,
+    "earlyLoss": 0.083,
     "lostPerWave": [
      0,
-     2.47,
-     3.32,
-     0.17,
+     0.98,
+     3.87,
+     0.85,
      0,
      0,
      0,
@@ -1103,7 +1103,7 @@
      0,
      0
     ],
-    "avgPile": 6
+    "avgPile": 6.3
    }
   },
   {
@@ -1111,163 +1111,163 @@
    "name": "The Laneways",
    "normal": {
     "n": 60,
-    "winRate": 0.917,
-    "avgStars": 1.83,
-    "avgLossWave": 4.4,
+    "winRate": 0.967,
+    "avgStars": 2.48,
+    "avgLossWave": 6,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
-     2.98,
+     0.65,
      0,
-     1.4,
-     0.58,
-     0.1,
+     1.03,
+     0.75,
+     0.25,
      0,
      0,
      0,
      0
     ],
-    "avgPile": 6.6
+    "avgPile": 9.2
    },
    "nonan": {
     "n": 60,
     "winRate": 1,
-    "avgStars": 2.42,
+    "avgStars": 2.73,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
-     1.73,
+     0.2,
+     0,
+     0.13,
+     1.2,
+     0.12,
+     0,
+     0.02,
+     0,
+     0
+    ],
+    "avgPile": 10
+   },
+   "hard": {
+    "n": 60,
+    "winRate": 0.467,
+    "avgStars": 0.68,
+    "avgLossWave": 4.9,
+    "earlyLoss": 0,
+    "lostPerWave": [
+     0.03,
+     2.25,
+     0,
+     3.63,
+     2.2,
+     0.75,
      0,
      0.03,
+     0,
+     0
+    ],
+    "avgPile": 2.4
+   },
+   "hard-nonan": {
+    "n": 60,
+    "winRate": 0.4,
+    "avgStars": 0.6,
+    "avgLossWave": 5.4,
+    "earlyLoss": 0.017,
+    "lostPerWave": [
+     0.42,
+     1.92,
+     0.2,
+     1.45,
+     4.22,
      0.98,
+     0.08,
+     0.2,
+     0,
+     0
+    ],
+    "avgPile": 2.1
+   },
+   "nightmare": {
+    "n": 60,
+    "winRate": 0.3,
+    "avgStars": 0.75,
+    "avgLossWave": 3,
+    "earlyLoss": 0.7,
+    "lostPerWave": [
+     0.15,
+     2.28,
+     5.65,
+     0,
+     0.05,
      0.1,
      0,
      0,
      0,
      0
     ],
-    "avgPile": 8.4
-   },
-   "hard": {
-    "n": 60,
-    "winRate": 0.1,
-    "avgStars": 0.12,
-    "avgLossWave": 4.4,
-    "earlyLoss": 0.017,
-    "lostPerWave": [
-     0.03,
-     5.9,
-     0.12,
-     3.75,
-     0.52,
-     0.23,
-     0,
-     0.03,
-     0,
-     0
-    ],
-    "avgPile": 0.2
-   },
-   "hard-nonan": {
-    "n": 60,
-    "winRate": 0.267,
-    "avgStars": 0.35,
-    "avgLossWave": 4.7,
-    "earlyLoss": 0.083,
-    "lostPerWave": [
-     0.42,
-     5.07,
-     0.07,
-     1.52,
-     2.35,
-     0.28,
-     0,
-     0.08,
-     0,
-     0
-    ],
-    "avgPile": 1.1
-   },
-   "nightmare": {
-    "n": 60,
-    "winRate": 0.2,
-    "avgStars": 0.3,
-    "avgLossWave": 3,
-    "earlyLoss": 0.783,
-    "lostPerWave": [
-     0.15,
-     5.83,
-     3.4,
-     0.07,
-     0.17,
-     0.07,
-     0,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 0.9
+    "avgPile": 2.9
    },
    "m-hard": {
     "n": 60,
-    "winRate": 0.433,
-    "avgStars": 0.62,
-    "avgLossWave": 4.3,
+    "winRate": 0.633,
+    "avgStars": 1.15,
+    "avgLossWave": 5.4,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
-     4.92,
+     1.47,
      0,
-     3.15,
-     0.95,
-     0.22,
+     3.32,
+     2.07,
+     0.6,
      0,
-     0,
+     0.02,
      0,
      0
     ],
-    "avgPile": 2.2
+    "avgPile": 4.1
    },
    "m-speed": {
     "n": 60,
-    "winRate": 0.467,
-    "avgStars": 0.83,
-    "avgLossWave": 4.4,
+    "winRate": 0.767,
+    "avgStars": 1.47,
+    "avgLossWave": 5.1,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
-     4.53,
+     1.63,
      0,
-     2.85,
-     0.82,
-     0.18,
+     2.6,
+     1.55,
+     0.38,
      0,
      0,
      0,
      0
     ],
-    "avgPile": 2.7
+    "avgPile": 5.2
    },
    "m-nomercy": {
     "n": 60,
-    "winRate": 0.25,
-    "avgStars": 0.57,
-    "avgLossWave": 2.5,
-    "earlyLoss": 0.583,
+    "winRate": 0.683,
+    "avgStars": 1.58,
+    "avgLossWave": 4.5,
+    "earlyLoss": 0,
     "lostPerWave": [
      0,
-     2.43,
+     0.65,
      0,
-     0.38,
-     0.07,
-     0,
+     0.85,
+     0.43,
+     0.05,
      0,
      0,
      0,
      0
     ],
-    "avgPile": 0.9
+    "avgPile": 2.5
    },
    "m-chaos": {
     "n": 60,
@@ -1291,14 +1291,14 @@
    },
    "m-bossrush": {
     "n": 60,
-    "winRate": 0.767,
-    "avgStars": 1.9,
+    "winRate": 0.867,
+    "avgStars": 2.48,
     "avgLossWave": 3,
-    "earlyLoss": 0.233,
+    "earlyLoss": 0.133,
     "lostPerWave": [
      0,
-     2.98,
-     1.63,
+     0.65,
+     1.68,
      0,
      0,
      0,
@@ -1307,7 +1307,7 @@
      0,
      0
     ],
-    "avgPile": 7
+    "avgPile": 9.2
    }
   },
   {
@@ -1315,14 +1315,14 @@
    "name": "Fairy Ring Woods",
    "normal": {
     "n": 60,
-    "winRate": 0.983,
-    "avgStars": 2.48,
-    "avgLossWave": 3,
-    "earlyLoss": 0.017,
+    "winRate": 1,
+    "avgStars": 2.7,
+    "avgLossWave": 0,
+    "earlyLoss": 0,
     "lostPerWave": [
-     1.4,
+     0.88,
      0,
-     0.93,
+     0.98,
      0,
      0,
      0,
@@ -1331,39 +1331,39 @@
      0,
      0
     ],
-    "avgPile": 9.5
+    "avgPile": 9.4
    },
    "nonan": {
     "n": 60,
     "winRate": 1,
-    "avgStars": 2.72,
+    "avgStars": 2.78,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
-     0.55,
+     0.07,
      0,
-     0.88,
+     1.1,
      0,
      0,
-     0.15,
+     0.07,
      0,
      0,
      0,
      0
     ],
-    "avgPile": 10.3
+    "avgPile": 10.7
    },
    "hard": {
     "n": 60,
-    "winRate": 0.25,
-    "avgStars": 0.37,
-    "avgLossWave": 2.2,
-    "earlyLoss": 0.717,
+    "winRate": 0.2,
+    "avgStars": 0.23,
+    "avgLossWave": 2.4,
+    "earlyLoss": 0.733,
     "lostPerWave": [
-     7.37,
-     0.45,
-     1.3,
-     0.1,
+     7.4,
+     1.05,
+     1.13,
+     0.23,
      0,
      0,
      0,
@@ -1371,38 +1371,38 @@
      0,
      0
     ],
-    "avgPile": 1.2
+    "avgPile": 0.8
    },
    "hard-nonan": {
     "n": 60,
-    "winRate": 0.567,
-    "avgStars": 0.65,
-    "avgLossWave": 2.9,
-    "earlyLoss": 0.417,
+    "winRate": 0.833,
+    "avgStars": 1.43,
+    "avgLossWave": 3.5,
+    "earlyLoss": 0.133,
     "lostPerWave": [
-     5.5,
-     0.17,
-     3.22,
+     1.97,
+     0.5,
+     3.38,
      0,
      0,
-     0.32,
+     0.6,
      0,
      0.05,
      0,
      0
     ],
-    "avgPile": 2.2
+    "avgPile": 4.8
    },
    "nightmare": {
     "n": 60,
-    "winRate": 0.017,
-    "avgStars": 0.03,
-    "avgLossWave": 1.6,
-    "earlyLoss": 0.983,
+    "winRate": 0.033,
+    "avgStars": 0.05,
+    "avgLossWave": 1.7,
+    "earlyLoss": 0.967,
     "lostPerWave": [
-     9.13,
-     0.28,
-     0.6,
+     8.88,
+     0.62,
+     0.63,
      0,
      0,
      0,
@@ -1411,58 +1411,58 @@
      0,
      0
     ],
-    "avgPile": 0.2
+    "avgPile": 0.3
    },
    "m-hard": {
     "n": 60,
-    "winRate": 0.85,
-    "avgStars": 1.77,
-    "avgLossWave": 3.2,
-    "earlyLoss": 0.117,
+    "winRate": 0.767,
+    "avgStars": 1.55,
+    "avgLossWave": 3.3,
+    "earlyLoss": 0.2,
     "lostPerWave": [
-     2.9,
+     3.18,
      0.13,
-     1.92,
-     0.17,
+     2.33,
+     0.07,
      0,
-     0.02,
+     0.08,
      0,
      0,
      0,
      0
     ],
-    "avgPile": 6.5
+    "avgPile": 5.7
    },
    "m-speed": {
     "n": 60,
-    "winRate": 0.95,
-    "avgStars": 2.08,
-    "avgLossWave": 3,
-    "earlyLoss": 0.05,
+    "winRate": 0.833,
+    "avgStars": 1.87,
+    "avgLossWave": 2.8,
+    "earlyLoss": 0.167,
     "lostPerWave": [
-     2.93,
+     3.02,
      0,
-     1.2,
+     1.67,
      0,
      0,
-     0,
+     0.03,
      0,
      0,
      0,
      0
     ],
-    "avgPile": 7.5
+    "avgPile": 6.6
    },
    "m-nomercy": {
     "n": 60,
-    "winRate": 0.65,
-    "avgStars": 1.72,
-    "avgLossWave": 1.8,
-    "earlyLoss": 0.35,
+    "winRate": 0.8,
+    "avgStars": 1.9,
+    "avgLossWave": 2.5,
+    "earlyLoss": 0.2,
     "lostPerWave": [
-     1.27,
+     0.87,
      0,
-     0.35,
+     0.68,
      0,
      0,
      0,
@@ -1471,7 +1471,7 @@
      0,
      0
     ],
-    "avgPile": 2.8
+    "avgPile": 2.6
    },
    "m-chaos": {
     "n": 60,
@@ -1495,14 +1495,14 @@
    },
    "m-bossrush": {
     "n": 60,
-    "winRate": 0.967,
-    "avgStars": 2.58,
+    "winRate": 0.983,
+    "avgStars": 2.63,
     "avgLossWave": 3,
-    "earlyLoss": 0.033,
+    "earlyLoss": 0.017,
     "lostPerWave": [
-     1.4,
+     0.88,
      0,
-     0.65,
+     1.27,
      0,
      0,
      0,
@@ -1511,7 +1511,7 @@
      0,
      0
     ],
-    "avgPile": 9.4
+    "avgPile": 9.3
    }
   },
   {
@@ -1520,162 +1520,162 @@
    "normal": {
     "n": 60,
     "winRate": 0.967,
-    "avgStars": 2,
+    "avgStars": 2.32,
     "avgLossWave": 6,
     "earlyLoss": 0,
     "lostPerWave": [
      0.02,
      0,
-     2.65,
-     0.05,
-     1.57,
+     1.37,
+     0.03,
+     1.1,
      0,
-     0.47,
+     0.63,
      0.22,
      0,
      0
     ],
-    "avgPile": 6.9
+    "avgPile": 8.7
    },
    "nonan": {
     "n": 60,
     "winRate": 1,
-    "avgStars": 2.57,
+    "avgStars": 2.8,
     "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0,
      0,
-     1.42,
+     0.42,
      0,
-     0.53,
+     0.78,
      0,
-     0.1,
+     0.03,
      0,
      0,
      0
     ],
-    "avgPile": 9.8
+    "avgPile": 10.7
    },
    "hard": {
     "n": 60,
-    "winRate": 0.267,
-    "avgStars": 0.37,
-    "avgLossWave": 4.4,
-    "earlyLoss": 0.333,
+    "winRate": 0.333,
+    "avgStars": 0.48,
+    "avgLossWave": 5.1,
+    "earlyLoss": 0.15,
     "lostPerWave": [
      1.33,
      1.53,
-     4.3,
-     0.47,
-     1.73,
-     0,
-     0.62,
-     0,
+     2.45,
+     0.72,
+     2.27,
+     0.13,
+     1.22,
+     0.1,
      0,
      0
     ],
-    "avgPile": 1.2
+    "avgPile": 1.8
    },
    "hard-nonan": {
     "n": 60,
-    "winRate": 0.1,
-    "avgStars": 0.15,
-    "avgLossWave": 3.8,
-    "earlyLoss": 0.567,
+    "winRate": 0.283,
+    "avgStars": 0.42,
+    "avgLossWave": 4.1,
+    "earlyLoss": 0.383,
     "lostPerWave": [
      2.6,
      0.83,
-     5.28,
-     0.13,
-     1.18,
+     4.18,
+     0.15,
+     1.67,
      0,
+     0.13,
+     0.3,
+     0,
+     0
+    ],
+    "avgPile": 1.4
+   },
+   "nightmare": {
+    "n": 60,
+    "winRate": 0.1,
+    "avgStars": 0.17,
+    "avgLossWave": 3.2,
+    "earlyLoss": 0.717,
+    "lostPerWave": [
+     2.97,
+     2.05,
+     4.77,
+     0.18,
+     0.43,
      0.07,
      0.03,
+     0,
      0,
      0
     ],
     "avgPile": 0.5
    },
-   "nightmare": {
-    "n": 60,
-    "winRate": 0.017,
-    "avgStars": 0.02,
-    "avgLossWave": 3.1,
-    "earlyLoss": 0.867,
-    "lostPerWave": [
-     2.97,
-     2.05,
-     5.22,
-     0.15,
-     0.23,
-     0,
-     0.02,
-     0,
-     0,
-     0
-    ],
-    "avgPile": 0
-   },
    "m-hard": {
     "n": 60,
-    "winRate": 0.433,
-    "avgStars": 0.67,
-    "avgLossWave": 4.7,
-    "earlyLoss": 0.25,
+    "winRate": 0.6,
+    "avgStars": 1.02,
+    "avgLossWave": 5.5,
+    "earlyLoss": 0.083,
     "lostPerWave": [
      0.63,
      0.97,
-     4.72,
-     0.2,
-     1,
-     0,
-     1.18,
-     0.2,
+     2.65,
+     0.15,
+     1.82,
+     0.05,
+     1.58,
+     0.27,
      0,
      0
     ],
-    "avgPile": 2.5
+    "avgPile": 3.5
    },
    "m-speed": {
     "n": 60,
-    "winRate": 0.833,
-    "avgStars": 1.42,
+    "winRate": 0.8,
+    "avgStars": 1.57,
     "avgLossWave": 6.7,
     "earlyLoss": 0,
     "lostPerWave": [
      0.15,
      0.47,
-     2.22,
-     0.08,
-     2.53,
-     0,
-     1.08,
+     1,
      0.2,
+     2.4,
+     0,
+     1.68,
+     0.12,
      0,
      0
     ],
-    "avgPile": 5
+    "avgPile": 5.7
    },
    "m-nomercy": {
     "n": 60,
-    "winRate": 0.383,
-    "avgStars": 0.6,
-    "avgLossWave": 3.9,
-    "earlyLoss": 0.4,
+    "winRate": 0.65,
+    "avgStars": 1.35,
+    "avgLossWave": 4.5,
+    "earlyLoss": 0.117,
     "lostPerWave": [
      0.02,
      0,
-     2.18,
-     0.02,
-     0.78,
-     0,
-     0.25,
+     1.22,
      0.03,
+     0.73,
+     0,
+     0.37,
+     0.07,
      0,
      0
     ],
-    "avgPile": 1.1
+    "avgPile": 2.3
    },
    "m-chaos": {
     "n": 60,
@@ -1699,23 +1699,23 @@
    },
    "m-bossrush": {
     "n": 60,
-    "winRate": 0.967,
-    "avgStars": 1.98,
-    "avgLossWave": 5,
+    "winRate": 1,
+    "avgStars": 2.68,
+    "avgLossWave": 0,
     "earlyLoss": 0,
     "lostPerWave": [
      0.02,
      0,
-     3.17,
-     0.03,
-     1.02,
+     1.18,
      0,
-     0.12,
+     0.73,
+     0,
+     0.07,
      0,
      0,
      0
     ],
-    "avgPile": 7.7
+    "avgPile": 10.2
    }
   },
   {

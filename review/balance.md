@@ -1,6 +1,6 @@
 # Balance matrix
 
-Build 32, 60 bot runs per cell, 16800 games in total. Win rate in %.
+Build 33, 60 bot runs per cell, 16800 games in total. Win rate in %.
 
 | Lv | Level | normal | nonan | hard | hard-nonan | nightmare | m-hard | m-speed | m-nomercy | m-chaos | m-bossrush | flag |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
@@ -8,10 +8,10 @@ Build 32, 60 bot runs per cell, 16800 games in total. Win rate in %.
 | 2 | The Paddock | 100 | 100 |  63 |  28 |  10 |  95 | 100 |  95 | 100 |  85 |  |
 | 3 | Puddle Crossing | 100 |  97 |  50 |  12 |   0 |  88 |  98 |  95 |  98 |  25 |  |
 | 4 | Campfire Corner | 100 |  80 |  80 |  32 |  62 | 100 | 100 | 100 | 100 | 100 |  |
-| 5 | The Beer Garden |  90 |  88 |   2 |   2 |   0 |  27 |  70 |  55 | 100 |  72 |  |
-| 6 | The Laneways |  92 | 100 |  10 |  27 |  20 |  43 |  47 |  25 |  95 |  77 |  |
-| 7 | Fairy Ring Woods |  98 | 100 |  25 |  57 |   2 |  85 |  95 |  65 | 100 |  97 |  |
-| 8 | Gary's Big Day |  97 | 100 |  27 |  10 |   2 |  43 |  83 |  38 |  98 |  97 |  |
+| 5 | The Beer Garden |  98 |  95 |   7 |   0 |   0 |  33 |  80 |  67 | 100 |  77 |  |
+| 6 | The Laneways |  97 | 100 |  47 |  40 |  30 |  63 |  77 |  68 |  95 |  87 |  |
+| 7 | Fairy Ring Woods | 100 | 100 |  20 |  83 |   3 |  77 |  83 |  80 | 100 |  98 |  |
+| 8 | Gary's Big Day |  97 | 100 |  33 |  28 |  10 |  60 |  80 |  65 |  98 | 100 |  |
 | 9 | Servo Stop |  98 | 100 |  27 |  78 |  40 |  68 |  93 |  82 | 100 | 100 |  |
 | 10 | Low Tide | 100 | 100 |  93 |  43 |  70 | 100 | 100 | 100 | 100 | 100 |  |
 | 11 | Smoko Ridge |  88 |  87 |  15 |  25 |  47 |  43 |  45 |  58 | 100 | 100 |  |
