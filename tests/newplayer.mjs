@@ -4,7 +4,7 @@
 import fs from 'fs';
 import { loadSim, readIndex } from './load-sim.mjs';
 import { playLevel } from './balance.mjs';
-import { launch, newPage, VIEWPORTS, BASE, settle } from './lib.mjs';
+import { launch, newPage, VIEWPORTS, BASE, settle, tapCanvas } from './lib.mjs';
 const results = []; const check = (name, ok, extra) => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + name + (extra ? '  (' + extra + ')' : '')); };
 const S = loadSim(readIndex());
 
@@ -69,8 +69,17 @@ for (const [ua, want] of [['bitdiscovery', 0], [null, 1]]) {
   await page.evaluate(() => { const g = window.__hml(); g.gold += 200; build(g, 3, 'nan'); });
   await page.waitForFunction(() => { const g = window.__hml(); return g.wave >= 2 && !g.waveActive; }, null, { timeout: 120000 });
   const t0 = Date.now(); await page.waitForFunction(() => window.__hml().wave >= 3, null, { timeout: 25000 }).catch(() => {});
-  const g = await page.evaluate(() => ({ wave: window.__hml().wave, towers: window.__hml().towers.filter(Boolean).length }));
-  check('first game: with two crew and no third hire, the boss wave starts by itself after a short wait (a player sat 20 s and left)', g.wave >= 3 && g.towers === 2 && Date.now() - t0 < 20000, JSON.stringify(g) + ' after ' + Math.round((Date.now() - t0) / 1000) + ' s');
+  const g = await page.evaluate(() => ({ wave: window.__hml().wave, towers: window.__hml().towers.filter(Boolean).length, guard: [6, 7, 5, 10].some(i => window.__hml().towers[i]) }));
+  check('first game: with two crew and no third hire, a mate turns up on the guard pallet and the boss wave starts (a player sat 20 s and left)', g.wave >= 3 && g.towers === 3 && g.guard && Date.now() - t0 < 20000, JSON.stringify(g) + ' after ' + Math.round((Date.now() - t0) / 1000) + ' s');
+  await page.context().close(); }
+// ...but never while they're choosing who to hire
+{ const { page } = await newPage(browser, VIEWPORTS.se);
+  await page.goto(BASE, { waitUntil: 'load' }); await page.waitForFunction(() => window.__hml && window.__hml() && window.__hml().waveActive, null, { timeout: 20000 });
+  await page.evaluate(() => { const g = window.__hml(); g.gold += 200; build(g, 3, 'nan'); });
+  await page.waitForFunction(() => { const g = window.__hml(); return g.wave >= 2 && !g.waveActive; }, null, { timeout: 120000 }); await settle(page, 2500);
+  const p = await page.evaluate(() => window.__hml().map.pads[6]); await tapCanvas(page, p[0], p[1]); await settle(page, 12000);
+  const st = await page.evaluate(() => ({ sheet: !document.getElementById('sheet').hidden, wave: window.__hml().wave, towers: window.__hml().towers.filter(Boolean).length }));
+  check('first game: with the hire sheet open, nothing starts or closes it (the timer only runs while they\u2019re idle)', st.sheet && st.wave === 2 && st.towers === 2, JSON.stringify(st));
   await page.context().close(); }
 // level 2 for a newcomer: the coach points at the gate, then a pallet on the road monsters use, then keeps going between waves
 { const { ctx, page } = await newPage(browser, VIEWPORTS.se);

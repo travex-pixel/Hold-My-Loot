@@ -943,7 +943,7 @@ const MAPS = [
     boss: 'chrisso',
     waves: [
       [{ t: 'rat', n: 12, gap: .6, at: 0 }],
-      [{ t: 'skel', n: 8, gap: .9, at: 0 }, { t: 'gob', n: 8, gap: .5, at: 4 }],
+      [{ t: 'skel', n: 8, gap: .9, at: 0 }, { t: 'gob', n: 5, gap: .6, at: 7 }],   // was 8 goblins at 4 s: a cliff (build 33)
       [{ t: 'bog', n: 4, gap: 2, at: 0 }, { t: 'rat', n: 14, gap: .4, at: 2 }],
       [{ t: 'pants', n: 5, gap: 1.3, at: 0 }, { t: 'gob', n: 12, gap: .35, at: 4 }, { t: 'medic', n: 2, gap: 4, at: 3 }],
       [{ t: 'skel', n: 14, gap: .55, at: 0 }, { t: 'bog', n: 4, gap: 2, at: 5 }],
@@ -952,7 +952,7 @@ const MAPS = [
       [{ t: 'skel', n: 12, gap: .6, at: 0 }, { t: 'chrisso', n: 1, gap: 0, at: 4 }, { t: 'gob', n: 12, gap: .4, at: 9 }, { t: 'pants', n: 4, gap: 1.5, at: 14 }],
     ] },
   { id: 'lanes', name: 'The Laneways', theme: 'suburb', gold: 310, hpMult: 1.15,
-    blurb: 'Three entrances and a roundabout. Monsters split both ways round it, then merge near Gary.',
+    blurb: 'Three entrances and a roundabout. The top doors split round it; the left door skips it and runs straight down to Gary.',
     entr: [[0, 1], [2, 3], [4]],
     paths: [
       [[40, -24], [40, 80], [180, 80], [180, 130], [100, 130], [100, 300], [180, 300], [180, 360], [300, 360], [300, 460], [180, 460], [180, 532]],
@@ -966,9 +966,9 @@ const MAPS = [
     boss: 'mortimer',
     waves: [
       [{ t: 'rat', n: 9, gap: .7, at: 0, p: 'e0' }, { t: 'rat', n: 9, gap: .7, at: 3, p: 'e1' }],
-      [{ t: 'gob', n: 10, gap: .55, at: 0, p: 'alt' }, { t: 'skel', n: 4, gap: 1.5, at: 6, p: 'e2' }],
+      [{ t: 'gob', n: 10, gap: .55, at: 0, p: 'alt' }, { t: 'skel', n: 4, gap: 1.5, at: 6, p: 'e1' }],   // skeletons came out the left door before players knew it skipped the roundabout (build 33)
       [{ t: 'ratmum', n: 2, gap: 3, at: 0, p: 'e0' }, { t: 'mozzie', n: 10, gap: .22, at: 8, p: 'e1' }],
-      [{ t: 'crab', n: 6, gap: 1.2, at: 0, p: 'alt' }, { t: 'medic', n: 2, gap: 4, at: 3, p: 'e0' }, { t: 'rat', n: 8, gap: .45, at: 6, p: 'e2' }],
+      [{ t: 'crab', n: 6, gap: 1.2, at: 0, p: 'alt' }, { t: 'medic', n: 2, gap: 4, at: 3, p: 'e0' }, { t: 'rat', n: 6, gap: .6, at: 6, p: 'e2' }],   // was 8: the first left-door wave (build 33)
       [{ t: 'bog', n: 5, gap: 1.8, at: 0, p: 'alt' }, { t: 'seagull', n: 8, gap: .8, at: 3 }],
       [{ t: 'pants', n: 6, gap: 1.1, at: 0, p: 'alt' }, { t: 'ratmum', n: 2, gap: 3, at: 4, p: 'e2' }, { t: 'gob', n: 16, gap: .3, at: 8, p: 'any' }],
       [{ t: 'crab', n: 6, gap: 1, at: 0, p: 'alt' }, { t: 'medic', n: 3, gap: 3, at: 2, p: 'e1' }, { t: 'mozzie', n: 24, gap: .1, at: 6, p: 'e0' }, { t: 'bog', n: 3, gap: 2, at: 9, p: 'e2' }],
@@ -985,7 +985,7 @@ const MAPS = [
     rings: true,
     boss: 'bigmum',
     waves: [
-      [{ t: 'rat', n: 12, gap: .6, at: 0 }, { t: 'gob', n: 8, gap: .5, at: 5 }],
+      [{ t: 'rat', n: 12, gap: .6, at: 0 }, { t: 'gob', n: 4, gap: .7, at: 12 }],   // was 8 at 5 s (build 33)
       [{ t: 'skel', n: 8, gap: .9, at: 0 }, { t: 'mozzie', n: 16, gap: .15, at: 5 }],
       [{ t: 'crab', n: 5, gap: 1.3, at: 0 }, { t: 'gob', n: 14, gap: .35, at: 4 }, { t: 'seagull', n: 5, gap: 1, at: 8 }],
       [{ t: 'bog', n: 5, gap: 1.8, at: 0 }, { t: 'medic', n: 3, gap: 3, at: 2 }, { t: 'ratmum', n: 2, gap: 3, at: 6 }],
@@ -1007,7 +1007,7 @@ const MAPS = [
     waves: [
       [{ t: 'rat', n: 12, gap: .55, at: 0, p: 'e0' }, { t: 'gob', n: 5, gap: .7, at: 6, p: 'e1' }],
       [{ t: 'skel', n: 10, gap: .8, at: 0, p: 'alt' }, { t: 'mozzie', n: 20, gap: .12, at: 5, p: 'e0' }],
-      [{ t: 'crab', n: 6, gap: 1.2, at: 0, p: 'alt' }, { t: 'seagull', n: 6, gap: .9, at: 3 }, { t: 'ratmum', n: 2, gap: 3, at: 6, p: 'e1' }],
+      [{ t: 'crab', n: 6, gap: 1.2, at: 0, p: 'alt' }, { t: 'seagull', n: 3, gap: 1.3, at: 3 }, { t: 'ratmum', n: 2, gap: 3, at: 6, p: 'e1' }],   // was 6 seagulls (build 33)
       [{ t: 'bog', n: 6, gap: 1.6, at: 0, p: 'alt' }, { t: 'medic', n: 3, gap: 2.5, at: 3, p: 'e0' }, { t: 'gob', n: 9, gap: .4, at: 8, p: 'e1' }],
       [{ t: 'pants', n: 8, gap: 1, at: 0, p: 'alt' }, { t: 'mozzie', n: 30, gap: .08, at: 5, p: 'any' }, { t: 'seagull', n: 8, gap: .6, at: 9 }],
       [{ t: 'crab', n: 8, gap: .9, at: 0, p: 'alt' }, { t: 'ratmum', n: 4, gap: 2, at: 3, p: 'any' }, { t: 'medic', n: 3, gap: 3, at: 6, p: 'e0' }],
@@ -1633,12 +1633,13 @@ function nextLeg(G, relicId, seed) {
   const N = weekendLeg(G.meta, seed, Object.assign({}, wk, { leg: wk.leg + 1, relics: relicId ? wk.relics.concat(relicId) : wk.relics.slice(),
     pile: G.pile + WEEKEND.heal + ((rl && rl.pile) || 0), gold: Math.round(G.gold + WEEKEND.carry * spent), t: G.t, bossKills: G.bossKills || 0 }));
   N.stats = G.stats; N.stats.waveLost = []; N.xp = G.xp; N.lastWaveCleared = 0;
+  for (const k of SKILLS) { const L = levelInfo((G.meta.xp[k] || 0) + G.xp[k]).L; N.runL[k] = L; N.skillMult[k] = 1 + .03 * (L - 1); }   // skill levels gained so far this weekend
   for (const k of ['perfects', 'dreams', 'syn', 'abilities', 'shards']) N.stats[k] = N.stats[k] || 0;
   return N;
 }
 // stops fully cleared, and waves cleared into the stop that ended it: score = 10 a stop + 1 a wave
 function weekendProgress(G) {
-  const wk = G.wk || { leg: 0 }, legs = G.won ? wk.leg + 1 : wk.leg, waves = G.won ? 0 : Math.max(0, G.wave - (G.waveActive || G.over ? 1 : 0));
+  const wk = G.wk || { leg: 0 }, legs = G.won ? wk.leg + 1 : wk.leg, waves = G.won ? 0 : Math.max(0, Math.min(WEEKEND.waves - 1, G.over || G.waveActive ? (G.lastWaveCleared || 0) : G.wave));
   return { legs, waves, score: legs * 10 + waves, cleared: legs >= WEEKEND.legs };
 }
 const SALVAGE = [1, 2, 4, 10, 25];
@@ -3150,7 +3151,7 @@ function applyCard(G, card) { G.cards.push(card.id); card.apply(G); }
 
 // ---------- save / resume (between waves only) ----------
 function snapshot(G) {
-  return { v: 4, week: G.week, wk: G.wk ? JSON.parse(JSON.stringify(G.wk)) : undefined, runMods: G.runMods, meter: G.meter, lastWaveCleared: G.lastWaveCleared, map: G.mapIdx, mode: G.mode, daily: G.daily, wave: G.wave, gold: G.gold, pile: G.pile, pileMax: G.pileMax, pokes: G.pokes, cards: G.cards.slice(),
+  return { v: 4, week: G.week, wk: G.wk ? JSON.parse(JSON.stringify(G.wk)) : undefined, bossKills: G.bossKills || 0, bossKilled: G.bossKilled || null, runMods: G.runMods, meter: G.meter, lastWaveCleared: G.lastWaveCleared, map: G.mapIdx, mode: G.mode, daily: G.daily, wave: G.wave, gold: G.gold, pile: G.pile, pileMax: G.pileMax, pokes: G.pokes, cards: G.cards.slice(),
     mods: Object.assign({}, G.mods), stats: JSON.parse(JSON.stringify(G.stats)), xp: Object.assign({}, G.xp), gate: G.gate, t: G.t,
     towers: G.towers.map(t => t ? Object.assign({ type: t.type, tier: t.tier, spent: t.spent }, t.aim ? { aim: t.aim } : null, t.ot ? { ot: t.ot } : null) : null) };
 }
@@ -3161,6 +3162,7 @@ function restoreRun(meta, s) {
   Object.assign(G.mods, s.mods); G.stats = Object.assign(G.stats, s.stats); G.xp = Object.assign(G.xp, s.xp);
   for (const k of SKILLS) { const L = levelInfo((meta.xp[k] || 0) + G.xp[k]).L; G.runL[k] = L; G.skillMult[k] = 1 + .03 * (L - 1); }
   G.meter = s.meter || 0; G.lastWaveCleared = s.lastWaveCleared || s.wave;
+  if (s.bossKills > 0) G.bossKills = Math.min(99, s.bossKills | 0); if (typeof s.bossKilled === 'string' && ENEMIES[s.bossKilled]) G.bossKilled = s.bossKilled;
   if (G.mode === 'endless') { seedLongNap(G, s.week > 0 ? s.week : weekKey()); burnWaves(G, s.wave); }   // same waves as everyone after Continue
   for (const sk of (G.map.sinks || [])) if (sk.w <= s.wave) G.closed[sk.path] = true;
   if (G.map.bridge) G.bridgeIdx = Math.floor(Math.max(0, s.wave - 1) / 2) % 2;
@@ -5199,7 +5201,7 @@ const R = (function () {
   const SHORT = { rat: 'Rats', gob: 'Goblins', skel: 'Skeletons', bog: 'Bog Blokes', pants: 'Pants Skellies', mozzie: 'Mozzies', seagull: 'Seagulls', medic: 'First-Aiders', ratmum: 'Rat Mums', crab: 'Crabs', treasure: 'Treasure!' };
   function previewBubbles(G) {
     if (G.waveActive || G.over || G.wave >= G.waveCount || G.mode === 'endless' || (G.runMods && G.runMods.chaos)) return;
-    const def = G.map.waves[G.wave]; if (!def) return;
+    const def = (G.waveList || G.map.waves)[G.wave]; if (!def) return;
     const m = G.map, buckets = {};
     const add = (key, pos, t, n) => { const b = buckets[key] || (buckets[key] = { pos, items: {} }); b.items[t] = (b.items[t] || 0) + n; };
     for (const g of def) {
@@ -6030,7 +6032,7 @@ const R = (function () {
     try {
       const r = localStorage.getItem(RUNKEY); if (!r) return null;
       const s2 = JSON.parse(r), m2 = s2 && MAPS[s2.map];
-      if (!m2 || !Array.isArray(s2.towers) || s2.towers.length > m2.pads.length || !(s2.wave >= 0) || !(s2.pile > 0) || !['campaign', 'daily', 'endless', 'weekend'].includes(s2.mode || 'campaign') || (s2.mode === 'weekend' && !(s2.wk && Array.isArray(s2.wk.route) && s2.wk.route.length === WEEKEND.legs && s2.wk.route.every(i => MAPS[i]) && s2.wk.leg >= 0 && s2.wk.leg < WEEKEND.legs && s2.wk.route[s2.wk.leg] === s2.map && Array.isArray(s2.wk.relics)))) { clearRun(); return null; }
+      if (!m2 || !Array.isArray(s2.towers) || s2.towers.length > m2.pads.length || !(s2.wave >= 0) || !(s2.pile > 0) || !['campaign', 'daily', 'endless', 'weekend'].includes(s2.mode || 'campaign') || (s2.mode === 'weekend' && !(s2.wk && Array.isArray(s2.wk.route) && s2.wk.route.length === WEEKEND.legs && s2.wk.route.every(i => MAPS[i]) && s2.wk.leg >= 0 && s2.wk.leg < WEEKEND.legs && s2.wk.route[s2.wk.leg] === s2.map && Array.isArray(s2.wk.relics) && !(s2.between && s2.wk.leg >= WEEKEND.legs - 1)))) { clearRun(); return null; }
       return s2;
     } catch (e) { clearRun(); return null; }
   }
@@ -6809,7 +6811,7 @@ const R = (function () {
   function beginLeg(N) {
     G = N; G.crew = crewFor(G.mapIdx); G.fieldCrew = fieldCrew(); G.showLocks = (meta.runs || 0) >= 3 || shedLevel(meta, 'pallets') > 0;
     trackEvent('level_start', { level_id: G.map.id, level_name: G.map.name, chapter: G.map.chapter || 1, mode: 'weekend', leg: G.wk.leg + 1, relics: G.wk.relics.join(','), crew: G.crew.join(',') });
-    homeMap = G.mapIdx; begin(); mapHint();
+    const jt = jobToasted; homeMap = G.mapIdx; begin(); mapHint(); if (N.wk.leg > 0) jobToasted = jt;   // stats carry, so don't re-announce jobs
     const leg = N.wk.leg; setTimeout(() => { if (G === N && G.wave === 0) banner(WEEKEND.days[leg], N.map.name + ' · stop ' + (leg + 1) + ' of ' + WEEKEND.legs, 'event'); }, 350);
     if (leg === 0) toast('One pile of loot for the whole weekend. Five waves a stop.', 'big');
     saveRun();
@@ -6989,10 +6991,19 @@ const R = (function () {
   }
   // the first game waits for the hire the coach asks for, but with two crew it can't be lost (tests/taster-sim.mjs),
   // so after 8 seconds of nothing it carries on. Build 32's players sat 20 s at "GUARD GARY!" and left.
+  // The review found a badly placed second crew member could still lose the boss wave, so instead of starting it
+  // short-handed, a mate turns up on the pallet the coach was pointing at. Never while a sheet is open.
   function graceWaited() {
-    if (!G || G.waveActive || G.wave < 1 || G.towers.filter(Boolean).length < 2) { if (G) G._idleT = 0; return false; }
+    if (!G || G.waveActive || G.wave < 1 || G.towers.filter(Boolean).length < 2 || sheetMode || !$('modal').hidden) { if (G) G._idleT = 0; return false; }
     if (!G._idleT) G._idleT = performance.now();
-    return performance.now() - G._idleT > 8000;
+    if (performance.now() - G._idleT < 8000) return false;
+    G._idleT = 0;
+    const pi = [6, 7, 5, 10].find(i => G.map.pads[i] && !G.towers[i] && !(G.padLock && G.padLock[i]));
+    if (pi == null) return true;
+    G.gold += towerCost(G, 'chuck'); build(G, pi, 'chuck'); G.freeGuard = true; hideCoach();
+    const p = G.map.pads[pi]; R.say(p[0], p[1] - 52, 'Saw you needed a hand.', 2.4); toast('Dazza\u2019s mate turned up to guard Gary. Boss next!', 'big');
+    if (tut && TUT_STEPS[tut.i] === 'guard') tutDone('guard');
+    return false;   // three crew now: the usual "hired the crew the coach asked for" rule starts the wave
   }
   // Levels 2 and 3 (until a player has three wins): the first game held their hand, so don't drop them on an empty
   // board. Point at the gate on a gate level, then a good pallet, a crew card, and Start.

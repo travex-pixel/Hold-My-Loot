@@ -57,7 +57,11 @@ begin
   -- plausible scores. Long Nap: strong crews fall at waves 37-53, and a wave takes about 50 game seconds
   -- (12 allowed, for players who call waves early). Raid: 3 minutes, Gold medal is 70,000 damage (about 390 a second;
   -- 1,500 a second allowed).
-  if new.map like 'raid-%' then
+  -- Long Weekend: score = 10 a stop cleared + waves cleared into the next (so x0-x4, or 60 for the whole weekend);
+  -- each wave played needs 12 game seconds, as in the Long Nap.
+  if new.map = 'weekend' then
+    if new.wave < 1 or new.wave > 60 or (new.wave % 10 > 4 and new.wave <> 60) or new.secs < ((new.wave / 10) * 5 + new.wave % 10) * 12 then raise exception 'implausible' using errcode = '22023'; end if;
+  elsif new.map like 'raid-%' then
     if new.map not in ('raid-landlord', 'raid-ranger', 'raid-alarm') then raise exception 'bad map' using errcode = '22023'; end if;
     if new.wave < 1 or new.wave > 200000 or new.secs < 1 or new.secs > 200 or new.wave > new.secs * 1500 then raise exception 'implausible' using errcode = '22023'; end if;
   else

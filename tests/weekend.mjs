@@ -37,6 +37,16 @@ const WEEK = 20261130;
   const U = S.startWeekend(m, 5, WEEK); U.over = true; U.won = false;
   check('next stop: none after Monday, and none after a lost stop', S.nextLeg(L, S.relicOffers(L.wk, m)[0], 1) === null && S.nextLeg(U, offers[0], 1) === null); }
 
+// ---------- from a code review of the first version ----------
+{ const m = vet(); for (const k of S.SKILLS) m.xp[k] = 100; const G = S.startWeekend(m, 5, WEEK); G.xp.chucking = 5000; G.won = true; G.over = true;
+  const N = S.nextLeg(G, S.relicOffers(G.wk, m)[0], 9), L = S.levelInfo(5100).L; N.events.length = 0; S.update(N, .6);
+  check('next stop: skill levels gained this weekend carry on (no repeat "Level up!" at every stop)', N.runL.chucking === L && Math.abs(N.skillMult.chucking - (1 + .03 * (L - 1))) < 1e-9 && !N.events.some(e => e.type === 'levelUp'), N.runL.chucking + ' vs ' + L);
+  const B = S.startWeekend(m, 5, WEEK); B.bossKills = 3; B.bossKilled = 'kevin'; B.wave = 2;
+  const RB = S.restoreRun(m, JSON.parse(JSON.stringify(S.snapshot(B))));
+  check('saving: boss kills made earlier in a stop survive Continue (they pay rocks, shards and Gary XP)', RB.bossKills === 3 && RB.bossKilled === 'kevin');
+  const E = S.startWeekend(m, 5, WEEK); E.wave = 3; E.lastWaveCleared = 1; E.over = true; E.won = false;
+  check('scoring: a wave called early and then lost isn\u2019t counted as cleared', S.weekendProgress(E).waves === 1); }
+
 // ---------- relics and pairs ----------
 { const m = vet(); const mk = ids => S.weekendLeg(m, 3, { week: WEEK, route: S.weekendRoute(WEEK), leg: 2, relics: ids, pile: 4, gold: 0, t: 0, bossKills: 0 });
   const base = mk([]), esky = mk(['esky']), beach = mk(['thongs', 'zinc']), hoist = mk(['hoist']);
@@ -55,7 +65,7 @@ const WEEK = 20261130;
   const R = S.restoreRun(m, JSON.parse(JSON.stringify(S.snapshot(G))));
   check('saving: a weekend saved mid-stop comes back on the same stop, route, relics, waves and toughness', R.mode === 'weekend' && R.wk.leg === 2 && R.wk.relics.join() === 'esky,stubby' && R.waveCount === 5 && R.waveNo.join() === G.waveNo.join() && R.wave === 2 && R.gold === 412 && R.pile === G.pile && Math.abs(R.mods.enemyHp - G.mods.enemyHp) < 1e-9 && R.mods.shoutRound === 1 && R.towers[1] && R.towers[1].type === 'nan');
   // lose on stop 3 after clearing two waves of it
-  const wins0 = m.wins, runs0 = m.runs; G.over = true; G.won = false; G.wave = 3; G.waveActive = false;
+  const wins0 = m.wins, runs0 = m.runs; G.over = true; G.won = false; G.wave = 3; G.lastWaveCleared = 2; G.waveActive = false;
   const r = S.finishRun(G);
   check('scoring: two stops and two waves of the third is a score of 22, "Saturday, wave 2"', r.weekend && r.weekend.legs === 2 && r.weekend.waves === 2 && r.weekend.score === 22, JSON.stringify(r.weekend));
   check('scoring: the weekend isn’t a campaign win, but it is a run; rocks pay 25 a stop', m.wins === wins0 && m.runs === runs0 + 1 && r.rk.weekend === 50);
@@ -106,13 +116,19 @@ const openWith = async (save, vp) => { const { ctx, page } = await newPage(brows
   const s3 = await g();
   check('saving: Continue mid-weekend comes back to stop 2 with the relic', s3.leg === 1 && s3.relics === cards[1] && s3.pile === s2.pile, JSON.stringify(s3));
   const wins0 = await page.evaluate(() => window.__hmlSave.meta().wins);
-  await page.evaluate(() => { const g = window.__hml(); startWave(g); g.wave = 3; g.pile = 0; g.over = true; g.won = false; g.waveActive = false; ev(g, 'over', { won: false }); });
+  await page.evaluate(() => { const g = window.__hml(); startWave(g); g.wave = 3; g.lastWaveCleared = 2; g.pile = 0; g.over = true; g.won = false; g.waveActive = false; ev(g, 'over', { won: false }); });
   await settle(page, 3500);
   const txt = await page.innerText('#modalCard'), mw = await page.evaluate(() => ({ w: window.__hmlSave.meta().weekend, wins: window.__hmlSave.meta().wins }));
   check('weekend over: says how far Gary got, keeps this week’s best, and it isn’t a campaign win', /WEEKEND’S OVER/.test(txt) && /Friday night, wave 2/.test(txt) && mw.w && mw.w.week[String(await page.evaluate(() => weekKey()))] === 12 && mw.wins === wins0, txt.slice(0, 120).replace(/\n+/g, ' / '));
   await page.click('#wkHome'); await settle(page, 600);
   check('home afterwards shows this week’s Long Weekend best', /This week: Friday night, wave 2/.test(await page.$eval('#weekendBtn', e => e.textContent)));
   check('no page errors through a weekend', page.errors.length === 0, page.errors[0]);
+  await ctx.close(); }
+// a tampered "between stops" save on the last stop is dropped instead of hanging Continue
+{ const { ctx, page } = await openWith(b30);
+  await page.evaluate(() => { const r = weekendRoute(weekKey()); localStorage.setItem('hml.run.v4', JSON.stringify({ v: 4, mode: 'weekend', map: r[5], wave: 5, pile: 4, gold: 0, towers: [], between: true, wk: { week: weekKey(), route: r, leg: 5, relics: [], pile: 4, gold: 0, t: 0, bossKills: 0 } })); });
+  await page.reload({ waitUntil: 'load' }); await settle(page, 1300);
+  check('saving: a tampered weekend save is dropped, not offered as Continue', !(await page.$('#contBtn')) && page.errors.length === 0, page.errors[0]);
   await ctx.close(); }
 // a damaged save can't break the weekend's records
 { const { ctx, page } = await openWith(Object.assign({}, b30, { weekend: { bestLeg: 'lots', best: -4, week: { '__proto__': 5, 20261130: 1e9, junk: 3 }, clears: 'x' } }));
