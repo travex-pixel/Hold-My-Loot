@@ -1,0 +1,155 @@
+<title>Hold My Loot, Build 33</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+/* Layout: one reading column on the game's own paper, a beach-gradient band for the new mode, phone screenshots in a sideways scroller. */
+:root {
+  --ink: #3B2F2A; --muted: #7A6A5C; --paper: #FFF9EC; --paper2: #F6EBD3; --line: #DCCBA6;
+  --honey: #F4C35A; --leaf: #4F7F3E; --berry: #B4473B; --sand: #FFE7B0; --sea: #A9DDEB;
+  --display: Fraunces, Georgia, 'Times New Roman', serif; --body: Nunito, 'Segoe UI', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink: #F3E9D8; --muted: #BBA996; --paper: #221C17; --paper2: #2E261F; --line: #4A3F33; --honey: #E8B54A; --leaf: #8BC273; --berry: #E8826F; --sand: #4A3B22; --sea: #1E4A55; color-scheme: dark; } }
+:root[data-theme="dark"] { --ink: #F3E9D8; --muted: #BBA996; --paper: #221C17; --paper2: #2E261F; --line: #4A3F33; --honey: #E8B54A; --leaf: #8BC273; --berry: #E8826F; --sand: #4A3B22; --sea: #1E4A55; color-scheme: dark; }
+body { background: var(--paper); color: var(--ink); font: 600 16px/1.55 var(--body); }
+.wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 48px; display: grid; gap: 34px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(30px, 6vw, 44px); font-weight: 800; }
+h2 { font-size: 25px; font-weight: 700; }
+h3 { font-size: 18px; font-weight: 700; }
+p { margin: 0; max-width: 65ch; } .muted { color: var(--muted); }
+.eyebrow { font-size: 12.5px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+section { display: grid; gap: 14px; min-width: 0; }
+.lede { font-size: 18px; font-weight: 700; }
+.weekend { background: linear-gradient(135deg, var(--sand), var(--sea)); border-radius: 22px; padding: 22px; display: grid; gap: 14px; min-width: 0; }
+ul.plain { margin: 0; padding-left: 20px; display: grid; gap: 6px; } ul.plain li { max-width: 65ch; }
+.tbl { overflow-x: auto; border: 1.5px solid var(--line); border-radius: 14px; background: var(--paper); }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 15px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12.5px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); background: var(--paper2); }
+tr:last-child td { border-bottom: 0; } td.n { text-align: right; white-space: nowrap; }
+.down { color: var(--leaf); font-weight: 900; }
+.shots { display: grid; grid-auto-flow: column; grid-auto-columns: min(46%, 210px); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; min-width: 0; }
+.shots figure { margin: 0; scroll-snap-align: start; display: grid; gap: 6px; }
+.shots img { width: 100%; border-radius: 16px; border: 1.5px solid var(--line); display: block; }
+.shots figcaption { font-size: 13px; font-weight: 700; color: var(--muted); }
+.weekend .shots img { border-color: rgba(0,0,0,.12); } .weekend .shots figcaption { color: var(--ink); }
+.ctrl { display: flex; gap: 8px; } .ctrl button { font: 800 14px var(--body); color: var(--ink); background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px; padding: 6px 14px; cursor: pointer; }
+.ctrl button:focus-visible { outline: 3px solid var(--honey); outline-offset: 2px; }
+.bars { display: grid; gap: 10px; }
+.bar { display: grid; grid-template-columns: 92px 1fr 64px; gap: 10px; align-items: center; font-variant-numeric: tabular-nums; }
+.bar .track { position: relative; height: 22px; background: color-mix(in srgb, var(--paper) 70%, transparent); border-radius: 8px; overflow: hidden; }
+.bar .fill { position: absolute; inset: 0 auto 0 0; background: var(--ink); border-radius: 8px; opacity: .85; }
+.bar .clear { font-size: 13px; font-weight: 800; color: var(--muted); }
+.bar b { font-size: 14px; } .weekend .bar .clear { color: var(--ink); }
+.scale { display: grid; grid-template-columns: 92px 1fr 64px; gap: 10px; font-size: 12px; font-weight: 800; color: var(--muted); }
+.scale span:nth-child(2) { display: flex; justify-content: space-between; }
+.weekend .scale { color: var(--ink); opacity: .75; }
+.todo { border: 1.5px dashed var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 10px; }
+.todo li::marker { content: '\2610  '; }
+@media (prefers-reduced-motion: reduce) { .shots { scroll-behavior: auto; } }
+</style>
+
+<div class="wrap">
+  <header style="display:grid;gap:10px">
+    <span class="eyebrow">holdmyloot.com · build 33 · 2 December 2026</span>
+    <h1>Gary’s Long Weekend, and fixes from real players</h1>
+    <p class="lede">A new mode for players who’ve outgrown the levels, plus the fixes for where build 32’s newcomers actually stopped playing.</p>
+  </header>
+
+  <section>
+    <span class="eyebrow">What real players did on build 32</span>
+    <h2>A quarter of the “players” were a scanner</h2>
+    <p>Build 32 was live for eleven days, 20 to 30 November. PostHog saw 22 visitors. Reading every visitor’s events in order:</p>
+    <div class="tbl"><table>
+      <tr><th>Who</th><th class="n">Visitors</th><th>What they did</th></tr>
+      <tr><td>Site scanners and bots</td><td class="n">~10</td><td>Six with the user agent “bitdiscovery”, four more gone in under a second with old or fake browser strings</td></tr>
+      <tr><td>Returning players</td><td class="n">3</td><td>Probably you and your mate</td></tr>
+      <tr><td>Real newcomers</td><td class="n">~8</td><td>4 tapped; 2 won the first game; 1 started level 2</td></tr>
+    </table></div>
+    <h3>Where the newcomers stopped, and what changed</h3>
+    <ul class="plain">
+      <li><b>After wave 2 of the first game.</b> It waited silently for a third hire; one player sat 20 seconds there and left. Now after 8 quiet seconds a mate turns up on the guard pallet and the boss wave starts. Two crew alone could still lose (56 in 100 on one pallet); with the mate, 0 in 100 on every placement.</li>
+      <li><b>On level 2’s empty board.</b> After a fully coached first game, level 2 had no guidance at all. Now, until three wins, the coach points at the gate (leave it shut), at pallets beside the road monsters actually use, at a crew card, at Start, and between waves at the next hire or upgrade. A player who does only what the coach says now wins The Paddock with nothing stolen. Before, they lost on wave 5 or 6.</li>
+      <li><b>The scanner</b> no longer counts as a player.</li>
+    </ul>
+    <div class="shots" aria-label="Level 2 coach screenshots">
+      <figure><img src="img/build33/l2-gate.jpg" alt="Level 2 on an iPhone SE: the coach says leave the gate shut, under the gate"><figcaption>Level 2: the gate first</figcaption></figure>
+      <figure><img src="img/build33/l2-hire.jpg" alt="Level 2: the coach points at a pallet beside the long road"><figcaption>Then a pallet on the road monsters use</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="weekend">
+    <span class="eyebrow">New mode · unlocks at 6 wins</span>
+    <h2>Gary’s Long Weekend</h2>
+    <p>Six stops from Friday arvo to the Monday public holiday. Each stop is five of a real level’s waves, and monsters get tougher every stop. One pile of loot lasts the whole weekend. After each stop you pick a relic; relics last the weekend and eight pairs combine (Thongs + Zinc Cream is Beach Mode). Same route for everyone each week, with a weekly best.</p>
+    <div class="shots" id="wkShots" aria-label="Long Weekend screenshots">
+      <figure><img src="img/build33/wk-intro.jpg" alt="The Long Weekend intro with this week's six stops"><figcaption>This week’s route</figcaption></figure>
+      <figure><img src="img/build33/wk-play.jpg" alt="Playing stop 1"><figcaption>Stop 1, Friday arvo</figcaption></figure>
+      <figure><img src="img/build33/wk-relic.jpg" alt="Picking a relic after a stop"><figcaption>Pick a relic; pairs say what they do</figcaption></figure>
+      <figure><img src="img/build33/wk-menu.jpg" alt="The pause menu listing this weekend's relics"><figcaption>Your relics, in the pause menu</figcaption></figure>
+      <figure><img src="img/build33/wk-results.jpg" alt="Weekend over screen"><figcaption>How far Gary got</figcaption></figure>
+    </div>
+    <div class="ctrl"><button type="button" id="prev" aria-controls="wkShots">← Back</button><button type="button" id="next" aria-controls="wkShots">More →</button></div>
+    <h3>How hard it is</h3>
+    <p>The balance bot played whole weekends: 24 per crew, across six weeks of routes. A better crew gets further, and about four in ten maxed crews see Monday.</p>
+    <div class="bars" role="img" aria-label="Stops cleared on average out of six: new crew 1.6, mid-game 3.0, maxed 4.2">
+      <div class="scale"><span></span><span><span>0</span><span>2</span><span>4</span><span>6 stops</span></span><span></span></div>
+      <div class="bar"><b>New crew</b><div class="track"><div class="fill" style="width:27%"></div></div><span class="clear">1.6 · 0%</span></div>
+      <div class="bar"><b>Mid-game</b><div class="track"><div class="fill" style="width:50%"></div></div><span class="clear">3.0 · 4%</span></div>
+      <div class="bar"><b>Maxed</b><div class="track"><div class="fill" style="width:70%"></div></div><span class="clear">4.2 · 38%</span></div>
+      <p class="muted" style="font-size:13px">Average stops cleared, then the share that cleared all six.</p>
+    </div>
+    <ul class="plain">
+      <li>A stop’s waves keep their level’s wave numbers. Without that, a stop’s last wave was up to 40% weaker than in the campaign.</li>
+      <li>Crew stay behind at each stop. Carrying even 15% of their value snowballed: most crews cleared Monday. Half the unspent gold comes along.</li>
+      <li>Sink, Scrap and the Eclipse finale are left out of routes. In the bot runs they ended most weekends whatever the crew.</li>
+      <li>It pays 25 rocks and a shard a stop, plus the usual loot and XP. It never counts as a campaign win.</li>
+    </ul>
+  </section>
+
+  <section>
+    <span class="eyebrow">Levels 4 to 10</span>
+    <h2>Four nasty waves softened</h2>
+    <p>An agent played levels 4 to 10 as a newcomer on the live site. The worst moments were single waves that cost far more than the waves around them. Items lost by the balance bot, 150 runs each:</p>
+    <div class="tbl"><table>
+      <tr><th>Level, wave</th><th class="n">Before</th><th class="n">After</th><th class="n">3 stars</th><th>What changed</th></tr>
+      <tr><td>The Laneways, w2</td><td class="n">3.31</td><td class="n down">0.90</td><td class="n">17% → 55%</td><td>Skeletons no longer use the left door first; the level text says that door skips the roundabout</td></tr>
+      <tr><td>Gary’s Big Day, w3</td><td class="n">2.59</td><td class="n down">0.99</td><td class="n">27% → 44%</td><td>Three seagulls, not six</td></tr>
+      <tr><td>Beer Garden, w2</td><td class="n">2.16</td><td class="n down">0.83</td><td class="n">57% → 77%</td><td>Five goblins, later</td></tr>
+      <tr><td>Fairy Ring Woods, w1</td><td class="n">1.03</td><td class="n down">0.81</td><td class="n">77% → 81%</td><td>Shortcut goblins later</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>Heat</b> only applies on levels you’ve already won, and the level screen can switch it off. A newcomer on a streak was meeting Heat 5 on level 10’s first try.</li>
+      <li><b>Bonus cards</b> ignore a tap in the first 350 ms. In the playtest, most cards, cursed ones included, were picked by taps meant for the board.</li>
+      <li><b>New crew</b> are in the next level’s recommended crew, so DJ Brendo, Banjo and Big Rocco actually get a go after their big reveal.</li>
+    </ul>
+  </section>
+
+  <section>
+    <span class="eyebrow">How it was checked</span>
+    <h2>Four independent reviews, every fix tested</h2>
+    <ul class="plain">
+      <li><b>A code review</b> of the new code found 7 real bugs before release. Examples: the leaderboard server would have refused every Weekend score, the first game could still be lost, and level-ups repeated at every stop. All are fixed, each with a test.</li>
+      <li><b>A veteran playtest</b> of the Weekend on two phones and a laptop raised 12 points. All are fixed, including a saved weekend thrown away by tapping its tile, and two bonus cards that cancelled relics.</li>
+      <li><b>Newcomer playtests</b> of levels 1–3 (last build) and 4–10 (this one) drove the level fixes above.</li>
+      <li><b>New test suites:</b> <code>weekend</code> (45 checks, simulation and phone browser), <code>weekend-sim</code> (difficulty bands), and new checks in <code>newplayer</code> and <code>leaderboard-sql</code>. Each new check was shown to fail when its fix is removed. Every suite passes.</li>
+    </ul>
+  </section>
+
+  <section>
+    <span class="eyebrow">Your move</span>
+    <h2>What only you can do</h2>
+    <div class="todo"><ul class="plain">
+      <li><b>Upload the CrazyGames build.</b> <code>node tools/build-portal.mjs crazygames</code> makes the zip; LAUNCH.md has the steps. Almost no one finds the game yet.</li>
+      <li><b>Post the clips.</b> 25 MP4s are made; none are out.</li>
+      <li><b>Switch on the leaderboard.</b> Free on Supabase (it pauses after a week with no visits); about ten minutes with <code>supabase/README.md</code>. The Weekend’s weekly best is ready for it.</li>
+      <li><b>Send your Ko-fi link</b> and the tip button goes in.</li>
+    </ul></div>
+  </section>
+</div>
+<script>
+(() => { const s = document.getElementById('wkShots'), step = () => (s.firstElementChild ? s.firstElementChild.getBoundingClientRect().width + 12 : 200);
+  document.getElementById('prev').onclick = () => s.scrollBy({ left: -step(), behavior: 'smooth' });
+  document.getElementById('next').onclick = () => s.scrollBy({ left: step(), behavior: 'smooth' });
+  s.tabIndex = 0; s.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); s.scrollBy({ left: step() }); } if (e.key === 'ArrowLeft') { e.preventDefault(); s.scrollBy({ left: -step() }); } }); })();
+</script>

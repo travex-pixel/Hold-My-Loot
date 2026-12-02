@@ -45,6 +45,9 @@ try {
   check('scores from builds before 31 are rejected', !post({ build: 30, player: "'b_test-player-3'" }).ok);
   check('a malformed player id is rejected', !post({ player: "'x'" }).ok);
   check('a nickname with odd characters is rejected', !post({ name: "'<script>'", player: "'b_test-player-3'" }).ok);
+  check('a Long Weekend score posts (Saturday, wave 2 after 15 minutes)', post({ map: "'weekend'", wave: 22, secs: 900, player: "'b_test-player-wk1'" }).ok);
+  check('a Long Weekend score that can\u2019t exist (wave 7 of a five-wave stop) is rejected', !post({ map: "'weekend'", wave: 27, secs: 900, player: "'b_test-player-wk2'" }).ok);
+  check('a Long Weekend score too fast for its clock is rejected', !post({ map: "'weekend'", wave: 60, secs: 100, player: "'b_test-player-wk2'" }).ok);
   check('a fair Raid score posts (30,000 damage in 3 minutes)', post({ map: "'raid-alarm'", wave: 30000, secs: 180, player: "'b_test-player-4'" }).ok);
   check('a Raid score of 900,000 is rejected', !post({ map: "'raid-alarm'", wave: 900000, secs: 180, player: "'b_test-player-5'" }).ok);
   check('a Raid score too fast for its clock is rejected', !post({ map: "'raid-ranger'", wave: 60000, secs: 10, player: "'b_test-player-5'" }).ok);

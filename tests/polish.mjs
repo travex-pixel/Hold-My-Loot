@@ -50,6 +50,7 @@ for (const [w, h] of [[907, 510], [1216, 684], [1280, 720], [1366, 768], [1920, 
 { const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
   const page = await ctx.newPage(); await page.route(/posthog/, r => r.fulfill({ status: 200, body: '{}' }));
   await page.goto(BASE, { waitUntil: 'load' }); await settle(page, 2500);
+  await page.waitForFunction(() => !document.getElementById('coach').hidden, null, { timeout: 8000 }).catch(() => {});   // it appears ~2.5 s in, once the opening banner has gone
   const label = await page.evaluate(() => { const c = document.getElementById('coach'); return c.hidden ? '' : c.textContent; });
   check('with a mouse, the coach says CLICK, not TAP', /CLICK/.test(label) && !/TAP/.test(label), label);
   await ctx.close(); }

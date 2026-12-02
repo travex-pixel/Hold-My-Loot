@@ -35,6 +35,13 @@ export function playLevel(S, mapIdx, opts) {
   G.crew = pickCrew(S, mapIdx, opts.crew, meta);
   if (opts.heat) G.heat = opts.heat; if (opts.tier) G.tier = opts.tier;
   if (opts.grace) { G.grace = true; S.shortFirstLevel(G); G.gold += S.towerCost(G, 'chuck'); S.build(G, 1, 'chuck'); }
+  return playG(S, G, opts, rng);
+}
+
+// Plays an already set-up run to its end with the human-style bot (G.crew must be set). Used by playLevel and by the
+// Long Weekend sim, which hands it one stop at a time.
+export function playG(S, G, opts, rng) {
+  rng = rng || (() => { let a = ((opts.seed | 0) ^ 0x5bd1e995) + 7; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; })();
   const m = G.map;
   // pads ranked by coverage for a mid-range tower; the bot takes the best open pad each time
   const ranked = m.pads.map((p, i) => ({ i, p, c: coverage(S, m, p, 100 * (p[2] === 'high' ? 1.2 : 1)) * (p[2] === 'shady' ? 1.1 : 1) })).filter(o => !(G.padLock && G.padLock[o.i])).sort((a, b) => b.c - a.c);
