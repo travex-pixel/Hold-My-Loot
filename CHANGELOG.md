@@ -315,3 +315,11 @@ Levels 4-10 (from a playtest as a newcomer)
 - Crew who just joined are in the next level's recommended crew. "Up next" and the crew screen list locked crew in
   the order they join.
 - Bonus cards no longer undo relics: Sticky Fingers stacks, Gary Snores stacks with the Mozzie Coil.
+
+## Build 34
+- Sound on iPhones. The game only asked to start its audio when a touch went down, and iPhone browsers (Safari, and
+  Chrome and in-app browsers, which are Safari underneath) only allow audio to start as a tap finishes. It now asks on
+  both. Found from a player report; not yet confirmed on a real iPhone (the test makes Chromium apply the iPhone rule).
+- An iPhone's silent switch mutes web games. Settings now has "Play sound in silent mode" where the phone supports it
+  (off by default), and a one-line note on older iPhones.
+- Audio also restarts on the next tap after an interruption (a call, Siri), not only after a plain suspend.

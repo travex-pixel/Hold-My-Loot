@@ -29,7 +29,7 @@
 <meta name="apple-mobile-web-app-title" content="Hold My Loot">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%A4%3C/text%3E%3C/svg%3E">
-<meta name="hml-build" content="33">
+<meta name="hml-build" content="34">
 <script>
 /* ===== ANALYTICS (PostHog) =====
    Paste your PostHog *project* API key below (it starts with "phc_"; it is public and safe to ship).
@@ -53,7 +53,7 @@ window.HML_PORTAL = '';
 </script>
 <script>
 // Self-updating: fetch a fresh copy of this page and reload if it carries a newer build number.
-window.HML_BUILD = 33;
+window.HML_BUILD = 34;
 window.__checkUpdate = function () {
   if (window.HML_PORTAL) return Promise.resolve(0);
   return fetch(location.pathname + '?t=' + Date.now(), { cache: 'no-store' })
@@ -3304,7 +3304,9 @@ const SFX = (function () {
       return true;
     } catch (e) { ac = null; return false; }
   }
-  function unlock() { if (!init()) return; if (ac.state === 'suspended') ac.resume(); }
+  function unlock() { if (!init()) return; if (ac.state !== 'running') { try { const p = ac.resume(); if (p && p.catch) p.catch(() => {}); } catch (e) {} } }
+  // iPhone: the ring/silent switch mutes web audio unless the page asks to be treated like a media player
+  function setSilentOK(on) { try { if (navigator.audioSession) navigator.audioSession.type = on ? 'playback' : 'auto'; } catch (e) {} }
   function setVolume(v) { vol = v; if (master) master.gain.value = muted ? 0 : v; }
   function setMuted(m) { muted = m; if (master) master.gain.value = m ? 0 : vol; }
 
@@ -3646,7 +3648,7 @@ const SFX = (function () {
   });
   const _unlock = unlock;
   unlock = () => { _unlock(); unlockMusic(); };
-  return { play, unlock: () => unlock(), setVolume, setMuted: m => setMuted(m), music, setMusic, setMusicVolume, sting, duck, _names: Object.keys(S), _raw: (n, a) => S[n](a), _state: () => ac ? ac.state : 'none', _music: () => { let rms = 0; if (meter) { const d = new Float32Array(meter.fftSize); meter.getFloatTimeDomainData(d); for (const v of d) rms += v * v; rms = Math.sqrt(rms / d.length); } return { cur: cur && cur.name, fading: fading.length, voices: live.size, want: wantTrack, unlocked: unlockedM, state: ac ? ac.state : 'none', rms: +rms.toFixed(4) }; } };
+  return { play, unlock: () => unlock(), setSilentOK, setVolume, setMuted: m => setMuted(m), music, setMusic, setMusicVolume, sting, duck, _names: Object.keys(S), _raw: (n, a) => S[n](a), _state: () => ac ? ac.state : 'none', _music: () => { let rms = 0; if (meter) { const d = new Float32Array(meter.fftSize); meter.getFloatTimeDomainData(d); for (const v of d) rms += v * v; rms = Math.sqrt(rms / d.length); } return { cur: cur && cur.name, fading: fading.length, voices: live.size, want: wantTrack, unlocked: unlockedM, state: ac ? ac.state : 'none', rms: +rms.toFixed(4) }; } };
 })();
 
 </script>
@@ -6332,6 +6334,7 @@ const R = (function () {
 
   // ---------- changelog ----------
   const CHANGELOG = [
+    { build: 34, title: 'Sound on iPhones', notes: ['Sound now starts on iPhones (it never got permission to play there).', 'Phone on silent? Settings has a new \u201cPlay sound in silent mode\u201d switch on iPhones that support it.'] },
     { build: 33, title: 'Gary\u2019s Long Weekend', notes: ['New at 6 wins: Gary\u2019s Long Weekend. Six stops from Friday arvo to Monday, one pile of loot for the lot, and relics that combine.', 'Levels 2 and 3: the coach sticks around to show you where to hire and what to upgrade.', 'Heat only applies on levels you\u2019ve already won, and you can switch it off on the level screen.', 'The Laneways, Beer Garden, Fairy Ring Woods and Gary\u2019s Big Day each lost a nasty wave.'] },
     { build: 32, title: 'Head start', notes: ['Long Nap veterans can start at wave 11 or 21. Same waves as everyone, with the gold you\u2019d have earned.', 'Continue on a Long Nap now gives you this week\u2019s waves, not random ones.', 'The Paddock\u2019s first mozzie swarm is less of an ambush, and the first game can\u2019t be rushed into a loss.', 'Raids can\u2019t be sped up with Send early any more, Big Kev\u2019s Stampede reaches the road, and Odd Jobs only ask for crew you can use.'] },
     { build: 31, title: 'The big tidy-up', notes: ['Tap a crew member to choose who they aim at. ELITE crew can now work Overtime.', 'Opens fast, works with no signal, and your save keeps three copies.', 'The Laneways and Cliff Top Gusts are fairer. Nan is exactly as ridiculous as before.', 'Leaving mid-wave pauses the game. Press M to mute.'] },
@@ -7391,6 +7394,8 @@ const R = (function () {
     const ls = lastSaved ? lastSaved.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : 'not yet this session';
     return '<label class="tog"><input type="checkbox" id="setInstant"' + (meta.settings.instantLoot ? ' checked' : '') + '><span><b>Instant loot</b><small>Loot goes straight to Gary. Monsters can\u2019t steal it. Less chaos, fewer laughs.</small></span></label>' +
       '<label class="tog"><input type="checkbox" id="setSound"' + (meta.settings.sound !== false ? ' checked' : '') + '><span><b>Sound effects</b><small>Bonks, smashes, squawks and a little fanfare when you level up.</small></span></label>' +
+      (navigator.audioSession ? '<label class="tog"><input type="checkbox" id="setSilent"' + (meta.settings.playSilent ? ' checked' : '') + '><span><b>Play sound in silent mode</b><small>No sound? Your phone\u2019s silent switch mutes web games. Tick this to hear the game anyway.</small></span></label>'
+        : isIOS ? '<p class="small" id="silentNote">No sound? Your iPhone\u2019s silent switch mutes web games. Flip it to ring to hear this one.</p>' : '') +
       '<label class="tog"><input type="checkbox" id="setMusic"' + (meta.settings.music !== false ? ' checked' : '') + '><span><b>Music</b><small>Tavern tunes, a battle theme when a boss turns up, and a fanfare when you win.</small></span></label>' +
       '<label class="slider"><span>\ud83d\udd0a Music</span><input type="range" id="setMVol" min="0" max="1" step="0.05" value="' + (meta.settings.musicVolume == null ? .5 : meta.settings.musicVolume) + '"></label>' +
       '<label class="slider"><span>\ud83d\udd0a SFX</span><input type="range" id="setVol" min="0" max="1" step="0.05" value="' + (meta.settings.volume == null ? .6 : meta.settings.volume) + '"></label>' +
@@ -7443,6 +7448,7 @@ const R = (function () {
       $('setMVol').oninput = e => { meta.settings.musicVolume = +e.target.value; SFX.setMusicVolume(+e.target.value); };
       $('setMVol').onchange = () => saveMeta();
       $('setSound').onchange = e => { meta.settings.sound = e.target.checked; applySound(); saveMeta(); if (e.target.checked) SFX.play('pick'); };
+      if ($('setSilent')) $('setSilent').onchange = e => { meta.settings.playSilent = e.target.checked; applySound(); saveMeta(); trackEvent('silent_mode_sound', { on: e.target.checked }); SFX.play('pick'); };
       $('setVol').oninput = e => { meta.settings.volume = +e.target.value; applySound(); };
       $('setVol').onchange = () => { saveMeta(); SFX.play('coin'); };
       $('saveNow').onclick = () => { const ok = saveMeta(); saveRun(); $('codeMsg').textContent = ok ? 'Saved.' : 'Couldn\u2019t save here. Copy a save code instead.'; };
@@ -7508,10 +7514,11 @@ const R = (function () {
     hud();
   }
   let stopUntil = 0;
-  function applySound() { SFX.setMuted(meta.settings.sound === false); SFX.setVolume(meta.settings.volume == null ? .6 : meta.settings.volume); SFX.setMusic(meta.settings.music !== false); SFX.setMusicVolume(meta.settings.musicVolume == null ? .5 : meta.settings.musicVolume); }
+  function applySound() { SFX.setMuted(meta.settings.sound === false); SFX.setVolume(meta.settings.volume == null ? .6 : meta.settings.volume); SFX.setMusic(meta.settings.music !== false); SFX.setMusicVolume(meta.settings.musicVolume == null ? .5 : meta.settings.musicVolume); SFX.setSilentOK(!!meta.settings.playSilent); }
   const unlockAudio = () => { SFX.unlock(); applySound(); };
-  document.addEventListener('pointerdown', unlockAudio, true);
-  document.addEventListener('keydown', unlockAudio, true);
+  // iPhone browsers (Safari, and Chrome, which is Safari underneath) only let sound start from a finished tap, so
+  // listen for the tap ending as well as starting. Build 33 and earlier only listened for it starting.
+  for (const t of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) document.addEventListener(t, unlockAudio, true);
   // keyboard: M mutes everything (and remembers what was on), Escape opens and closes the menu, Space starts a wave, 1/2/3 speed
   document.addEventListener('keydown', ev => {
     if (ev.ctrlKey || ev.metaKey || ev.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test((ev.target && ev.target.tagName) || '')) return;
