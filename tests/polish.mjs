@@ -92,6 +92,47 @@ for (const [w, h] of [[907, 510], [1216, 684], [1280, 720], [1366, 768], [1920, 
   check('no page errors', page.errors.length === 0, page.errors[0]);
   await ctx.close(); }
 
+// iPhone sound. iPhone browsers only let audio start from a finished tap (touchend or click), never from the touch
+// going down; and the phone's silent switch mutes web audio unless the page asks otherwise. Chromium is made to behave
+// the same way here: AudioContext.resume() is refused unless it is called while a touchend or click is being handled.
+const IPHONE = { viewport: { width: 375, height: 667 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/158.0.8127.35 Mobile/15E148 Safari/604.1' };
+const iosAudio = () => { let ok = false; for (const t of ['touchend', 'click']) window.addEventListener(t, () => { ok = true; setTimeout(() => { ok = false; }, 0); }, true);
+  // Chromium restarts audio by itself after any tap; an iPhone doesn't. So the game is shown "suspended" until it has
+  // asked properly, which is all it can see on a real iPhone.
+  let allowed = false; const st = Object.getOwnPropertyDescriptor(BaseAudioContext.prototype, 'state');
+  Object.defineProperty(AudioContext.prototype, 'state', { configurable: true, get() { return allowed ? st.get.call(this) : 'suspended'; } });
+  const R = AudioContext.prototype.resume; AudioContext.prototype.resume = function () { if (ok) { allowed = true; return R.call(this); } return Promise.reject(new DOMException('not from a tap', 'NotAllowedError')); }; };
+{ const ctx = await browser.newContext(IPHONE); await ctx.addInitScript(iosAudio);
+  const page = await ctx.newPage(); page.errors = []; page.on('pageerror', e => page.errors.push(String(e)));
+  await page.route(/posthog/, r => r.fulfill({ status: 200, body: '{}' }));
+  await page.goto(BASE, { waitUntil: 'load' }); await settle(page, 2500);
+  const before = await page.evaluate(() => SFX._state());
+  await page.touchscreen.tap(187, 40); await settle(page, 600);
+  const after = await page.evaluate(() => SFX._state());
+  check('iPhone: one tap starts the sound (it has to be asked for as the tap finishes, the only moment an iPhone allows)', before !== 'running' && after === 'running', before + ' -> ' + after);
+  // no audio-session support (older iPhones): Settings explains the silent switch
+  await page.evaluate(() => document.getElementById('menuBtn').click()); await settle(page, 500);
+  check('iPhone without the audio-session feature: Settings explains the silent switch', /silent switch mutes web games/.test(await page.innerText('#modalCard')) && !(await page.$('#setSilent')));
+  check('no page errors with iPhone audio rules', page.errors.length === 0, page.errors[0]);
+  await ctx.close(); }
+{ const ctx = await browser.newContext(IPHONE); await ctx.addInitScript(() => { Object.defineProperty(navigator, 'audioSession', { value: { type: 'auto' }, configurable: true }); });
+  const page = await ctx.newPage(); page.errors = []; page.on('pageerror', e => page.errors.push(String(e)));
+  await page.route(/posthog/, r => r.fulfill({ status: 200, body: '{}' }));
+  await page.goto(BASE, { waitUntil: 'load' }); await settle(page, 2500);
+  await page.evaluate(() => document.getElementById('menuBtn').click()); await settle(page, 500);
+  const t0 = await page.evaluate(() => navigator.audioSession.type);
+  await page.click('#setSilent'); await settle(page, 300);
+  const t1 = await page.evaluate(() => [navigator.audioSession.type, window.__hmlSave.meta().settings.playSilent]);
+  await page.reload({ waitUntil: 'load' }); await settle(page, 2000); await page.touchscreen.tap(187, 40); await settle(page, 400);
+  const t2 = await page.evaluate(() => navigator.audioSession.type);
+  check('iPhone: "Play sound in silent mode" is off by default, switches the phone to media playback, and is remembered', t0 === 'auto' && t1[0] === 'playback' && t1[1] === true && t2 === 'playback', JSON.stringify([t0, t1, t2]));
+  check('no page errors with the silent-mode switch', page.errors.length === 0, page.errors[0]);
+  await ctx.close(); }
+{ const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 }); const page = await ctx.newPage(); await page.route(/posthog/, r => r.fulfill({ status: 200, body: '{}' }));
+  await page.goto(BASE, { waitUntil: 'load' }); await settle(page, 2500); await page.keyboard.press('Escape'); await settle(page, 500);
+  check('desktop: no silent-mode row or note in Settings', !(await page.$('#setSilent')) && !(await page.$('#silentNote')) && !!(await page.$('#setSound')));
+  await ctx.close(); }
+
 await browser.close();
 console.log(results.every(Boolean) ? 'ALL PASS' : 'SOME FAILED');
 process.exit(results.every(Boolean) ? 0 : 1);

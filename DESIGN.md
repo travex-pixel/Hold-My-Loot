@@ -474,6 +474,16 @@ the first game (the game waited for a third hire; one sat 20 s and left), on the
   unlock order.
 - Tests: `knownbugs` and `newplayer` gained the above; `weekend` (sim + browser) and `weekend-sim` (bands) are new.
 
+## 12c. Build 34: sound on iPhones
+
+- Audio unlock listens on pointerdown, pointerup, touchend, click and keydown. Builds up to 33 used pointerdown and
+  keydown only, and WebKit on iOS (every iPhone browser) lets an AudioContext resume only from touchend or click.
+  `SFX.unlock()` resumes from any non-running state (iOS also has "interrupted").
+- The iPhone silent switch mutes Web Audio. `meta.settings.playSilent` sets `navigator.audioSession.type = 'playback'`
+  where that exists (off by default: a game opened from a work chat shouldn't blast a silenced phone); otherwise
+  Settings shows a note. `tests/polish.mjs` makes Chromium behave like an iPhone for the first part.
+- Not verified on a real iPhone from here: there is no WebKit in the test environment (see section 10).
+
 ## 13. Release check (run before every upload)
 
 1. Play the first minute as a brand-new player on a 390x844 touch viewport; look at the frames.
