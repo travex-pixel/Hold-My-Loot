@@ -66,7 +66,10 @@ window.__checkUpdate = function () {
     .catch(function () { return 0; });
 };
 window.__applyUpdate = function (latest) {
-  if (location.search.indexOf('v=' + latest) === -1) location.replace(location.pathname + '?v=' + latest);
+  if (location.search.indexOf('v=' + latest) === -1) {
+    var q; try { q = new URLSearchParams(location.search); q.set('v', latest); q = '?' + q.toString(); } catch (e) { q = '?v=' + latest; }
+    location.replace(location.pathname + q);   // keep ?ref= and ?dare=: this used to drop them, so share links lost their source
+  }
 };
 window.__checkUpdate().then(function (latest) { if (latest) window.__applyUpdate(latest); });
 // Offline support for the installed app (sw.js). It always asks the network for the page first, so the build check above
@@ -737,6 +740,10 @@ small.spare { display: block; color: var(--muted); font-weight: 800; margin: 3px
 .pathtag { display: block; font-style: normal; font-size: 9px; font-weight: 900; color: #5A4E9A; margin-top: 1px; }
 .goal.pathgoal { cursor: pointer; }
 .btn.reroll { width: 100%; margin-top: 10px; background: linear-gradient(180deg, #EEE8FF, #D9CFFF); border-color: #B59BFF; color: #3A2A80; }
+.dare { background: linear-gradient(135deg, #FFE9A8, #FBD1C4); border: 1.5px solid #E8B94A; border-radius: 18px; padding: 12px; margin: 0 0 10px; display: grid; gap: 8px; }
+.dare b { font: 700 18px Fraunces, Georgia, serif; display: block; } .dare span { font-size: 14px; font-weight: 700; } .dare .row2 { display: flex; gap: 8px; align-items: center; } .dare .row2 .btn { flex: 1; }
+.darebox { background: var(--paper2); border: 1.5px solid var(--line); border-radius: 14px; padding: 9px 11px; margin: 8px 0; display: flex; flex-direction: column; gap: 2px; text-align: left; }
+.darebox.won { background: #E3F2DA; border-color: #9BC98A; } .darebox b { font-size: 15px; font-weight: 900; } .darebox span { font-size: 13.5px; font-weight: 700; }
 .mode.weekend { background: linear-gradient(135deg, #FFE7B0, #A9DDEB); border-color: #DDBA78; } .mode.weekend:disabled { opacity: .6; }
 .row3 .btn.wide { grid-column: 1 / -1; }
 .wkhero { border-radius: 16px; padding: 12px; margin: 6px 0; background: linear-gradient(135deg, #FFE7B0, #A9DDEB); }
@@ -1637,7 +1644,7 @@ function nextLeg(G, relicId, seed) {
   const rl = relicById(relicId), spent = G.towers.reduce((a, t) => a + (t ? t.spent : 0), 0);
   const N = weekendLeg(G.meta, seed, Object.assign({}, wk, { leg: wk.leg + 1, relics: relicId ? wk.relics.concat(relicId) : wk.relics.slice(),
     pile: G.pile + WEEKEND.heal + ((rl && rl.pile) || 0), gold: Math.round(WEEKEND.goldCarry * G.gold + WEEKEND.carry * spent), t: G.t, bossKills: G.bossKills || 0 }));
-  N.stats = G.stats; N.stats.waveLost = []; N.xp = G.xp; N.lastWaveCleared = 0;
+  N.stats = G.stats; N.stats.waveLost = []; N.xp = G.xp; N.lastWaveCleared = 0; if (G.dare) N.dare = G.dare;
   for (const k of SKILLS) { const L = levelInfo((G.meta.xp[k] || 0) + G.xp[k]).L; N.runL[k] = L; N.skillMult[k] = 1 + .03 * (L - 1); }   // skill levels gained so far this weekend
   for (const k of ['perfects', 'dreams', 'syn', 'abilities', 'shards']) N.stats[k] = N.stats[k] || 0;
   return N;
@@ -1646,6 +1653,28 @@ function nextLeg(G, relicId, seed) {
 function weekendProgress(G) {
   const wk = G.wk || { leg: 0 }, legs = G.won ? wk.leg + 1 : wk.leg, waves = G.won ? 0 : Math.max(0, Math.min(WEEKEND.waves - 1, G.over || G.waveActive ? (G.lastWaveCleared || 0) : G.wave));
   return { legs, waves, score: legs * 10 + waves, cleared: legs >= WEEKEND.legs };
+}
+// ===== Dares: a Long Nap, Raid or Long Weekend result becomes a link that dares a mate to beat it. There's no server:
+// the score rides in the link, so it's a dare between mates, not a record. Everything read from a link is checked here. =====
+function dareEncode(d) { return [d.k, d.m, d.w, d.s].join('.') + (d.n ? '.' + encodeURIComponent(d.n) : ''); }
+function dareDecode(str) {
+  if (typeof str !== 'string' || str.length > 90) return null;
+  const p = str.split('.'); if (p.length < 4 || p.length > 5) return null;
+  const k = p[0], m = p[1], s = +p[3];
+  if (!/^\d{8}$/.test(p[2]) || !/^\d{1,6}$/.test(p[3]) || s < 1) return null;
+  if (k === 'n') { if (!MAPS.some(x => x.id === m) || s > 150) return null; }
+  else if (k === 'w') { if (m !== 'wk' || s > 60 || (s % 10 > 4 && s !== 60)) return null; }
+  else if (k === 'r') { if (!RAID_BOSSES.includes(m) || s > 200000) return null; }
+  else return null;
+  let n = ''; if (p[4]) { try { n = decodeURIComponent(p[4]); } catch (e) { n = ''; } n = n.replace(/[^A-Za-z0-9 _-]/g, '').trim().slice(0, 14); }
+  return { k, m, w: +p[2], s, n };
+}
+// what a run has scored so far, in the dare's own units: waves survived, damage, or the Long Weekend score
+function dareScore(G) { return G.mode === 'endless' ? Math.max(0, G.over ? G.wave - 1 : (G.lastWaveCleared || 0)) : G.mode === 'raid' ? Math.round(G.raidDmg || 0) : G.mode === 'weekend' ? weekendProgress(G).score : 0; }
+function dareFor(G, name) {
+  const s = dareScore(G); if (s < 1) return null;
+  const d = G.mode === 'endless' ? { k: 'n', m: G.map.id, w: G.week || weekKey(), s } : G.mode === 'raid' ? { k: 'r', m: G.raidBossType, w: G.week || weekKey(), s: Math.min(200000, s) } : G.mode === 'weekend' && G.wk ? { k: 'w', m: 'wk', w: G.wk.week, s } : null;
+  return d && dareDecode(dareEncode(Object.assign(d, { n: name || '' })));
 }
 const SALVAGE = [1, 2, 4, 10, 25];
 
@@ -3156,7 +3185,7 @@ function applyCard(G, card) { G.cards.push(card.id); card.apply(G); }
 
 // ---------- save / resume (between waves only) ----------
 function snapshot(G) {
-  return { v: 4, week: G.week, wk: G.wk ? JSON.parse(JSON.stringify(G.wk)) : undefined, bossKills: G.bossKills || 0, bossKilled: G.bossKilled || null, runMods: G.runMods, meter: G.meter, lastWaveCleared: G.lastWaveCleared, map: G.mapIdx, mode: G.mode, daily: G.daily, wave: G.wave, gold: G.gold, pile: G.pile, pileMax: G.pileMax, pokes: G.pokes, cards: G.cards.slice(),
+  return { v: 4, week: G.week, wk: G.wk ? JSON.parse(JSON.stringify(G.wk)) : undefined, bossKills: G.bossKills || 0, bossKilled: G.bossKilled || null, dare: G.dare ? dareEncode(G.dare) : undefined, runMods: G.runMods, meter: G.meter, lastWaveCleared: G.lastWaveCleared, map: G.mapIdx, mode: G.mode, daily: G.daily, wave: G.wave, gold: G.gold, pile: G.pile, pileMax: G.pileMax, pokes: G.pokes, cards: G.cards.slice(),
     mods: Object.assign({}, G.mods), stats: JSON.parse(JSON.stringify(G.stats)), xp: Object.assign({}, G.xp), gate: G.gate, t: G.t,
     towers: G.towers.map(t => t ? Object.assign({ type: t.type, tier: t.tier, spent: t.spent }, t.aim ? { aim: t.aim } : null, t.ot ? { ot: t.ot } : null) : null) };
 }
@@ -3167,6 +3196,7 @@ function restoreRun(meta, s) {
   Object.assign(G.mods, s.mods); G.stats = Object.assign(G.stats, s.stats); G.xp = Object.assign(G.xp, s.xp);
   for (const k of SKILLS) { const L = levelInfo((meta.xp[k] || 0) + G.xp[k]).L; G.runL[k] = L; G.skillMult[k] = 1 + .03 * (L - 1); }
   G.meter = s.meter || 0; G.lastWaveCleared = s.lastWaveCleared || s.wave;
+  if (s.dare) { const d = dareDecode(s.dare); if (d) G.dare = d; }
   if (s.bossKills > 0) G.bossKills = Math.min(99, s.bossKills | 0); if (typeof s.bossKilled === 'string' && ENEMIES[s.bossKilled]) G.bossKilled = s.bossKilled;
   if (G.mode === 'endless') { seedLongNap(G, s.week > 0 ? s.week : weekKey()); burnWaves(G, s.wave); }   // same waves as everyone after Continue
   for (const sk of (G.map.sinks || [])) if (sk.w <= s.wave) G.closed[sk.path] = true;
@@ -3281,7 +3311,7 @@ function finishRun(G) {
 }
 
 if (typeof module !== 'undefined' && module.exports) module.exports = { W, H, GARY, MAPS, posOn, SKILLS, SKILL_NAMES, SKILL_DESC, TOWERS, TIER_NOTES, ENEMIES, BOSS_ITEMS, RARITY, ITEMS, ALL_ITEMS, ITEM_DESC, STASH_TOTAL, CARDS,
-  spawn, WEEKEND, RELICS, RELIC_COMBOS, weekendUnlocked, weekendRoute, relicPool, relicOffers, relicCombos, weekendLeg, startWeekend, nextLeg, weekendProgress, seedLongNap, burnWaves, HEAD, headStartOK, headStart, genWave, weekKey, AIMS, AIM_NAMES, AIM_DEFAULT, aimOf, aimable, setAim, OT, overtimeCost, overtime, tierOf, DEEP, deepLevel, deepCost, buyDeep, applyDeep, TUMBLE, shedMaxed, tumble, DREAM_COST,
+  spawn, dareEncode, dareDecode, dareScore, dareFor, RAID_BOSSES, WEEKEND, RELICS, RELIC_COMBOS, weekendUnlocked, weekendRoute, relicPool, relicOffers, relicCombos, weekendLeg, startWeekend, nextLeg, weekendProgress, seedLongNap, burnWaves, HEAD, headStartOK, headStart, genWave, weekKey, AIMS, AIM_NAMES, AIM_DEFAULT, aimOf, aimable, setAim, OT, overtimeCost, overtime, tierOf, DEEP, deepLevel, deepCost, buyDeep, applyDeep, TUMBLE, shedMaxed, tumble, DREAM_COST,
   xpFor, levelInfo, defaultMeta, mapUnlocked, towerUnlocked, SHED, shedLevel, buyShed, JOBS, ensureJobs, jobText, jobLive, dailyKey, dayKeyOffset, initRaid, raidBossFor, RAID_MEDALS, PATHS, PATH_LEVEL, pathFor, traitPlan, TRAITS, itemStars, starMult, starCost, weekKey, shortFirstLevel, TASTER, layoutMap, padRoadDist, dailySetup, genWave, cardTower, SYN_PAIRS, toggleMagnet, toggleBelt, litAt, GESTURES, earlyBonus, canCallEarly, ultLocked, ULT_DESC, ULT_LEVEL, ELITE_LEVEL, ELITE_DESC, ELITE_TITLE, SYNERGIES, DREAMS, DREAM_ORDER, DREAM_UNLOCK, DREAM_COST, ABIL, GARY_UNLOCKS, garyInfo, trinketSlots, ITEM_FX, itemFxText, MODS, EVENTS, addMeter, canDream, unleash, activate, abilityReady, buyOffer, segAt, newRun, build, upgrade, sell, upgradeCost, sellValue, towerCost, toggleGate, startWave, update, tapAt, poke, rollCards, applyCard, finishRun, snapshot, restoreRun };
 
 </script>
@@ -6162,7 +6192,7 @@ const R = (function () {
       else if (e.type === 'ultimate') toast('ULTIMATE unlocked: ' + TIER_NOTES[e.tt][3].replace('ULTIMATE: ', '') + '!', 'rare');
       else if (e.type === 'levelUp') toast('Level up! ' + SKILL_NAMES[e.s] + ' ' + e.L + '. Your crew just got better.', 'rare');
       else if (e.type === 'poke') toast(e.ok ? 'Gary swung his sword in his sleep.' : 'Gary rolled over and knocked his thong off the pile.', e.ok ? 'rare' : 'bad');
-      else if (e.type === 'waveEnd') { saveRun();
+      else if (e.type === 'waveEnd') { saveRun(); dareCheck();
         trackEvent('wave_complete', { level_id: G.map.id, chapter: G.map.chapter || 1, mode: G.mode, wave: e.wave, perfect: !!e.perfect, kept: G.pile, towers: G.towers.filter(Boolean).length, secs: Math.round(G.t), first_run: !!G.grace });
         if (e.wave === 1 && !storageWorks() && !toldStorage) { toldStorage = true; toast(window.HML_PORTAL ? 'Heads up: this browser isn\u2019t saving your progress. Allow site data or leave private browsing to keep it.' : 'Heads up: this browser isn\u2019t saving your progress. Open holdmyloot.com in Chrome or Safari to keep it.', 'bad'); } if (G.grace && e.wave <= 2) { lastHud = ''; } else setTimeout(() => showDraft(e.wave, e.bonus), 550); }
       else if (e.type === 'dream') { /* visuals in renderer */ }
@@ -6427,6 +6457,7 @@ const R = (function () {
     return '<div class="jobs">' + list.map(j => { const p = jobLive(j, G2); return '<div class="job"><div class="jt"><span>' + jobText(j) + '</span><b>+' + j.reward + '</b></div><div class="bar"><i style="width:' + Math.round(100 * p / j.n) + '%"></i></div><small>' + Math.floor(p) + ' / ' + j.n + '</small></div>'; }).join('') + '</div>';
   }
   function showHome() {
+    bootDare();
     if (updateReady) { saveMeta(); window.__applyUpdate(updateReady); return; }
     SFX.music('menu'); SFX.duck(false); bossOn = false; stage.classList.remove('bossfight');
     state = 'home'; G = null; menuOpen = false; closeSheet(); R.reset(); lastHud = '';
@@ -6465,7 +6496,7 @@ const R = (function () {
     openModal(
       '<button class="homegear" id="homeGear" aria-label="Settings">\u2699\ufe0f</button><h1 class="title hometitle">Hold My Loot' + (meta.supporter ? ' <span class="supbadge" title="Supporter">\u2665</span>' : '') + '</h1><p class="lede">Gary\u2019s gone AFK. Monsters want his stuff.</p>' + saveBanner() + playNextHTML(run) + whatsNewCard() + jezzaBanner + bevBanner + djBanner + peteBanner + banjoBanner +
       (runMap ? '<button class="btn primary big cont" id="contBtn" data-focus>Continue: ' + (run.mode === 'weekend' && run.wk ? 'Long Weekend, ' + WEEKEND.days[run.wk.leg] + (run.between ? ' done' : ', wave ' + (run.wave + 1)) : (run.mode === 'endless' ? 'Long Nap' : run.mode === 'daily' ? 'Daily Nap' : runMap.name) + ', wave ' + (run.wave + 1)) + '</button>' : '') +
-      consentCard() + giftHTML() + '<h2 class="h2 tight">Up next</h2>' + goalsHTML() + a2hsCard('home') + supporterCard() +
+      dareHTML() + consentCard() + giftHTML() + '<h2 class="h2 tight">Up next</h2>' + goalsHTML() + a2hsCard('home') + supporterCard() +
       garyCard() +
       '<div class="rockrow"><span class="rockic" aria-hidden="true"></span><span><b>' + (meta.rocks || 0) + '</b> Shiny Rocks</span><button class="btn' + (shedAffordable() ? ' glow' : '') + '" id="shedBtn">Clive\u2019s Shed' + (shedAffordable() ? ' <i class="dot"></i>' : '') + '</button></div>' +
       '<h2 class="h2">Odd jobs</h2>' + jobsHTML(meta.jobs, null) +
@@ -6498,6 +6529,8 @@ const R = (function () {
     $('gearBtn').onclick = () => showGear('dreams');
     if (won) { $('dailyBtn').onclick = () => startDaily(); $('longBtn').onclick = () => pickLong(); }
     if ($('raidBtn')) $('raidBtn').onclick = () => showRaid();
+    if ($('dareGo')) $('dareGo').onclick = () => takeDare();
+    if ($('dareNo')) $('dareNo').onclick = () => { trackEvent('dare_dismissed', {}); saveDare(null); showHome(); };
     if ($('weekendBtn') && weekendUnlocked(meta)) $('weekendBtn').onclick = () => showWeekend();
     $('modalCard').querySelectorAll('.level').forEach(b => {
       b.onclick = () => showLevel(+b.dataset.map);
@@ -6790,6 +6823,57 @@ const R = (function () {
   function raidBest(boss) { return ((meta.raidBest || {})[weekKey() + '|' + boss]) || 0; }
   const fmtK = n => n >= 1000 ? (n / 1000).toFixed(n >= 100000 ? 0 : 1) + 'k' : String(Math.round(n));
   const MEDAL = ['', '\ud83e\udd49 Bronze', '\ud83e\udd48 Silver', '\ud83e\udd47 Gold'];
+  // ===== Dares (simulation: dareEncode, dareDecode, dareFor). A link like ?dare=n.nap.20261207.47.Gaz waits on the home
+  // screen until it's taken or dismissed; a brand-new player plays the first game first. =====
+  const DAREKEY = 'hml.dare'; let dareBooted = false;
+  function saveDare(d) { try { if (d) localStorage.setItem(DAREKEY, dareEncode(d)); else localStorage.removeItem(DAREKEY); } catch (e) {} }
+  function loadDare() { try { const d = dareDecode(localStorage.getItem(DAREKEY) || ''); if (d && d.n && !nickOk(d.n)) d.n = ''; return d; } catch (e) { return null; } }
+  function bootDare() {
+    if (dareBooted) return; dareBooted = true;
+    if (window.HML_PORTAL || !urlQ) return;
+    const d = dareDecode(urlQ.get('dare') || ''); if (!d) return;
+    saveDare(d); trackEvent('dare_open', { kind: d.k, score: d.s, same_week: d.w === weekKey() });
+  }
+  const dareWho = (d, cap) => d.n ? d.n : cap ? 'A mate' : 'your mate';
+  const dareAmount = d => d.k === 'n' ? d.s + ' wave' + (d.s === 1 ? '' : 's') : d.k === 'r' ? d.s.toLocaleString('en-AU') + ' damage' : weekendLabel(d.s);
+  const dareWhere = d => d.k === 'n' ? 'the Long Nap' : d.k === 'r' ? 'the Raid on ' + ENEMIES[d.m].name.split(',')[0] : 'Gary’s Long Weekend';
+  // which Long Nap level the dare is played on: theirs if this player has won it, otherwise the first level
+  const dareMap = d => { const i = MAPS.findIndex(m => m.id === d.m); return i >= 0 && meta.maps[d.m] && meta.maps[d.m].wins > 0 ? i : 0; };
+  function dareHTML() {
+    const d = loadDare(); if (!d) return '';
+    const need = d.k === 'n' ? 1 : d.k === 'w' ? WEEKEND.unlockWins : 10, short = need - (meta.wins || 0);
+    const gone = d.k === 'r' && raidBossFor(weekKey()) !== d.m;
+    const line = d.k === 'n' ? 'Last longer than ' + dareAmount(d) + ' in ' + dareWhere(d) + (MAPS[dareMap(d)].id === d.m ? ' on ' + MAPS[dareMap(d)].name : '') + '.' + (d.w === weekKey() && MAPS[dareMap(d)].id === d.m ? ' Same waves they got.' : '')
+      : d.k === 'r' ? 'Deal more than ' + dareAmount(d) + ' in ' + dareWhere(d) + '.' : 'Get further than ' + dareAmount(d) + ' in ' + dareWhere(d) + '.' + (d.w === weekKey() ? ' Same route they got.' : '');
+    return '<div class="dare" role="region" aria-label="A dare"><div><b>🎯 ' + dareWho(d, true) + ' dares you</b><span>' + line + '</span></div><div class="row2">' +
+      (gone ? '<span class="small">That Raid boss has gone home. Raid dares last until Monday.</span>' : short > 0 ? '<span class="small">Win ' + short + ' more level' + (short === 1 ? '' : 's') + ' to take it on.</span>' : '<button class="btn primary" id="dareGo">Take the dare</button>') +
+      '<button class="btn" id="dareNo">' + (gone ? 'OK' : 'Not now') + '</button></div></div>';
+  }
+  function takeDare() {
+    const d = loadDare(); if (!d) return;
+    trackEvent('dare_start', { kind: d.k, score: d.s });
+    if (d.k === 'n') startLong(dareMap(d)); else if (d.k === 'w') startWeekendUI(); else startRaid(d.m);
+    if (G) { G.dare = d; toast('The dare: beat ' + dareWho(d) + '’s ' + dareAmount(d) + '.', 'big'); saveRun(); }
+  }
+  // the moment a dare falls, mid-run
+  function dareCheck() {
+    if (!G || !G.dare || G.dareDone || dareScore(G) <= G.dare.s) return;
+    G.dareDone = true; banner('DARE BEATEN', dareWho(G.dare, true) + '’s ' + dareAmount(G.dare) + ' is toast. Keep going!', 'event'); R.celebrate(); SFX.play('ultimate');
+    trackEvent('dare_beaten', { kind: G.dare.k, score: G.dare.s });
+  }
+  // the line on the results screen, and what happens to the dare after
+  function dareResultHTML() {
+    const d = G && G.dare; if (!d) return '';
+    const mine = dareScore(G), beat = mine > d.s, tie = mine === d.s, fmt = s => dareAmount(Object.assign({}, d, { s }));
+    if (!G._dareLogged) { G._dareLogged = true; trackEvent('dare_result', { kind: d.k, theirs: d.s, mine, beat }); if (beat) saveDare(null); }
+    return '<div class="darebox' + (beat ? ' won' : '') + '"><b>🎯 ' + (beat ? 'Dare beaten!' : tie ? 'Dead heat.' : 'The dare stands.') + '</b><span>You: ' + (mine ? fmt(mine) : 'nothing yet') + '. ' + dareWho(d, true) + ': ' + fmt(d.s) + '. ' + (beat ? 'Send it back.' : 'Have another crack.') + '</span></div>';
+  }
+  // a link that dares whoever opens it to beat this run (carries the player's board nickname only if they've set one)
+  function dareLink() {
+    if (window.HML_PORTAL || !G) return '';
+    const d = dareFor(G, meta.nick && nickOk(meta.nick) ? meta.nick : ''); if (!d) return '';
+    return (location.protocol.startsWith('http') ? location.origin + location.pathname.replace(/index\.html$/, '') : 'https://holdmyloot.com/') + '?ref=dare&dare=' + dareEncode(d);
+  }
   // ===== Gary's Long Weekend (simulation: WEEKEND, weekendLeg, nextLeg in the first script) =====
   const wkBest = () => (((meta.weekend || {}).week || {})[String(weekKey())]) || 0;
   function weekendLabel(score) { const legs = Math.floor(score / 10), w = score % 10; return legs >= WEEKEND.legs ? 'the whole weekend' : WEEKEND.days[legs] + ', wave ' + (w + 1); }   // the wave reached, as the HUD said
@@ -6838,7 +6922,7 @@ const R = (function () {
   }
   // a stop is cleared: the pile gets a top-up on the way, then pick a relic
   function showLegDone() {
-    state = 'draft'; saveRun();
+    state = 'draft'; saveRun(); dareCheck();
     const wk = G.wk, offers = relicOffers(wk, meta), nextDay = WEEKEND.days[wk.leg + 1], nextMap = MAPS[wk.route[wk.leg + 1]];
     const carryGold = Math.round(WEEKEND.goldCarry * G.gold), peek = weekendLeg(meta, 1, Object.assign({}, wk, { leg: wk.leg + 1, pile: G.pile + WEEKEND.heal, gold: 0 }));
     const pairOf = id => RELIC_COMBOS.filter(c => c.a === id || c.b === id).map(c => { const other = c.a === id ? c.b : c.a, o = RELICS.find(x => x.id === other); return wk.relics.includes(other) ? '<small class="pair done">✨ Completes ' + c.name + ': ' + c.desc + '</small>' : '<small class="pair">Pairs with ' + o.icon + ' ' + o.name + ' for ' + c.name + ': ' + c.desc.charAt(0).toLowerCase() + c.desc.slice(1) + '</small>'; }).join('');
@@ -6848,7 +6932,7 @@ const R = (function () {
       (offers.length ? '<h3 class="h2 tight">Pick a relic for the weekend</h3><div class="armbar" aria-hidden="true"><i></i></div><div class="drafts relics">' + offers.map(id => { const r = RELICS.find(x => x.id === id); return '<button class="dcard" data-relic="' + id + '"><span class="dicon">' + r.icon + '</span><span class="dtext"><b>' + r.name + '</b><span>' + r.desc + '</span>' + pairOf(id) + '</span></button>'; }).join('') + '</div>' : '') +
       relicChips(wk.relics, true) +
       (offers.length ? '' : '<div class="row3"><button class="btn primary big" id="wkOn">On to ' + nextDay + ' →</button></div>'), '', offers.length ? 600 : 0);
-    const go = id => { const N = nextLeg(G, id, (Date.now() ^ (Math.random() * 1e9)) >>> 0); if (!N) return; if (id) trackEvent('relic_pick', { relic: id, leg: wk.leg + 1, offered: offers.join(',') }); SFX.play('pick'); closeModal(); beginLeg(N); };
+    const go = id => { const N = nextLeg(G, id, (Date.now() ^ (Math.random() * 1e9)) >>> 0); if (!N) return; N.dareDone = G.dareDone; if (id) trackEvent('relic_pick', { relic: id, leg: wk.leg + 1, offered: offers.join(',') }); SFX.play('pick'); closeModal(); beginLeg(N); };
     $('modalCard').querySelectorAll('[data-relic]').forEach(b => b.onclick = ev => { if (!deliberate(ev, b)) return; go(b.dataset.relic); });
     if ($('wkOn')) $('wkOn').onclick = () => go(null);
   }
@@ -6873,15 +6957,15 @@ const R = (function () {
     if (boardOn() && meta.nick && w.newBest) boardSubmit('weekend', w.score, G.crew, G.t).then(ok => trackEvent('leaderboard_submit', { level_id: 'weekend', wave: w.score, ok }));
     const strip = wk.route.map((_, k) => k < w.legs ? '✅' : k === w.legs && !w.cleared ? '💤' : '⬜').join('');
     openModal('<div class="rhero ' + (w.cleared ? 'win' : 'lose') + '"><h2>' + (w.cleared ? 'LONG WEEKENDER!' : 'WEEKEND’S OVER') + '</h2><p class="rbig">' + (w.cleared ? 'Gary slept through the whole long weekend.' : 'Made it to ' + weekendLabel(w.score) + '.') + '</p></div>' +
-      routeHTML(wk, w.legs, !w.cleared) + relicChips(wk.relics) + haulHTML(r) +
+      routeHTML(wk, w.legs, !w.cleared) + relicChips(wk.relics) + dareResultHTML() + haulHTML(r) +
       '<div class="mybest">' + (w.newBest ? '🎉 New best this week!' : 'Best this week: <b>' + weekendLabel(w.weekBest) + '</b>') + '</div>' +
       (w.unlocked.length ? '<p class="small"><b>New relics can turn up now:</b> ' + w.unlocked.map(id => { const x = RELICS.find(y => y.id === id); return x.icon + ' ' + x.name; }).join(', ') + '.</p>' : '') +
       '<p class="small">+' + r.rocks + ' Shiny Rock' + (r.rocks === 1 ? '' : 's') + ' · +' + r.shards + ' Dream Shard' + (r.shards === 1 ? '' : 's') + ' · ' + G.stats.kills + ' monster' + (G.stats.kills === 1 ? '' : 's') + '</p>' +
       '<p id="wkShareMsg" class="small" aria-live="polite"></p>' +
-      '<div class="row3"><button class="btn primary big" id="wkAgain">Go again</button><button class="btn" id="wkHome">Home</button></div><p class="center"><button class="wnlink" id="wkShare">📤 Share</button></p>', 'menu');
+      '<div class="row3"><button class="btn primary big" id="wkAgain">Go again</button><button class="btn" id="wkHome">Home</button></div><p class="center"><button class="wnlink" id="wkShare">🎯 Dare a mate</button></p>', 'menu');
     $('wkAgain').onclick = () => startWeekendUI(); $('wkHome').onclick = () => showHome();
     $('wkShare').onclick = async () => {
-      const link = window.HML_PORTAL ? '' : ' ' + (location.protocol.startsWith('http') ? location.origin + location.pathname.replace(/index\.html$/, '') : 'https://holdmyloot.com/') + '?ref=share-weekend';
+      const dl = dareLink(), link = window.HML_PORTAL ? '' : dl ? '\nBeat that: ' + dl : ' ' + (location.protocol.startsWith('http') ? location.origin + location.pathname.replace(/index\.html$/, '') : 'https://holdmyloot.com/') + '?ref=share-weekend';
       const text = 'Gary’s Long Weekend 🏖️ ' + (w.cleared ? 'slept through the whole thing' : 'made it to ' + weekendLabel(w.score)) + '\n' + strip + link;
       trackEvent('share', { kind: 'weekend' });
       try { if (navigator.share && !window.HML_PORTAL) { await navigator.share({ text }); return; } } catch (e) { return; }
@@ -7239,7 +7323,8 @@ const R = (function () {
     const jobsLine = (r.jobsDone.length ? r.jobsDone.map(j => '<p class="jobdone">Job done: ' + j.text + ' <b>+' + j.reward + '</b></p>').join('') : '') + '<h3>Odd jobs</h3>' + jobsHTML(meta.jobs, null);
     const shareLink = (location.protocol.startsWith('http') ? location.origin + location.pathname.replace(/index\.html$/, '') : 'https://holdmyloot.com/') + '?ref=share-' + (G.mode === 'raid' ? 'raid' : G.mode === 'endless' ? 'long' : G.mode === 'daily' ? 'daily' : G.map.id);
     const raidLine = G.mode === 'raid' ? 'Hold My Loot Raid vs ' + ENEMIES[G.raidBossType].name.split(',')[0] + ': ' + Math.round(G.raidScore || 0).toLocaleString('en-AU') + ' damage' + (G.raidMedal ? ' (' + ['', 'Bronze', 'Silver', 'Gold'][G.raidMedal] + ')' : '') : '';
-    const playLine = window.HML_PORTAL ? '' : '\nPlay it: ' + shareLink;
+    const myDare = dareLink();
+    const playLine = window.HML_PORTAL ? '' : myDare ? '\nBeat that: ' + myDare : '\nPlay it: ' + shareLink;
     const shareText = raidLine ? raidLine + playLine : 'Hold My Loot, ' + (G.mode === 'daily' ? 'Daily Nap ' + G.daily.key : G.mode === 'endless' ? 'The Long Nap' : G.map.name) + ': ' + (G.mode === 'endless' ? 'survived ' + (G.wave - 1) + ' waves' : G.won ? 'Gary kept ' + G.pile + '/' + G.pileMax : 'cleaned out on wave ' + G.wave) + '\n' + r.grid + (r.best ? '\nBest drop: ' + RARITY[r.best.tier].k + ' ' + r.best.name : '') + (G.moment ? '\nAlso: ' + G.moment.txt + '.' : '') + playLine;
     // ---- results: hero, rewards, one big button; everything else folds away ----
     const nextOk = G.won && nextMap && G.mode === 'campaign';
@@ -7280,9 +7365,9 @@ const R = (function () {
     const raid = G.mode === 'raid';
     if (raid) {
       const why = G.raidEndWhy === 'gary' ? 'It reached Gary.' : G.raidEndWhy === 'pile' ? 'They cleaned out Gary\u2019s pile.' : 'Time\u2019s up.';
-      hero = '<div class="rhero raid"><h2>RAID OVER</h2><p class="rbig">\ud83d\udca5 ' + Math.round(G.raidScore || 0).toLocaleString() + '</p><p class="rsub">' + why + ' ' + (G.raidMedal ? MEDAL[G.raidMedal] + '!' : 'No medal yet: ' + fmtK(RAID_MEDALS[1]) + ' for Bronze.') + (G.raidNewBest ? ' \u00b7 New best this week!' : '') + '</p>' + (boardOn() ? '<div id="raidBoard"></div>' : '') + '</div>';
+      hero = '<div class="rhero raid"><h2>RAID OVER</h2><p class="rbig">\ud83d\udca5 ' + Math.round(G.raidScore || 0).toLocaleString() + '</p><p class="rsub">' + why + ' ' + (G.raidMedal ? MEDAL[G.raidMedal] + '!' : 'No medal yet: ' + fmtK(RAID_MEDALS[1]) + ' for Bronze.') + (G.raidNewBest ? ' \u00b7 New best this week!' : '') + '</p>' + dareResultHTML() + (boardOn() ? '<div id="raidBoard"></div>' : '') + '</div>';
       trackEvent('raid_end', { boss: G.raidBossType, score: Math.round(G.raidScore || 0), medal: G.raidMedal, why: G.raidEndWhy, crew: (G.crew || []).join(',') });
-    } else if (endless) hero = '<div class="rhero"><h2>LONG NAP OVER</h2><p class="rbig">Wave ' + (G.wave - 1) + '</p><p class="rsub">' + (weekNew ? '\ud83c\udfc6 New best this week!' : 'This week\u2019s best: wave ' + weekBest(G.map.id)) + (r.endlessNew ? ' \u00b7 all-time best!' : '') + '</p>' +
+    } else if (endless) hero = '<div class="rhero"><h2>LONG NAP OVER</h2><p class="rbig">Wave ' + (G.wave - 1) + '</p><p class="rsub">' + (weekNew ? '\ud83c\udfc6 New best this week!' : 'This week\u2019s best: wave ' + weekBest(G.map.id)) + (r.endlessNew ? ' \u00b7 all-time best!' : '') + '</p>' + dareResultHTML() +
       (boardOn() ? (meta.nick ? '<div id="boardRes"><p class="small">Checking the leaderboard\u2026</p></div>' : '<div class="nickrow"><span>Put your score on this week\u2019s leaderboard</span><div><input id="nickIn" class="codein" maxlength="14" placeholder="Nickname (no real names)" autocomplete="off"><button class="btn primary" id="nickGo">Post it</button></div></div><div id="boardRes"></div>') : '') + '</div>';
     else if (G.won) {
       let st = ''; for (let i = 0; i < 3; i++) st += '<i class="rstar' + (i < r.stars ? ' on' : '') + '" style="animation-delay:' + (.25 + i * .28) + 's"></i>';
@@ -7293,7 +7378,7 @@ const R = (function () {
     }
     const tease = m => (m.finals && new Set(m.finals).size > 1) ? 'NEW: ' + new Set(m.finals).size + ' bosses at once' : m.n === 10 ? 'NEW: ten waves' : m.gate ? 'NEW: two roads and a gate (leave it shut)' : m.waters && m.waters.length ? 'NEW: a creek that slows monsters' : m.fires && m.fires.length && !m.blackout ? 'NEW: a campfire that burns' : m.sticky ? 'NEW: a sticky floor' : m.shortcut != null && (m.chapter || 1) === 1 ? 'NEW: fairy rings' : m.entr && (m.chapter || 1) === 1 ? 'NEW: more than one entrance' : m.magnet ? 'NEW: a giant magnet' : m.blackout ? 'NEW: the lights go out' : m.belts ? 'NEW: conveyor belts' : m.ice ? 'NEW: ice' : m.gusts ? 'NEW: gusts of wind' : m.sinks ? 'NEW: sinkholes' : m.tramps ? 'NEW: trampolines' : m.sprinklers ? 'NEW: sprinklers' : m.bridge ? 'NEW: a swinging bridge' : 'Boss: ' + ENEMIES[m.boss].name.split(',')[0];
     const primary = nextOk ? '<button class="btn primary big rgo" id="nextBtn">NEXT LEVEL \u2192</button><p class="rtease">Up next: <b>' + nextMap.name + '</b> \u00b7 ' + tease(nextMap) + (nextMap.chapter > MAPS[G.mapIdx].chapter ? ' \u00b7 CHAPTER ' + nextMap.chapter : '') + '</p>' : '<button class="btn primary big rgo" id="againBtn">' + (G.won || endless ? 'PLAY AGAIN' : 'TRY AGAIN') + '</button>';
-    const secondary = '<div class="rsec">' + (nextOk ? '<button class="btn" id="againBtn">Play again</button>' : (!G.won && !endless && G.mode === 'campaign' ? '<button class="btn' + (repeatN >= 3 ? ' primary' : '') + '" id="crewBtn">Change crew</button>' : '')) + '<button class="btn" id="levelsBtn">Home</button><button class="btn" id="shareBtn">Share</button></div><p class="small" id="shareMsg" aria-live="polite"></p>';
+    const secondary = '<div class="rsec">' + (nextOk ? '<button class="btn" id="againBtn">Play again</button>' : (!G.won && !endless && G.mode === 'campaign' ? '<button class="btn' + (repeatN >= 3 ? ' primary' : '') + '" id="crewBtn">Change crew</button>' : '')) + '<button class="btn" id="levelsBtn">Home</button><button class="btn" id="shareBtn">' + (myDare ? '\ud83c\udfaf Dare a mate' : 'Share') + '</button></div><p class="small" id="shareMsg" aria-live="polite"></p>';
     const details = '<details class="rdetails"><summary>Run details</summary>' + (G.won ? '' : rocksLine) + shedHint +
       '<p class="afk">Gary was AFK for ' + afk + '. ' + G.stats.kills + ' monsters died. Nan crit ' + G.stats.crits + ' times. ' + G.stats.heists + (G.stats.heists === 1 ? ' monster wore' : ' monsters wore') + ' his stuff.</p>' +
       '<div class="grid" aria-label="Items lost per wave">' + r.grid + '</div>' +
@@ -7324,7 +7409,7 @@ const R = (function () {
       if (!deliberate(ev, btn)) return;
       const msg = $('shareMsg');
       trackEvent('share_clicked', { won: G.won, level_id: G.map.id, moment });
-      try {
+      if (!(myDare && moment === 'results')) try {
         const blob = await shareCardBlob(shareCtx);
         if (blob && navigator.share && navigator.canShare) { const file = new File([blob], 'hold-my-loot.png', { type: 'image/png' }); if (navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: shareText }); msg.textContent = 'Shared.'; return; } }
         if (blob && !navigator.share && !window.HML_PORTAL) { /* a portal iframe may block downloads: there, copy the text instead */ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'hold-my-loot.png'; a.click(); msg.textContent = 'Saved a share card. Post it anywhere.'; return; }
