@@ -70,6 +70,9 @@ const openWith = async (save, query) => { const { ctx, page } = await newPage(br
   check('home: a Long Weekend dare before 6 wins says how many more wins it takes', /A mate dares you/.test(card) && /Win 4 more levels to take it on/.test(card) && !(await page.$('#dareGo')), card);
   await page.click('#dareNo'); await settle(page, 500);
   check('home: "Not now" puts the dare away', !(await page.$('.dare')) && await page.evaluate(() => localStorage.getItem('hml.dare')) === null);
+  check('home: the link is used once: ?dare= is gone from the address', !new URL(page.url()).searchParams.has('dare'), page.url());
+  await page.reload({ waitUntil: 'load' }); await settle(page, 1300);
+  check('home: a dare that was put away stays away after a reload (it used to come straight back)', !(await page.$('.dare')) && await page.evaluate(() => localStorage.getItem('hml.dare')) === null && !!(await page.$('#longBtn')));
   await ctx.close(); }
 { const other = S.RAID_BOSSES.find(b => b !== S.raidBossFor(WEEK)); const { ctx, page } = await openWith(b30, '?dare=r.' + other + '.' + WEEK + '.20000');
   const card = await page.$eval('.dare', e => e.innerText).catch(() => '');
@@ -91,7 +94,34 @@ const openWith = async (save, query) => { const { ctx, page } = await newPage(br
 { const { ctx, page } = await openWith(b30, '?ref=dare&dare=n.nap.' + WEEK + '.9');
   await page.evaluate(() => window.__applyUpdate(987)); await page.waitForLoadState('load'); await settle(page, 800);
   const u = new URL(page.url());
-  check('updating: the reload for a new build keeps ?ref= and ?dare=', u.searchParams.get('v') === '987' && u.searchParams.get('ref') === 'dare' && /^n\.nap\./.test(u.searchParams.get('dare') || ''), page.url());
+  check('updating: the reload for a new build keeps ?ref=, and the dare is still on the home screen', u.searchParams.get('v') === '987' && u.searchParams.get('ref') === 'dare' && !!(await page.$('.dare #dareGo')), page.url());
+  await ctx.close(); }
+// "Have another crack": a dare that still stands rides along; a beaten one doesn't; and the banner fires once
+{ const { ctx, page } = await openWith(b30, '?ref=dare&dare=n.nap.' + WEEK + '.30.Gaz');
+  await page.click('#dareGo'); await settle(page, 1200);
+  const lose = () => page.evaluate(() => { const g = window.__hml(); startWave(g); g.pile = 0; g.over = true; g.won = false; g.waveActive = false; ev(g, 'over', { won: false }); });
+  await lose(); await settle(page, 3500);
+  const res = await page.innerText('#modalCard');
+  await settle(page, 700); await page.evaluate(() => document.getElementById('againBtn').click()); await settle(page, 1200);
+  const again = await page.evaluate(() => { const g = window.__hml(); return g && { dare: g.dare && g.dare.s, who: g.dare && g.dare.n, wave: g.wave, mode: g.mode }; });
+  check('play again: a dare that still stands goes into the next go (it was dropped, so the rematch counted for nothing)', /fell short|short of|Gaz/i.test(res) && again && again.dare === 30 && again.who === 'Gaz' && again.mode === 'endless', JSON.stringify(again) + ' ' + res.slice(0, 90).replace(/\n+/g, ' / '));
+  await page.reload({ waitUntil: 'load' }); await settle(page, 1300); await page.click('#contBtn', { force: true }); await settle(page, 900);
+  check('play again: and it survives Continue', await page.evaluate(() => window.__hml().dare && window.__hml().dare.s) === 30);
+  // beat it, pick the card, close the app, come back, clear another wave: no second "DARE BEATEN"
+  await page.evaluate(() => { const g = window.__hml(); g.wave = 31; g.lastWaveCleared = 31; ev(g, 'waveEnd', { wave: 31, bonus: 0 }); }); await settle(page, 600);
+  const ban1 = await page.evaluate(() => document.getElementById('banner').textContent);
+  await settle(page, 2600); await page.evaluate(() => { const c = document.querySelector('#modalCard .dcard'); if (c) c.click(); }); await settle(page, 900);
+  await page.evaluate(() => { const c = document.querySelector('#modalCard .dcard'); if (c) c.click(); }); await settle(page, 600);
+  await page.reload({ waitUntil: 'load' }); await settle(page, 1300); await page.click('#contBtn', { force: true }); await settle(page, 900);
+  await page.evaluate(() => { const c = document.querySelector('#modalCard .dcard'); if (c) c.click(); document.getElementById('banner').textContent = ''; }); await settle(page, 600);
+  await page.evaluate(() => { const g = window.__hml(); g.wave = 32; g.lastWaveCleared = 32; ev(g, 'waveEnd', { wave: 32, bonus: 0 }); }); await settle(page, 600);
+  const ban2 = await page.evaluate(() => document.getElementById('banner').textContent);
+  check('continue: "DARE BEATEN" is said once, not again after reopening the app', /DARE BEATEN/.test(ban1) && !/DARE BEATEN/.test(ban2), JSON.stringify([ban1, ban2]));
+  await settle(page, 2600); await page.evaluate(() => { const c = document.querySelector('#modalCard .dcard'); if (c) c.click(); }); await settle(page, 600);
+  await lose(); await settle(page, 3500); await settle(page, 700);
+  await page.evaluate(() => document.getElementById('againBtn').click()); await settle(page, 1200);
+  check('play again: a dare that was beaten is finished with', await page.evaluate(() => { const g = window.__hml(); return !!g && !g.dare; }) && await page.evaluate(() => localStorage.getItem('hml.dare')) === null);
+  check('no page errors in the rematch flow', page.errors.length === 0, page.errors[0]);
   await ctx.close(); }
 await browser.close();
 console.log(results.every(Boolean) ? 'ALL PASS' : 'SOME FAILED');

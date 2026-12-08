@@ -355,3 +355,12 @@ Phones (from a profile under CPU throttle)
 - Picture quality comes back up at the next level instead of staying low all session.
 - 320 px wide: the wave label fits. "Boss next!" fits every phone. Menu button 40 px.
 - Long-press can't select HUD text. Reduced motion stops looping animations. The greyed Start button is readable.
+
+From an independent review of the sprint's own code (each has a check that fails without the fix)
+- A dare link is used once. A dare you'd put away or beaten used to come back on every reload.
+- "Play again" keeps a dare that still stands. It used to drop it.
+- The owed bonus pick comes back as the same cards with the same rerolls, straight away. Continue used to deal a
+  fresh hand every time, which was unlimited free rerolls.
+- "Save and quit" in the pause after the last kill no longer throws the win away.
+- "DARE BEATEN" is said once, not again after Continue.
+- Gary's Dream respects the "Screen shake" setting.

@@ -513,7 +513,14 @@ Evidence, method and everything tried is in SPRINT.md. What matters for later wo
 - Kill pops show gold; skill XP still accrues and level-ups are a bubble over the crew member.
 - First-game coach: `coachCard(['bonk','nan'])` then `['nan','bonk']`; its label is drawn on the card
   (`.bcard.coachme::after`, `#coach.oncard` hidden). tests/taster-sim.mjs covers the Marg-then-Nan path.
-- A bonus pick that was due survives closing the app (`G.draftDue` in the snapshot).
+- A bonus pick that was due survives closing the app (`G.draftDue` in the snapshot). It holds the offered card
+  ids and the rerolls left, so Continue shows the same hand (a fresh roll each time was free rerolls), and
+  `continueRun` opens it synchronously so Start wave can't get in first.
+- A finished run always gets its results: `showHome` hands a run that is over and unpaid to `showResults`
+  (quitting in the 2.9 s pause after a boss kill used to skip the payout). The Long Weekend's between-stops
+  state is the one exception.
+- A dare link is used once (`bootDare` removes `?dare=` from the address after saving it). "Play again" carries
+  a dare that still stands (`againWithDare`). `G.dareDone` is recomputed on Continue.
 - Picture quality steps back one stage at each level start (`applyQuality`, `__easeQuality`); it used to only
   go down.
 - Gav's strip rates +15%; `recommendCrew` scores Banjo and DJ Brendo 6 (were 5). tests/balance.mjs mirrors it.

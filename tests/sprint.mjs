@@ -55,6 +55,51 @@ const startLevel = async (page, i) => { await page.evaluate(i => document.queryS
   check('saving: once picked, the bonus isn’t offered a second time', st1.cards === 1 && st1.wave === st0.wave && !again.modal && again.cards === 1 && again.wave === st0.wave, JSON.stringify([st0, st1, again]));
   check('no page errors around the bonus pick', page.errors.length === 0, page.errors[0]);
   await ctx.close(); }
+// ---------- the owed pick is the SAME pick (review: Continue used to re-roll it, as often as you liked) ----------
+{ const { ctx, page } = await openWith(b30);
+  await startLevel(page, 0);
+  const offer = () => page.evaluate(() => ({ names: [...document.querySelectorAll('#modalCard .dcard .dtext')].map(e => e.innerText.split('\n')[0]).join(' | '), rr: (document.querySelector('#modalCard .reroll') || { textContent: '' }).textContent.replace(/[^0-9]/g, '') }));
+  const cont = async () => { await page.reload({ waitUntil: 'load' }); await settle(page, 1300); await page.click('#contBtn', { force: true });
+    const quick = await page.waitForFunction(() => !document.getElementById('modal').hidden && document.querySelectorAll('#modalCard .dcard').length >= 3, null, { timeout: 250 }).then(() => true).catch(() => false);
+    await settle(page, 700); return quick; };
+  await page.evaluate(() => { const g = window.__hml(); g.wave = 2; g.lastWaveCleared = 2; g.rerolls = 1; ev(g, 'waveEnd', { wave: 2, bonus: 10 }); });
+  await page.waitForFunction(() => !document.getElementById('modal').hidden && document.querySelector('#modalCard .dcard'), null, { timeout: 8000 }); await settle(page, 300);
+  const o0 = await offer(); const seen = [], quick = [];
+  for (let k = 0; k < 4; k++) { quick.push(await cont()); seen.push(await offer()); }
+  check('saving: Continue brings back the same three cards every time (it used to deal a fresh hand: free rerolls)', o0.names.split(' | ').length >= 3 && seen.every(o => o.names === o0.names), [o0.names, ...seen.map(o => o.names)].join('  //  '));
+  check('saving: Aunty Val’s reroll is still there after Continue, and still only one', o0.rr === '1' && seen.every(o => o.rr === '1'), JSON.stringify([o0.rr, ...seen.map(o => o.rr)]));
+  check('saving: the owed pick opens straight away on Continue, before Start wave can be tapped (it used to wait half a second)', quick.every(Boolean), JSON.stringify(quick));
+  await page.evaluate(() => document.querySelector('#modalCard .reroll').click()); await settle(page, 500);
+  const o1 = await offer(); await cont(); const o2 = await offer();
+  check('saving: a used reroll stays used, and the rerolled hand is the one that comes back', o1.rr === '' && o2.rr === '' && o2.names === o1.names && o1.names.split(' | ').length >= 3, JSON.stringify([o1, o2]));
+  check('no page errors around the saved offer', page.errors.length === 0, page.errors[0]);
+  await ctx.close(); }
+// ---------- a win can't be quit away in the pause before the results (review) ----------
+{ const { ctx, page } = await openWith(b30);
+  await startLevel(page, 0);
+  const wins0 = await page.evaluate(() => window.__hmlSave.meta().wins);
+  await page.evaluate(() => { const g = window.__hml(); g.wave = g.waveCount; g.waveActive = false; g.over = true; g.won = true; ev(g, 'over', { won: true }); }); await settle(page, 400);
+  await page.evaluate(() => document.getElementById('menuBtn').click()); await settle(page, 300);
+  const hadQuit = await page.evaluate(() => { const b = document.getElementById('quitBtn'); if (b) b.click(); return !!b; }); await settle(page, 1200);
+  const after = await page.evaluate(() => ({ wins: window.__hmlSave.meta().wins, results: !!document.getElementById('againBtn'), home: !!document.querySelector('.level'), run: !!window.__hml() }));
+  check('winning: "Save and quit" in the pause after the last kill still pays out and shows the results (the win used to be thrown away)', hadQuit && after.wins === wins0 + 1 && after.results && !after.home, JSON.stringify({ wins0, hadQuit, after }));
+  await page.evaluate(() => document.getElementById('levelsBtn').click()); await settle(page, 900);
+  const home = await page.evaluate(() => ({ home: !!document.querySelector('.level'), wins: window.__hmlSave.meta().wins, cont: !!document.getElementById('contBtn') }));
+  check('winning: from those results Home works, the win is counted once, and no stale Continue is left', home.home && home.wins === wins0 + 1 && !home.cont, JSON.stringify(home));
+  // ...and a run that isn't finished still just saves and goes home
+  await startLevel(page, 0); await page.evaluate(() => document.getElementById('menuBtn').click()); await settle(page, 300); await page.evaluate(() => document.getElementById('quitBtn').click()); await settle(page, 900);
+  const mid = await page.evaluate(() => ({ home: !!document.querySelector('.level'), cont: !!document.getElementById('contBtn'), wins: window.__hmlSave.meta().wins }));
+  check('quitting an unfinished run still saves it and goes home', mid.home && mid.cont && mid.wins === wins0 + 1, JSON.stringify(mid));
+  check('no page errors around quitting', page.errors.length === 0, page.errors[0]);
+  await ctx.close(); }
+// ---------- Gary's Dream respects "Screen shake: off" (review) ----------
+{ const peak = async shakeOn => { const save = JSON.parse(JSON.stringify(b30)); save.settings.shake = shakeOn; const { ctx, page } = await openWith(save);
+    await startLevel(page, 0);
+    const r = await page.evaluate(async () => { const g = window.__hml(); startWave(g); for (let i = 0; i < 3; i++) spawn(g, 'rat', 60 + i * 20, 0); g.meter = 100; const fired = unleash(g); let top = 0, flash = 0;
+      const t0 = performance.now(); while (performance.now() - t0 < 700) { await new Promise(requestAnimationFrame); const p = window.__hmlFx(); top = Math.max(top, p.shake); flash = Math.max(flash, p.flash); } return { fired, top, flash }; });
+    await ctx.close(); return r; };
+  const off = await peak(false), on = await peak(true);
+  check('dream: with "Screen shake" off the Dream doesn’t shake the board (it ignored the setting); the flash stays, and with it on it still shakes', off.fired && on.fired && off.top === 0 && off.flash > 0 && on.top >= 6, JSON.stringify({ off, on })); }
 
 // ---------- picture quality comes back up between levels ----------
 { const { ctx, page } = await openWith(b30, Object.assign({}, VIEWPORTS.se, { deviceScaleFactor: 2 }));
