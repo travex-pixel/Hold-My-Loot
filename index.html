@@ -143,8 +143,8 @@ body {
 #cv { display: block; touch-action: none; border-radius: 18px; box-shadow: 0 10px 30px rgba(50,40,25,.25), 0 0 0 1.5px rgba(120,95,60,.25); }
 
 /* toasts stack with transforms, not layout, so a new one never shifts the page (CLS) */
-#toasts { position: absolute; left: 50%; bottom: calc(13% + 12px); transform: translateX(-50%); width: min(90%, 370px); height: 0; pointer-events: none; z-index: 3; }
-#toasts .toast { position: absolute; left: 0; right: 0; bottom: 0; }
+#toasts { position: absolute; left: 50%; top: 50px; transform: translateX(-50%); width: min(90%, 370px); height: 0; pointer-events: none; z-index: 3; }
+#toasts .toast { position: absolute; left: 0; right: 0; top: 0; }   /* at the top of the board: they used to sit on the road in front of Gary, hiding the thieves */
 /* loot stolen: the pile meter flashes red and shakes, so a theft is seen where the count is */
 .pilewrap.hit { animation: pilehit .6s; } @keyframes pilehit { 0%, 100% { transform: none; } 15% { transform: translateX(-4px); color: #C0392B; } 35% { transform: translateX(4px); color: #C0392B; } 55% { transform: translateX(-2px); } }
 @media (prefers-reduced-motion: reduce) { .pilewrap.hit { animation: none; color: #C0392B; } }
@@ -167,12 +167,12 @@ html, body { overscroll-behavior: none; } #modalCard, #sheet, #deskInfo { oversc
 .toast.bad { background: #FBE1DA; border-color: #E7B0A4; }
 .toast.rare { background: #EFE3FA; border-color: #CDB4EA; }
 .toast.out { opacity: 0; }
-#stage.boss #toasts { bottom: 46px; }
+#stage.boss #toasts { top: 50px; }
 
-#bossbar { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); width: min(84%, 320px); z-index: 2; pointer-events: none; }
-#bossname { font-family: Fraunces, Georgia, serif; font-weight: 800; font-size: 13.5px; color: #FFF9EC; text-shadow: 0 1px 3px rgba(40,25,15,.8), 0 0 2px rgba(40,25,15,.8); margin: 0 0 3px 4px; }
-.bosstrack { height: 11px; background: rgba(255,249,236,.85); border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1.5px rgba(60,40,30,.5); }
-#bossfill { display: block; height: 100%; background: linear-gradient(#F08A72, #C9574A); width: 100%; transition: width .15s; }
+#bossbar { position: absolute; left: 50%; top: 5px; transform: translateX(-50%); width: min(90%, 336px); z-index: 2; pointer-events: none; }   /* a slim bar along the top edge: it used to sit over Gary and the pile for the whole fight */
+#bossname { position: absolute; left: 0; right: 0; top: 0; z-index: 1; text-align: center; font-family: Fraunces, Georgia, serif; font-weight: 800; font-size: 12px; line-height: 17px; color: #3B2F2A; text-shadow: 0 0 3px #FFF9EC, 0 0 2px #FFF9EC; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 8px; }
+.bosstrack { height: 17px; background: rgba(255,249,236,.9); border-radius: 9px; overflow: hidden; box-shadow: 0 0 0 1.5px rgba(60,40,30,.5); }
+#bossfill { display: block; height: 100%; background: linear-gradient(#F6A28C, #E0705E); width: 100%; transition: width .15s; }
 
 #bar { display: grid; grid-template-columns: 1.25fr .8fr .55fr 1.35fr; gap: 6px; margin: 6px 8px 8px; }
 .btn {
@@ -527,6 +527,9 @@ button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px 
 #coach .cring { display: none; position: absolute; left: 50%; bottom: -34px; width: 54px; height: 30px; margin-left: -27px; border: 3px solid #FFE07A; border-radius: 50%; animation: cring 1s ease-out infinite; }
 #coach.ring .cring { display: block; }
 /* inside a sheet the coach talks from outside it, so the sheet's own words stay readable, and the thing to tap glows */
+#coach.oncard { visibility: hidden; }   /* the label is drawn on the glowing card instead (it used to float where it could look like it meant the card below) */
+#sheet .bcard.coachme { overflow: visible; }
+#sheet .bcard.coachme::after { content: attr(data-coach); position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); background: #3B2F2A; color: #FFF6E2; font: 900 12.5px Nunito, sans-serif; letter-spacing: .3px; padding: 3px 10px; border-radius: 12px; white-space: nowrap; z-index: 4; box-shadow: 0 4px 10px rgba(40,30,20,.35); pointer-events: none; }
 #coach.below { transform: translate(-50%, 0); flex-direction: column-reverse; }
 #coach.below i { border-top: 0; border-bottom: 14px solid #3B2F2A; margin-top: 0; margin-bottom: -1px; }
 #sheet .coachme { box-shadow: 0 0 0 3px #FFE07A, 0 0 16px 4px rgba(255,190,40,.75); animation: coachglow 1s ease-in-out infinite; position: relative; z-index: 1; }
@@ -2462,6 +2465,13 @@ function damage(G, e, amt, o) {
     for (let i = 0; i < 2; i++) { const r = spawn(G, 'rat', Math.max(0, e.d - 12 - i * 12), e.pi); r.hp = r.maxHp = Math.round(r.maxHp * .8); }
     fx(G, 'pop', { x: e.x, y: e.y - 34, text: 'Kevin is embarrassed', col: '#C8402A', big: true });
   }
+  if (e.type === 'kevin' && e.hp > 0 && !e.mini) {
+    const ph = e.hp <= e.maxHp * .33 ? 2 : e.hp <= e.maxHp * .66 ? 1 : 0;
+    if (ph > (e.phase || 0)) {
+      e.phase = ph; ev(G, 'say', { x: e.x, y: e.y - e.r - 26, txt: ph === 1 ? 'Lads! LADS!' : 'Right. NOW it\u2019s weird.', dur: 2.4 });
+      if (G.taster) { const r = spawn(G, 'rat', Math.max(0, e.d - 14), e.pi); r.hp = r.maxHp = Math.max(1, Math.round(r.maxHp * .6)); }
+    }
+  }
   if (e.type === 'stack') {
     while (e.hp > 0 && e.hp <= e.nextShed) {
       e.nextShed -= e.maxHp * .1;
@@ -2494,7 +2504,7 @@ function kill(G, e, src) {
   if (src) {
     const xp = Math.max(2, Math.round(e.maxHp / 7));
     G.xp[src] += xp;
-    fx(G, 'pop', { x: e.x, y: e.y - 12, text: '+' + xp + ' ' + SKILL_NAMES[src], col: '#3B2F2A' });
+    if (g > 0) fx(G, 'pop', { x: e.x, y: e.y - 12, text: '+' + g, col: '#B7791F', coin: true });   // was "+12 Chucking" on every kill
   }
   if (e.grab) { const l = G.loot.find(l => l.id === e.grab.lid); if (l) l.claimed = 0; e.grab = null; }
   if (e.carry) { dropLoot(G, e, e.carry); G.gold += 10; }
@@ -2758,7 +2768,7 @@ function update(G, dt) {
       const n = e.steal + (e.carry && e.type !== 'pantsalot' ? 1 : 0) + (e.type === 'pantsalot' ? e.items : 0);
       G.pile -= n; G.stats.itemsLost += n; G.stats.waveLost[G.wave - 1] = (G.stats.waveLost[G.wave - 1] || 0) + n;
       e.dead = true; G.enemies.splice(G.enemies.indexOf(e), 1);
-      fx(G, 'steal', { n }); fx(G, 'shake', { m: 3 });
+      fx(G, 'steal', { n, ghost: Object.assign({}, e, { dead: false, hit: 0 }) }); fx(G, 'shake', { m: 5 });
       ev(G, 'stolen', { name: e.name, n, carry: e.carry }); G.stats.stolenBy = G.stats.stolenBy || {}; G.stats.stolenBy[e.type] = (G.stats.stolenBy[e.type] || 0) + n;
       checkLose(G);
       if (G.over) return;
@@ -3709,7 +3719,7 @@ const R = (function () {
   };
   let ctx, W, H, scale = 1, dpr = 1, bgCanvas = null, bgKey = '';
   const parts = [], pops = [], flyers = [], towerAnim = {}, labelBoxes = [], nums = [];
-  let hitstop = 0, flash = 0; const trails = new WeakMap();
+  let hitstop = 0, flash = 0, dreamL = 1; const trails = new WeakMap();
   const snd = (n, a) => { if (typeof SFX !== 'undefined') SFX.play(n, a); };
   const RAINBOW = ['#FF5A5F', '#FF9F43', '#FECA57', '#4CD964', '#38B6FF', '#8E7CFF', '#FF6FD8'];
   const CHUNKS = { '👢': ['#8B5A2B', '#6B4423'], '🧱': ['#D2693C', '#B5502C'], '🐟': ['#6FB6E0', '#BFE6FA'], '🥫': ['#D94B3B', '#E8E8E8'], '🪑': ['#B5884F', '#8E6A3C'], '🍉': ['#E8505B', '#5BBF4A', '#FFFFFF'], '📺': ['#555555', '#9AD0F5'] };
@@ -3908,6 +3918,7 @@ const R = (function () {
   function burst(x, y, n, o) { for (let i = 0; i < n; i++) { const an = Math.random() * Math.PI * 2, sp = (o.sp || 40) * (.5 + Math.random()); P(Object.assign({}, o, { x, y, vx: Math.cos(an) * sp, vy: Math.sin(an) * sp - (o.up || 0), rot: Math.random() * 6, vr: (Math.random() - .5) * 8, col: Array.isArray(o.col) ? o.col[Math.floor(Math.random() * o.col.length)] : o.col })); } }
   // Labels born on the same spot read as a smudge ("SYNERGY / BONK! / +5 Bonking" in one heap), so a new one is
   // lifted clear of any fresh label already there.
+  const thieves = [];
   function pop(x, y, txt, col, big) {
     for (let k = 0; k < 4; k++) { if (!pops.some(p => p.t < .5 && Math.abs(p.x - x) < 64 && Math.abs(p.y - p.t * 24 - y) < 12)) break; y -= 13; }
     pops.push({ x, y, txt, col, big, t: 0 });
@@ -3995,7 +4006,8 @@ const R = (function () {
         case 'gate': snd('gate'); hintGate = false; burst(G.map.gate.x, G.map.gate.y, 6, { kind: 'dust', col: ['#E8D9B8'], sp: 30, life: .4, size: 3 }); break;
         case 'swing': snd('bigwhoosh'); garySwing = 1; garySwingL = f.L || 1; burst(GARY.x, GARY.y - 20, 18, { kind: 'star', col: ['#FFFFFF', '#FFE58A', '#BFE3FF'], sp: 120, life: .7, size: 3 }); break;
         case 'roll': snd('boing'); garyRoll = 1; P({ kind: 'junk', x: GARY.x + 10, y: GARY.y - 18, vx: 70, vy: -100, g: 300, vr: 9, life: 1, icon: '🩴', size: 13 }); break;
-        case 'steal': snd('steal'); for (let i = 0; i < f.n; i++) P({ kind: 'gem', x: GARY.x + (Math.random() - .5) * 30, y: GARY.y - 14, vx: (Math.random() - .5) * 160, vy: -140 - Math.random() * 60, g: 260, vr: 10, life: .9, size: 5, col: ['#F2C14E', '#E0645A', '#5C9BE0', '#A66BE0'][i % 4] }); break;
+        case 'steal': snd('steal'); pop(GARY.x, GARY.y - 82, '-' + f.n + (f.n > 1 ? ' ITEMS!' : ' ITEM!'), '#C0392B', true); if (!reduced) flash = Math.max(flash, .12);
+          if (f.ghost && thieves.length < 6) thieves.push({ e: f.ghost, t: 0, dir: f.ghost.x < W / 2 ? -1 : 1, col: ['#F2C14E', '#E0645A', '#5C9BE0', '#A66BE0'][thieves.length % 4] }); for (let i = 0; i < f.n; i++) P({ kind: 'gem', x: GARY.x + (Math.random() - .5) * 30, y: GARY.y - 14, vx: (Math.random() - .5) * 160, vy: -140 - Math.random() * 60, g: 260, vr: 10, life: .9, size: 5, col: ['#F2C14E', '#E0645A', '#5C9BE0', '#A66BE0'][i % 4] }); break;
         case 'shake': if (settings.shake && !reduced) shake = Math.max(shake, f.m); break;
         case 'smash':
           snd('smash'); if (f.fire) snd('fwoomp');
@@ -4009,8 +4021,7 @@ const R = (function () {
         case 'dream': {
           dreamT = 1.4; dreamId = f.id; snd('dream');
           const D = DREAMS[f.id];
-          pop(W / 2, 120, D.name.toUpperCase() + (f.L > 1 ? ' Lv' + f.L : '') + '!', f.L >= 5 ? '#E5533D' : '#6C5CE0', true);
-          if (!reduced) flash = Math.max(flash, f.L >= 5 ? .35 : .2);
+          dreamL = f.L; hitstop = Math.max(hitstop, .14); if (!reduced) { flash = Math.max(flash, f.L >= 5 ? .4 : .28); shake = Math.max(shake, 7); }
           for (let k = 0; k < 12; k++) P({ kind: 'pz', x: GARY.x + (Math.random() - .5) * 60, y: GARY.y - 20, vx: (Math.random() - .5) * 60, vy: -60 - Math.random() * 60, life: 1.4, size: 10 + Math.random() * 10, col: f.L >= 5 ? RAINBOW[k % RAINBOW.length] : '#8E7CFF' });
           if (f.id === 'swing' && f.L >= 5) P({ kind: 'ghostsword', x: 0, y: 0, life: .8 });
           if (f.id === 'rain') snd('rain');
@@ -5396,7 +5407,7 @@ const R = (function () {
     if (mainHooked !== c.canvas) { mainHooked = c.canvas; try { c.canvas.addEventListener('contextrestored', () => { bgKey = ''; }); c.canvas.addEventListener('contextlost', () => { bgLostReport('main_contextlost'); }); } catch (e) {} }
     garyBoxers = !!(G && G.garyPantsless);
     ctx = c; W = opts.W; H = opts.H; scale = opts.scale; dpr = opts.dpr; settings = opts.settings || settings;
-    const now = performance.now() / 1000, dt = Math.min(.05, now - (lastT || now)) * (opts.paused ? 0 : opts.speed || 1); lastT = now;
+    const now = performance.now() / 1000, rdt = Math.min(.05, now - (lastT || now)), dt = rdt * (opts.paused ? 0 : opts.speed || 1); lastT = now; RDT = opts.paused ? 0 : rdt;
     const time = now;
     const map = G ? G.map : MAPS[opts.mapIdx || 0];
     const padMask = G ? map.pads.map((p, i) => G.towers[i] ? 1 : (G.padLock && G.padLock[i] ? (G.showLocks ? 2 : 3) : 0)).join('') : '';
@@ -5455,6 +5466,13 @@ const R = (function () {
     const ds = [];
     G.towers.forEach((t, i) => { if (t) ds.push({ y: map.pads[i][1], f: () => { towerDraw(G, t, i, map.pads[i][0], map.pads[i][1], time); if (i === opts.selPad) { ctx.beginPath(); ctx.ellipse(map.pads[i][0], map.pads[i][1] + 1, 24, 14, 0, 0, 7); ctx.lineWidth = 2.5; ctx.strokeStyle = '#F4C35A'; ctx.stroke(); } } }); });
     for (const e of G.enemies) if (!e.flyer) ds.push({ y: e.y, f: () => drawEnemy(G, e, time) });
+    // thieves on their way out: a hop on the spot, then off the side of the board holding what they took
+    for (let i = thieves.length - 1; i >= 0; i--) { const th = thieves[i]; th.t += dt; if (th.t > 1.5) { thieves.splice(i, 1); continue; }
+      if (th.t > .5) { th.e.x += th.dir * 130 * dt; th.e.y += 22 * dt; th.e.dx = th.dir; th.e.dy = 0; }
+      ds.push({ y: th.e.y, f: () => { ctx.save(); const hop = th.t < .5 ? -Math.abs(Math.sin(th.t * 12.6)) * 9 : -Math.abs(Math.sin(th.t * 16)) * 3; ctx.globalAlpha = Math.max(0, Math.min(1, (1.5 - th.t) / .3)); ctx.translate(0, hop);
+        try { drawEnemy(G, th.e, time); } catch (e2) {}
+        const gx = th.e.x, gy = th.e.y - (th.e.r || 8) * 2 - 9; ctx.fillStyle = th.col; ctx.strokeStyle = 'rgba(60,40,30,.6)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(gx, gy - 5); ctx.lineTo(gx + 4.5, gy); ctx.lineTo(gx, gy + 5); ctx.lineTo(gx - 4.5, gy); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.restore(); } }); }
     ds.sort((a, b) => a.y - b.y).forEach(d => d.f());
     for (const p of G.projs) {
       let tr = trails.get(p); if (!tr) { tr = []; trails.set(p, tr); }
@@ -5575,7 +5593,8 @@ const R = (function () {
       ctx.beginPath(); ctx.moveTo(bx + 1, by - 5); ctx.lineTo(bx - 3, by + 1); ctx.lineTo(bx, by + 1); ctx.lineTo(bx - 1, by + 5); ctx.lineTo(bx + 3, by - 1); ctx.lineTo(bx, by - 1); ctx.closePath(); ctx.fillStyle = '#3B2F2A'; ctx.fill();
     });
     previewBubbles(G);
-    if (dreamT > 0) { const a = Math.min(1, dreamT) * .45; const g = ctx.createRadialGradient(W / 2, H / 2, H * .25, W / 2, H / 2, H * .75); g.addColorStop(0, 'rgba(120,100,255,0)'); g.addColorStop(1, 'rgba(110,80,230,' + a + ')'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+    if (dreamT > 0) { const a = Math.min(1, dreamT) * .45; const g = ctx.createRadialGradient(W / 2, H / 2, H * .25, W / 2, H / 2, H * .75); g.addColorStop(0, 'rgba(120,100,255,0)'); g.addColorStop(1, 'rgba(110,80,230,' + a + ')'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      const D = DREAMS[dreamId]; if (D && dreamT > .2) { const k = Math.min(1, (1.4 - dreamT) / .16); ctx.globalAlpha = Math.min(1, (dreamT - .2) / .25); text(D.name.toUpperCase() + '!', W / 2, 158 - 10 * k, 15 + 13 * k, '#FFFFFF', { outline: 5, oc: dreamL >= 5 ? 'rgba(200,60,40,.95)' : 'rgba(84,62,190,.95)' }); ctx.globalAlpha = 1; } }
     if (G.enemies.some(e => e.frozen > 0)) { ctx.fillStyle = 'rgba(170,220,255,.16)'; ctx.fillRect(0, 0, W, H); }
     for (const n of nums) {
       const dur = n.crit ? 1.1 : .7, a = 1 - n.t / dur, rise = n.t * (n.crit ? 30 : 38) - (n.t < .12 ? 0 : 0);
@@ -5589,7 +5608,7 @@ const R = (function () {
       if (n.crit) { const w2 = ctx.measureText(txt).width; const g = ctx.createLinearGradient(nx - w2 / 2, 0, nx + w2 / 2, 0); RAINBOW.forEach((c, k) => g.addColorStop(k / (RAINBOW.length - 1), c)); ctx.fillStyle = g; } else ctx.fillStyle = n.col;
       ctx.fillText(txt, nx, ny); ctx.globalAlpha = 1;
     }
-    drawBubbles(dt);
+    drawBubbles();
     if (flash > 0) { ctx.fillStyle = 'rgba(255,255,255,' + flash + ')'; ctx.fillRect(0, 0, W, H); }
     if (G.combo >= 5 && G.t - G.lastKill < 1.3) {
       const k = 1 - (G.t - G.lastKill) / 1.3, s = 1 + Math.max(0, .12 - (G.t - G.lastKill)) * 3;
@@ -5637,14 +5656,14 @@ const R = (function () {
   function poke(type) { towerAnim[999] = { k: { chuck: 'throw', bonk: 'swingPan', nan: 'cast', sizzle: 'flip', pete: 'psy', banjo: 'gesture', bev: 'summon', rocco: 'windup', kev: 'charge', gav: 'lay', val: 'curse' }[type] || 'throw', dx: 1, dy: 0, t: 0, g: Math.floor(Math.random() * 8), mode: 'lob' }; }
   function tickPortraitAnim(dt) { const a = towerAnim[999]; if (a) a.t += dt; }
   // ---- speech bubbles over the battlefield ----
-  const bubbles = [];
-  function say(x, y, txt, dur) { if (bubbles.length > 3) bubbles.shift(); bubbles.push({ x, y, txt, t: 0, life: dur || 2.2 }); }
-  function drawBubbles(dt) {
-    for (const b of bubbles) b.t += dt;
+  const bubbles = []; let RDT = 0;
+  function say(x, y, txt, dur) { if (bubbles.length > 3) bubbles.shift(); bubbles.push({ x, y, txt, t: 0, life: Math.max(2, dur || 2.2) }); }
+  function drawBubbles() {
+    for (const b of bubbles) b.t += RDT;   // real seconds: a joke is readable at any game speed
     for (let i = bubbles.length - 1; i >= 0; i--) if (bubbles[i].t > bubbles[i].life) bubbles.splice(i, 1);
     for (const b of bubbles) {
       const a = Math.min(1, b.t / .12, (b.life - b.t) / .25), pop = 1 + Math.max(0, .15 - b.t) * 2;
-      ctx.font = '800 10.5px ' + FONT; const w = Math.min(190, ctx.measureText(b.txt).width + 16), h = 20;
+      ctx.font = '800 12px ' + FONT; const w = Math.min(236, ctx.measureText(b.txt).width + 18), h = 23;
       const x = Math.max(w / 2 + 4, Math.min(W - w / 2 - 4, b.x)), y = Math.max(h + 8, b.y - b.t * 4);
       ctx.save(); ctx.globalAlpha = Math.max(0, a); ctx.translate(x, y); ctx.scale(pop, pop);
       if (LITE) { rr(ctx, -w / 2, -h + 2, w, h, 10); ctx.fillStyle = 'rgba(40,30,20,.18)'; ctx.fill(); }
@@ -5658,7 +5677,7 @@ const R = (function () {
   }
   function fx2shake(m) { shake = Math.max(shake, m); }
   function banner2(a, b) { if (window.__hmlBanner) window.__hmlBanner(a, b); }
-  function reset() { bubbles.length = 0; dreamT = 0; freezeT = 0; nums.length = 0; flash = 0; hitstop = 0; parts.length = 0; pops.length = 0; flyers.length = 0; for (const k in towerAnim) delete towerAnim[k]; shake = 0; garySwing = 0; garyRoll = 0; hintGate = true; }
+  function reset() { bubbles.length = 0; dreamT = 0; freezeT = 0; nums.length = 0; flash = 0; hitstop = 0; parts.length = 0; pops.length = 0; flyers.length = 0; thieves.length = 0; for (const k in towerAnim) delete towerAnim[k]; shake = 0; garySwing = 0; garyRoll = 0; hintGate = true; }
   function tap(x, y) { P({ kind: 'ring', x, y, life: .3, size: 3, col: '#FFF6E2' }); }
   return { tap, setLite: v => { LITE = !!v; }, isLite: () => LITE, _bg: () => bgCanvas, frame, reset, celebrate, takeHitstop, portrait, garyPortrait, portraitWith, poke, tickPortraitAnim, say, invalidate: () => { bgKey = ''; } };
 })();
@@ -5988,7 +6007,7 @@ const R = (function () {
   let toldEarly = false, jobToasted = {}, jobTick = 0, bossOn = false, bannerTimer = 0;
   function banner(title, sub, kind) {
     const b = $('banner'); b.className = 'show ' + (kind || ''); b.innerHTML = '<b>' + title + '</b>' + (sub ? '<span>' + sub + '</span>' : '');
-    clearTimeout(bannerTimer); bannerTimer = setTimeout(() => { b.className = ''; }, kind === 'boss' ? 2800 : 1900);
+    clearTimeout(bannerTimer); bannerTimer = setTimeout(() => { b.className = ''; }, kind === 'boss' ? 3200 : 2400);
   }
   let lastHud = '', toldGrab = false, toldHat = false, lastSaved = null, homeMap = 0, pointerDown = false, storageOk = true;
 
@@ -6153,15 +6172,16 @@ const R = (function () {
 
   function buzz(ms) { try { if (meta.settings.haptics !== false && navigator.vibrate && !matchMedia('(prefers-reduced-motion: reduce)').matches) navigator.vibrate(ms); } catch (e) {} }
   // ---------- toasts ----------
-  function toast(msg, kind) {
-    const box = $('toasts'); const d = document.createElement('div');
-    d.className = 'toast' + (kind ? ' ' + kind : ''); d.textContent = msg; box.prepend(d);
+  function toast(msg, kind, key) {
+    const box = $('toasts'); let d = key ? box.querySelector('[data-key="' + key + '"]') : null;
+    if (d) { d.textContent = msg; d.classList.remove('out'); clearTimeout(d._t1); clearTimeout(d._t2); }   // same subject: update the one toast
+    else { d = document.createElement('div'); d.className = 'toast' + (kind ? ' ' + kind : ''); if (key) d.dataset.key = key; d.textContent = msg; box.prepend(d); }
     while (box.children.length > 2) box.lastChild.remove();
     stackToasts();
-    setTimeout(() => { d.classList.add('out'); setTimeout(() => { d.remove(); stackToasts(); }, 400); }, kind === 'big' ? 3400 : 2600);
+    d._t1 = setTimeout(() => { d.classList.add('out'); d._t2 = setTimeout(() => { d.remove(); stackToasts(); }, 400); }, kind === 'big' ? 3400 : 2600);
   }
   function stackToasts() {
-    let y = 0; for (const c of $('toasts').children) { c.style.transform = 'translateY(' + (-y) + 'px)'; y += c.offsetHeight + 5; }
+    let y = 0; for (const c of $('toasts').children) { c.style.transform = 'translateY(' + y + 'px)'; y += c.offsetHeight + 5; }
   }
 
   // ---------- events ----------
@@ -6173,14 +6193,18 @@ const R = (function () {
       else if (e.type === 'heist' && e.item.tier >= 2 && !G.moment) { G.moment = { k: 'heist', txt: 'A ' + e.base.split(' (')[0].split(',')[0] + ' stole ' + e.item.name + ' and wore it', pri: 1 }; }
       if (e.type === 'heist' && e.item.tier >= 2 && !G.taster) { const nowT = performance.now(); if (!(heistToastAt[e.item.name] > nowT - 8000)) { heistToastAt[e.item.name] = nowT; toast((Math.random() < .3 ? 'Nek minnit. ' : '') + e.base + ' grabbed ' + e.item.name + ' and is using it.', 'bad'); } }
       else if (e.type === 'stolen') { const pw = document.querySelector('.pilewrap'); if (pw) { pw.classList.remove('hit'); void pw.offsetWidth; pw.classList.add('hit'); } buzz(40); }
-      if (e.type === 'stolen') toast(e.carry ? 'Gone, with ' + e.carry.name + '. -' + e.n + ' from the pile.' : e.n + (e.n > 1 ? ' items' : ' item') + ' nicked from the pile.', 'bad');
+      if (e.type === 'stolen') { const lostW = G.stats.waveLost[G.wave - 1] || e.n, nowT = performance.now();
+        toast(lostW + (lostW > 1 ? ' items' : ' item') + ' nicked this wave.' + (e.carry ? ' One left wearing ' + e.carry.name + '.' : ''), 'bad', 'theft');
+        if (!meta.toldSpoon) { meta.toldSpoon = 1; garyMutterAt = nowT; R.say(GARY.x, GARY.y - 34, 'zzz... not me good spoon...', 3); }
+        else if (nowT - garyMutterAt > 6000 && G.pile > 0) { garyMutterAt = nowT; R.say(GARY.x, GARY.y - 34, GARY_MUTTERS[Math.floor(Math.random() * GARY_MUTTERS.length)], 2.4); } }
+      else if (e.type === 'say') R.say(e.x, e.y, e.txt, e.dur);
       else if (e.type === 'waveStart') { SFX.play('wave'); if (G.grace && G.waveCount === 3) { if (e.wave === 2) banner('Wave 2 of 3', 'Nice. One more, then the boss.', 'event'); else if (e.wave === 3) banner('BOSS WAVE', 'Kevin wants Gary\u2019s loot.', 'event'); } }
       else if (e.type === 'rareDrop') { SFX.play('rare'); toast(RARITY[e.item.tier].k + ' drop: ' + e.item.name, 'rare'); }
       else if (e.type === 'boss') { R.say(GARY.x, GARY.y - 34, 'zzz... five more minutes...', 2.4); trackEvent('boss_spawn', { boss: e.bt, level_id: G.map.id, wave: G.wave }); trackFirst('bossSeen', 'first_boss_encounter', { boss: e.bt, level_id: G.map.id }); SFX.play('boss'); const d = ENEMIES[e.bt]; const parts = d.intro.split('. '); banner(parts[0], parts.slice(1).join('. '), 'boss'); const drop = BOSS_ITEMS[e.bt]; setTimeout(() => toast(d.tip + (drop && !meta.stash[drop.name] ? ' Drops: ' + drop.icon + ' ' + drop.name + '.' : ''), 'big'), 2900); }
-      else if (e.type === 'bossDead') { slowMo = .9; const tw = G.towers.map((t, i) => t ? i : -1).filter(i => i >= 0); if (tw.length) { const p = G.map.pads[tw[Math.floor(Math.random() * tw.length)]]; R.say(p[0], p[1] - 52, ['Get wrecked.', 'Bye!', 'Easy.', 'Too easy.', 'And stay down.'][Math.floor(Math.random() * 5)], 1.8); }
+      else if (e.type === 'bossDead') { slowMo = 1.1; bossDownAt = performance.now(); const tw = G.towers.map((t, i) => t ? i : -1).filter(i => i >= 0); if (tw.length) { const p = G.map.pads[tw[Math.floor(Math.random() * tw.length)]]; R.say(p[0], p[1] - 52, ['Get wrecked.', 'Bye!', 'Easy.', 'Too easy.', 'And stay down.'][Math.floor(Math.random() * 5)], 1.8); }
         setTimeout(() => { if (G && !G.over) R.say(GARY.x, GARY.y - 34, ['zzz... good job, team...', '*rolls over*', 'mmm... loot...', 'zzz... was that thunder?', 'zzz... no officer, I live here...', 'zzz... tell \u2019em they\u2019re dreamin\u2019...'][Math.floor(Math.random() * 6)], 2); }, 1400);
         trackEvent('boss_defeat', { boss: e.bt, level_id: G.map.id, wave: G.wave }); trackFirst('bossDown', 'first_boss_defeated', { boss: e.bt, level_id: G.map.id }); if (!G.over) SFX.sting('bossdown'); banner(ENEMIES[e.bt].name.split(',')[0] + ' is down!', 'Loot everywhere.', 'win'); }
-      else if (e.type === 'perfect') { if (Math.random() < .35) { const tw = G.towers.map((t, i) => t ? i : -1).filter(i => i >= 0); if (tw.length) { const p = G.map.pads[tw[Math.floor(Math.random() * tw.length)]]; R.say(p[0], p[1] - 52, ['Didn\u2019t even break a sweat.', 'Too easy.', 'Is that all?', 'Smoko?', 'How good is that.', 'Yeah the boys.'][Math.floor(Math.random() * 6)], 1.8); } } SFX.play('perfect'); banner('PERFECT DEFENCE', '+' + e.bonus + ' gold, a Dream Shard and dream charge', 'perfect'); }
+      else if (e.type === 'perfect') { if (Math.random() < .35) { const tw = G.towers.map((t, i) => t ? i : -1).filter(i => i >= 0); if (tw.length) { const p = G.map.pads[tw[Math.floor(Math.random() * tw.length)]]; R.say(p[0], p[1] - 52, ['Didn\u2019t even break a sweat.', 'Too easy.', 'Is that all?', 'Smoko?', 'How good is that.', 'Yeah the boys.'][Math.floor(Math.random() * 6)], 1.8); } } SFX.play('perfect'); if (G.stats.perfects <= 1 && performance.now() - bossDownAt > 2600) banner('PERFECT DEFENCE', 'Nothing stolen: +' + e.bonus + ' gold bonus, a Dream Shard and dream charge', 'perfect'); }   // the big card once a level; after that the pop by Gary says it
       else if (e.type === 'synergy' && e.first) toast('New synergy: ' + SYNERGIES.find(s => s.id === e.id).name + '. ' + SYNERGIES.find(s => s.id === e.id).desc, 'rare');
       else if (e.type === 'dreamReady') { SFX.play('ready'); if (!toldDream && !tutOn()) { toldDream = true; toast('Gary\u2019s dream is ready. Tap UNLEASH when it counts.', 'big'); } }
       else if (e.type === 'event') { SFX.play('event'); const E = EVENTS.find(x => x.id === e.id); banner(E.name, E.desc, 'event'); }
@@ -6200,7 +6224,7 @@ const R = (function () {
       else if (e.type === 'chug') toast('Chrisso drank a whisky puddle. He feels great. Keep Jezza\u2019s puddles off his path.', 'bad');
       else if (e.type === 'elite') { if (e.tt === 'banjo') setTimeout(() => SFX.sting('banjo'), 1800); banner('ELITE', ELITE_TITLE[e.tt], 'elite'); setTimeout(() => toast(ELITE_DESC[e.tt], 'rare'), 2200); }
       else if (e.type === 'ultimate') toast('ULTIMATE unlocked: ' + TIER_NOTES[e.tt][3].replace('ULTIMATE: ', '') + '!', 'rare');
-      else if (e.type === 'levelUp') toast('Level up! ' + SKILL_NAMES[e.s] + ' ' + e.L + '. Your crew just got better.', 'rare');
+      else if (e.type === 'levelUp') { const ti = G.towers.findIndex(t => t && TOWERS[t.type].skill === e.s); if (ti >= 0) { const p = G.map.pads[ti]; R.say(p[0], p[1] - 52, '\u2b06 ' + SKILL_NAMES[e.s] + ' ' + e.L + '!', 2.2); } else toast('Level up! ' + SKILL_NAMES[e.s] + ' ' + e.L + '.', 'rare', 'lvl'); SFX.play('pick'); }
       else if (e.type === 'poke') toast(e.ok ? 'Gary swung his sword in his sleep.' : 'Gary rolled over and knocked his thong off the pile.', e.ok ? 'rare' : 'bad');
       else if (e.type === 'waveEnd') { if (!(G.grace && e.wave <= 2)) G.draftDue = { wave: e.wave, bonus: e.bonus }; saveRun(); dareCheck();
         trackEvent('wave_complete', { level_id: G.map.id, chapter: G.map.chapter || 1, mode: G.mode, wave: e.wave, perfect: !!e.perfect, kept: G.pile, towers: G.towers.filter(Boolean).length, secs: Math.round(G.t), first_run: !!G.grace });
@@ -6210,7 +6234,7 @@ const R = (function () {
         const mus = meta.settings.music !== false;
         if (G.won) { R.say(GARY.x, GARY.y - 34, '...did I miss anything?', 2); R.celebrate(); if (mus) SFX.sting('victory', 'menu'); else SFX.play('win'); }
         else { if (mus) SFX.sting('defeat', 'menu'); else SFX.play('lose'); }
-        setTimeout(showResults, G.won ? 1400 : 1500);
+        setTimeout(showResults, G.won ? (performance.now() - bossDownAt < 1500 ? 2900 : 1400) : 1500);   // let "X is down!" and Gary's line land first
       }
     }
     jobTick -= 1;
@@ -7063,7 +7087,8 @@ const R = (function () {
   }
   let autoAt = 0;
   window.__hmlBanner = (a, b) => { try { banner(a, b, 'event'); } catch (e) {} };
-  const heistToastAt = {}; let sessionWins = 0, toldTomorrow = false;
+  const heistToastAt = {}; let sessionWins = 0, toldTomorrow = false, garyMutterAt = 0, bossDownAt = 0;
+  const GARY_MUTTERS = ['zzz... oi...', 'zzz... put it back...', 'zzz... that\u2019s me nan\u2019s...', 'zzz... I\u2019ll sort it after smoko...', 'zzz... who took me thong...', 'zzz... I was using that...'];
   let toldStorage = false, toldSoggy = false, toldDream = false, toldCredit = false, lastSheetR = 0, toldAbility = false;
   function mapHint() {
     const m = G.map;
@@ -7092,7 +7117,7 @@ const R = (function () {
   const mousey = (() => { try { return matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (e) { return false; } })();
   function showCoach(pt, label, ring, below) {
     if (!below || !below.el) markCoach(null);
-    const c = $('coach'); c.hidden = false; c.classList.toggle('below', !!(below && below.under));
+    const c = $('coach'); c.hidden = false; c.classList.toggle('below', !!(below && below.under)); c.classList.toggle('oncard', !!(below && below.el && below.el.classList.contains('bcard')));
     c.style.left = Math.round(pt.x) + 'px'; c.style.top = Math.round(pt.y) + 'px';
     if (mousey) label = label.replace(/\bTAP\b/g, 'CLICK').replace(/\bTap\b/g, 'Click');   // say what the player actually does
     c.querySelector('b').textContent = label; c.classList.toggle('ring', !!ring);
@@ -7102,7 +7127,7 @@ const R = (function () {
   function markCoach(el) { if (coachedEl === el) return; if (coachedEl) coachedEl.classList.remove('coachme'); coachedEl = el; if (el) el.classList.add('coachme'); }
   // point at something in the sheet without covering the sheet: the bubble sits just outside it, the target glows
   function coachSheet(el, label) {
-    markCoach(el);
+    markCoach(el); if (el.classList.contains('bcard')) el.dataset.coach = mousey ? label.replace(/\bTap\b/g, 'Click') : label;
     const r = el.getBoundingClientRect(), sr = $('sheet').getBoundingClientRect(), x = r.left + r.width / 2;
     if (sr.top + sr.height / 2 > innerHeight / 2) return showCoach({ x, y: sr.top - 2 }, label, false, { el });
     return showCoach({ x, y: sr.bottom + 2 }, label, false, { el, under: true });
@@ -7166,6 +7191,13 @@ const R = (function () {
     G.towers.forEach((t, i) => { if (!t) return; const c = upgradeCost(G, i); if (c == null || G.gold < c || ultLocked(G, i)) return; const k = t.tier * 100 + order.indexOf(i); if (k < bk) { bk = k; best = t; } });
     return best;
   }
+  // the card the coach points at: the first of `prefs` the player can afford and that reaches the road from this
+  // pallet and isn't on the field yet; otherwise the first card they can afford
+  function coachCard(prefs) {
+    const s = $('sheet'), have = new Set(G.towers.filter(Boolean).map(t => t.type));
+    for (const k of prefs) { const el = s.querySelector('.bcard[data-build="' + k + '"]:not(.poor):not(.far)'); if (el && !have.has(k)) return el; }
+    return s.querySelector('.bcard:not(.poor):not(.far)');
+  }
   function tutTick() {
     if (!tutOn()) { if (!dreamHint() && !earlyCoach()) hideCoach(); return; }
     if (!$('modal').hidden || G.over || paused) { hideCoach(); return; }
@@ -7194,7 +7226,7 @@ const R = (function () {
     }
     if (step === 'build2') {
       if (towers.length >= 2 || G.wave > 1 || (G.wave >= 1 && !G.waveActive && !G.taster)) return tutDone('build2');
-      if (sheetMode === 'build') { const el = $('sheet').querySelector('.bcard:not(.poor):not(.far)'); if (el) return coachSheet(el, 'Another one!'); return hideCoach(); }
+      if (sheetMode === 'build') { const el = coachCard(['bonk', 'nan']); if (el) return coachSheet(el, el.dataset.build === 'chuck' ? 'Another one!' : 'Try ' + ((CREW[el.dataset.build] || {}).n || 'this one') + '!'); return hideCoach(); }
       if (sheetMode) return hideCoach();
       const cheapest = Math.min(...(G.crew || ['chuck']).map(k => towerCost(G, k)));
       if (G.gold < cheapest) return hideCoach();
@@ -7207,7 +7239,7 @@ const R = (function () {
       // the bottom of the road is where Kevin gets through: send the third hire there
       if (towers.length >= 3 || !G.taster || G.wave >= 3) return tutDone('guard');
       if (G.wave < 2) return hideCoach();
-      if (sheetMode === 'build') { const el = $('sheet').querySelector('.bcard:not(.poor):not(.far)'); if (el) return coachSheet(el, 'This one!'); return hideCoach(); }
+      if (sheetMode === 'build') { const el = coachCard(['nan', 'bonk']); if (el) return coachSheet(el, 'This one!'); return hideCoach(); }
       if (sheetMode) return hideCoach();
       const cheapest = Math.min(...(G.crew || ['chuck']).map(k => towerCost(G, k)));
       if (G.gold < cheapest) return hideCoach();
@@ -7264,7 +7296,7 @@ const R = (function () {
       const c = cards[+b.dataset.i]; applyCard(G, c); if (!head) G.draftDue = null;
       if (head && head.k < head.n) return showDraft(wave, bonus, true, { k: head.k + 1, n: head.n });
       closeModal(); state = 'play'; lastHud = ''; saveRun();
-      toast(head ? 'Wave ' + (wave + 1) + ' next. Hire your crew, then tap Start wave.' : c.name + '. Tap Start wave when ready.', head ? 'big' : undefined);
+      toast(head ? 'Wave ' + (wave + 1) + ' next. Hire your crew, then tap Start wave.' : c.name + ((meta.toldStartN = (meta.toldStartN || 0) + 1) <= 2 ? '. Tap Start wave when ready.' : '.'), head ? 'big' : undefined);
     });
   }
 
