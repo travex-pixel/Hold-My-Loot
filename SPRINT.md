@@ -71,7 +71,9 @@ as such. The two things only a person can confirm are listed under "Not verified
 | The owed bonus pick opened half a second after Continue, so Start wave could get in first | It opens immediately | sprint.mjs |
 | Gary's waking line lower-cased "I"; the Weekend share button said "Dare a mate" with no link to send | Both fixed | by reading |
 
-PLACEHOLDER_MUTATION
+Each of the first seven fixes (eight code changes, counting the saved rerolls separately) was reverted on its own
+and the suite re-run. All eight reverts were caught by the check named above, so the checks test the fix and not
+something next to it.
 
 PLACEHOLDER_PLAYTEST
 
