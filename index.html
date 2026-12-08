@@ -114,13 +114,17 @@ body {
 }
 #app { height: 100%; max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; position: relative; }
 
+/* long-press on the HUD or a button must not select text or pop the iOS callout mid-game */
+#hud, #bar, #stage, .btn, .mode, .level, .dcard, .bcard { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+@media (max-width: 380px) { .pilewrap > span:nth-child(2) { display: none; } .gold { font-size: 16.5px; } #hud #wave { font-size: 14.5px; } #hud { gap: 6px; } }   /* at 320 px the wave label was cut to "W…" */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-iteration-count: 1 !important; } }   /* no looping wiggles; one-off entrances still play */
 #hud {
   display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 8px;
   margin: 8px 8px 6px; padding: 5px 8px 5px 5px;
   background: var(--paper); border: 1.5px solid var(--line); border-radius: 22px;
   box-shadow: 0 4px 14px rgba(60,45,25,.14);
 }
-#menuBtn { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--paper2); display: grid; place-content: center; gap: 3.5px; cursor: pointer; padding: 0; }
+#menuBtn { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--paper2); display: grid; place-content: center; gap: 3.5px; cursor: pointer; padding: 0; }
 #menuBtn i { display: block; width: 16px; height: 2.2px; border-radius: 2px; background: var(--ink); }
 #menuBtn:disabled { opacity: .45; }
 .gold { font-weight: 900; font-size: 18px; display: flex; align-items: center; gap: 5px; }
@@ -177,7 +181,7 @@ html, body { overscroll-behavior: none; } #modalCard, #sheet, #deskInfo { oversc
   box-shadow: 0 3px 0 var(--line), 0 6px 14px rgba(60,45,25,.10); cursor: pointer; transition: transform .06s, box-shadow .06s;
 }
 .btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
-.btn:disabled { opacity: .5; cursor: default; }
+.btn:disabled { opacity: .62; cursor: default; }   /* was .5: the wave counter on the disabled Start button was 2.6:1 */
 .btn.primary { background: linear-gradient(#FFD67A, var(--honey)); border-color: var(--honey-d); box-shadow: 0 3px 0 var(--honey-d), 0 6px 14px rgba(180,120,30,.2); }
 .btn.danger { background: #FBE1DA; border-color: #E2A698; box-shadow: 0 3px 0 #E2A698; }
 .btn.big { font-size: 17px; min-height: 50px; }
@@ -3185,7 +3189,7 @@ function applyCard(G, card) { G.cards.push(card.id); card.apply(G); }
 
 // ---------- save / resume (between waves only) ----------
 function snapshot(G) {
-  return { v: 4, week: G.week, wk: G.wk ? JSON.parse(JSON.stringify(G.wk)) : undefined, bossKills: G.bossKills || 0, bossKilled: G.bossKilled || null, dare: G.dare ? dareEncode(G.dare) : undefined, runMods: G.runMods, meter: G.meter, lastWaveCleared: G.lastWaveCleared, map: G.mapIdx, mode: G.mode, daily: G.daily, wave: G.wave, gold: G.gold, pile: G.pile, pileMax: G.pileMax, pokes: G.pokes, cards: G.cards.slice(),
+  return { v: 4, week: G.week, wk: G.wk ? JSON.parse(JSON.stringify(G.wk)) : undefined, bossKills: G.bossKills || 0, bossKilled: G.bossKilled || null, draftDue: G.draftDue || undefined, dare: G.dare ? dareEncode(G.dare) : undefined, runMods: G.runMods, meter: G.meter, lastWaveCleared: G.lastWaveCleared, map: G.mapIdx, mode: G.mode, daily: G.daily, wave: G.wave, gold: G.gold, pile: G.pile, pileMax: G.pileMax, pokes: G.pokes, cards: G.cards.slice(),
     mods: Object.assign({}, G.mods), stats: JSON.parse(JSON.stringify(G.stats)), xp: Object.assign({}, G.xp), gate: G.gate, t: G.t,
     towers: G.towers.map(t => t ? Object.assign({ type: t.type, tier: t.tier, spent: t.spent }, t.aim ? { aim: t.aim } : null, t.ot ? { ot: t.ot } : null) : null) };
 }
@@ -3197,6 +3201,7 @@ function restoreRun(meta, s) {
   for (const k of SKILLS) { const L = levelInfo((meta.xp[k] || 0) + G.xp[k]).L; G.runL[k] = L; G.skillMult[k] = 1 + .03 * (L - 1); }
   G.meter = s.meter || 0; G.lastWaveCleared = s.lastWaveCleared || s.wave;
   if (s.dare) { const d = dareDecode(s.dare); if (d) G.dare = d; }
+  if (s.draftDue && s.draftDue.wave === s.wave && s.wave > 0) G.draftDue = { wave: s.wave, bonus: Math.max(0, Math.min(9999, +s.draftDue.bonus || 0)) };   // a bonus pick was still owed
   if (s.bossKills > 0) G.bossKills = Math.min(99, s.bossKills | 0); if (typeof s.bossKilled === 'string' && ENEMIES[s.bossKilled]) G.bossKilled = s.bossKilled;
   if (G.mode === 'endless') { seedLongNap(G, s.week > 0 ? s.week : weekKey()); burnWaves(G, s.wave); }   // same waves as everyone after Continue
   for (const sk of (G.map.sinks || [])) if (sk.w <= s.wave) G.closed[sk.path] = true;
@@ -6197,7 +6202,7 @@ const R = (function () {
       else if (e.type === 'ultimate') toast('ULTIMATE unlocked: ' + TIER_NOTES[e.tt][3].replace('ULTIMATE: ', '') + '!', 'rare');
       else if (e.type === 'levelUp') toast('Level up! ' + SKILL_NAMES[e.s] + ' ' + e.L + '. Your crew just got better.', 'rare');
       else if (e.type === 'poke') toast(e.ok ? 'Gary swung his sword in his sleep.' : 'Gary rolled over and knocked his thong off the pile.', e.ok ? 'rare' : 'bad');
-      else if (e.type === 'waveEnd') { saveRun(); dareCheck();
+      else if (e.type === 'waveEnd') { if (!(G.grace && e.wave <= 2)) G.draftDue = { wave: e.wave, bonus: e.bonus }; saveRun(); dareCheck();
         trackEvent('wave_complete', { level_id: G.map.id, chapter: G.map.chapter || 1, mode: G.mode, wave: e.wave, perfect: !!e.perfect, kept: G.pile, towers: G.towers.filter(Boolean).length, secs: Math.round(G.t), first_run: !!G.grace });
         if (e.wave === 1 && !storageWorks() && !toldStorage) { toldStorage = true; toast(window.HML_PORTAL ? 'Heads up: this browser isn\u2019t saving your progress. Allow site data or leave private browsing to keep it.' : 'Heads up: this browser isn\u2019t saving your progress. Open holdmyloot.com in Chrome or Safari to keep it.', 'bad'); } if (G.grace && e.wave <= 2) { lastHud = ''; } else setTimeout(() => showDraft(e.wave, e.bonus), 550); }
       else if (e.type === 'dream') { /* visuals in renderer */ }
@@ -7053,6 +7058,7 @@ const R = (function () {
     try { G = restoreRun(meta, run); G.crew = (run.crew && run.crew.length) ? run.crew : crewFor(G.mapIdx); G.fieldCrew = fieldCrew(); } catch (e) { clearRun(); showHome(); return; }
     homeMap = G.mapIdx; begin();
     if (run.between && G.wk) { G.over = true; G.won = true; G.wave = G.waveCount; return showLegDone(); }   // back at the relic pick
+    if (G.draftDue) { const dd = G.draftDue; setTimeout(() => { if (G && G.draftDue === dd && state === 'play') showDraft(dd.wave, dd.bonus); }, 500); return; }   // the pick they were owed when the app closed
     toast('Back on ' + G.map.name + '. Tap Start wave when ready.', 'big');
   }
   let autoAt = 0;
@@ -7228,7 +7234,7 @@ const R = (function () {
       return hideCoach();
     }
   }
-  function begin() { hideCoach(); SFX.music('game'); SFX.duck(false); toldDream = false; toldCredit = false; state = 'play'; paused = false; toldGrab = false; toldHat = false; jobToasted = {}; jobTick = 60; lastHud = ''; closeSheet(); R.reset(); $('toasts').innerHTML = ''; }
+  function begin() { if (window.__easeQuality) window.__easeQuality(); hideCoach(); SFX.music('game'); SFX.duck(false); toldDream = false; toldCredit = false; state = 'play'; paused = false; toldGrab = false; toldHat = false; jobToasted = {}; jobTick = 60; lastHud = ''; closeSheet(); R.reset(); $('toasts').innerHTML = ''; }
 
   function showMerchant() {
     if (!G || !G.merchant) return;
@@ -7255,7 +7261,7 @@ const R = (function () {
     $('modalCard').querySelectorAll('.dcard').forEach(b => b.onclick = ev => {
       if (!deliberate(ev, b)) return;
       SFX.play('pick');
-      const c = cards[+b.dataset.i]; applyCard(G, c);
+      const c = cards[+b.dataset.i]; applyCard(G, c); if (!head) G.draftDue = null;
       if (head && head.k < head.n) return showDraft(wave, bonus, true, { k: head.k + 1, n: head.n });
       closeModal(); state = 'play'; lastHud = ''; saveRun();
       toast(head ? 'Wave ' + (wave + 1) + ' next. Hire your crew, then tap Start wave.' : c.name + '. Tap Start wave when ready.', head ? 'big' : undefined);
@@ -7571,6 +7577,16 @@ const R = (function () {
   // ---------- loop ----------
   let last = performance.now(), slowMo = 0, perfAcc = 0, perfN = 0, slowStreak = 0, autoLite = /Firefox|FxiOS/.test(navigator.userAgent || ''), quality = autoLite ? 1 : 0, halfDraw = false, drawTick = 0;
   R.setLite(autoLite || !!meta.settings.smooth);
+  const baseQuality = quality;
+  function applyQuality() {
+    autoLite = quality >= 1; R.setLite(autoLite || !!meta.settings.smooth);
+    const cap = quality >= 2 ? 1.5 : 2; if (cap !== dprCap) { dprCap = cap; resize(); }
+    halfDraw = quality >= 3;
+  }
+  // One heavy wave used to leave the rest of the session at half frame rate. Each new level tries one stage better;
+  // if the phone still can't keep up, two slow measuring windows put it straight back.
+  window.__hmlQuality = q => { if (q != null) { quality = q; applyQuality(); } return { quality, halfDraw, dprCap, base: baseQuality }; };   // for tests
+  window.__easeQuality = () => { if (quality > baseQuality) { quality--; slowStreak = 0; perfAcc = 0; perfN = 0; applyQuality(); } };
   function frame(now) {
     try { frameBody(now); } catch (e) { window.__hmlReport('loop', e); }
     requestAnimationFrame(frame);
@@ -7583,9 +7599,7 @@ const R = (function () {
       if (perfN >= (perfAcc > 4 ? 20 : 120)) {
         const avg = perfAcc / perfN; perfAcc = 0; perfN = 0;
         if (avg > .022) { slowStreak++; if (slowStreak >= 2) { slowStreak = 0; quality++;
-          if (quality >= 1) { autoLite = true; R.setLite(true); }
-          if (quality === 2) { dprCap = 1.5; resize(); }
-          if (quality >= 3) halfDraw = true;
+          applyQuality();
           trackEvent('smooth_auto', { stage: quality, avg_ms: Math.round(avg * 1000), browser: uaFam().browser, crew: G.towers.filter(Boolean).length, enemies: G.enemies.length }); } }
         else slowStreak = 0;
       }
