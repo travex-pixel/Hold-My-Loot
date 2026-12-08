@@ -191,6 +191,7 @@ button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px 
 #sheet { position: absolute; left: 6px; right: 6px; bottom: 6px; z-index: 4; background: var(--paper); border: 1.5px solid var(--line); border-radius: 20px; box-shadow: 0 10px 28px rgba(60,45,25,.25); padding: 10px; max-height: 72%; overflow: auto; }
 #sheet.top { bottom: auto; top: 6px; }
 #sheet.tight .sheet-head { position: sticky; top: -10px; z-index: 2; background: var(--paper); margin: -10px -10px 8px; padding: 10px 10px 4px; }
+#sheet.tight .acts::before { content: ''; position: absolute; left: 0; right: 0; top: -20px; height: 20px; background: linear-gradient(rgba(255,249,236,0), var(--paper)); pointer-events: none; }
 #sheet.tight .acts { position: sticky; bottom: -10px; z-index: 2; background: var(--paper); margin: 0 -10px -10px; padding: 8px 10px 10px; box-shadow: 0 -8px 10px -8px rgba(60,45,25,.25); }
 .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 18px; }
 .x { font: 800 13px Nunito, sans-serif; background: var(--paper2); border: 1.5px solid var(--line); border-radius: 12px; padding: 6px 13px; min-height: 40px; cursor: pointer; color: var(--ink); }
@@ -1333,8 +1334,8 @@ TOWERS.kev = { name: 'Big Kev the Cassowary', crew: 'Big Kev', skill: 'charging'
   tiers: [{ range: 100, rate: .45, dmg: 40, width: 15 }, { cost: 90, range: 108, rate: .5, dmg: 56, width: 16 }, { cost: 140, range: 116, rate: .55, dmg: 74, width: 18, knock: 14 },
     { cost: 260, range: 122, rate: .6, dmg: 94, width: 19, knock: 16, ult: true, stampEvery: 10 }, { cost: 480, range: 132, rate: .68, dmg: 122, width: 21, knock: 20, ult: true, elite: true, stampEvery: 7 }] };
 TOWERS.gav = { name: 'Gav the Tradie', crew: 'Gav', skill: 'building', cost: 85, unlockWins: 15, blurb: 'Lays road spikes in front of monsters. Later, barricades that stop them dead.',
-  tiers: [{ range: 96, rate: .35, dmg: 18, hits: 6, strip: 17 }, { cost: 80, range: 102, rate: .38, dmg: 26, hits: 8, strip: 18 }, { cost: 125, range: 108, rate: .42, dmg: 34, hits: 10, strip: 19, barricadeEvery: 8 },
-    { cost: 240, range: 114, rate: .46, dmg: 44, hits: 12, strip: 20, barricadeEvery: 7, ult: true, roadworksEvery: 12 }, { cost: 450, range: 124, rate: .52, dmg: 58, hits: 16, strip: 22, barricadeEvery: 5, ult: true, elite: true, roadworksEvery: 9 }] };
+  tiers: [{ range: 96, rate: .4, dmg: 18, hits: 6, strip: 17 }, { cost: 80, range: 102, rate: .44, dmg: 26, hits: 8, strip: 18 }, { cost: 125, range: 108, rate: .48, dmg: 34, hits: 10, strip: 19, barricadeEvery: 8 },   // rates were .35/.38/.42/.46/.52 (build 35)
+    { cost: 240, range: 114, rate: .53, dmg: 44, hits: 12, strip: 20, barricadeEvery: 7, ult: true, roadworksEvery: 12 }, { cost: 450, range: 124, rate: .6, dmg: 58, hits: 16, strip: 22, barricadeEvery: 5, ult: true, elite: true, roadworksEvery: 9 }] };
 TOWERS.val = { name: 'Aunty Val the Psychic', crew: 'Aunty Val', skill: 'foreseeing', cost: 90, unlockWins: 18, blurb: 'Curses monsters so everything hits them harder. Lets you reroll bonus cards.',
   tiers: [{ range: 110, rate: .4, curses: 1, curseT: 4, amp: .25, dmg: 6 }, { cost: 85, range: 116, rate: .42, curses: 2, curseT: 4, amp: .3, dmg: 9 }, { cost: 130, range: 122, rate: .45, curses: 3, curseT: 4.5, amp: .35, dmg: 12 },
     { cost: 250, range: 128, rate: .48, curses: 4, curseT: 5, amp: .4, dmg: 16, ult: true, omenEvery: 10 }, { cost: 470, range: 138, rate: .55, curses: 6, curseT: 5.5, amp: .5, dmg: 22, ult: true, elite: true, omenEvery: 7 }] };
@@ -2135,15 +2136,17 @@ function seen(G, e, px, py) {
   return litAt(G, e.x, e.y);
 }
 function removeEnemy(G, e) { e.dead = true; const k = G.enemies.indexOf(e); if (k >= 0) G.enemies.splice(k, 1); }
-function startWave(G) {
+function startWave(G, forced) {
   if (G.over || G.wave >= G.waveCount) return false;
   let offset = 0;
   if (G.waveActive) {
     if (G.spawnQ.length) return false;
+    if (forced) { offset = G.waveT; fx(G, 'pop', { x: 180, y: 40, text: 'The next wave won\u2019t wait!', col: '#C0392B', big: true }); ev(G, 'forcedWave', { wave: G.wave + 1 }); }
+    else {
     const b = earlyBonus(G); G.gold += b; offset = G.waveT; G.stats.early = (G.stats.early || 0) + 1;
-    fx(G, 'pop', { x: 180, y: 40, text: 'Called early! +' + b + ' gold', col: '#D9822B', big: true });
+    fx(G, 'pop', { x: 180, y: 40, text: 'Called early! +' + b + ' gold', col: '#D9822B', big: true }); }
   } else G.waveT = 0;
-  G.wave++; G.waveActive = true; G.stats.waveLost[G.wave - 1] = 0;
+  G.wave++; G.waveActive = true; G.stats.waveLost[G.wave - 1] = 0; G.lastWaveAt = G.t;
   for (const sk of (G.map.sinks || [])) if (sk.w === G.wave && !G.closed[sk.path]) { G.closed[sk.path] = true; fx(G, 'sinkhole', { x: sk.at[0], y: sk.at[1] }); fx(G, 'shake', { m: 7 }); ev(G, 'sinkhole'); }
   if (G.map.bridge) { const nb = Math.floor((G.wave - 1) / 2) % 2; if (nb !== G.bridgeIdx) { G.bridgeIdx = nb; fx(G, 'bridgeswing', {}); ev(G, 'bridgeswing'); } }
   G.shouting = G.mods.shoutRound; G.mods.shoutRound = 0;
@@ -2533,10 +2536,15 @@ function checkLose(G) {
   if (G.pile <= 0 && !G.over && G.mode !== 'raid') { G.pile = 0; G.over = true; G.won = false; G.waveActive = false; ev(G, 'over', { won: false }); }
 }
 
+// The Long Nap can't stall. Strong crews could hold a late wave at the entrance forever (a wall of Long Peters
+// juggling it while medics healed; or bogs shoved back faster than they walk): it could be neither lost nor finished,
+// and the balance bot sat on one wave for 9,000 game-seconds. A wave that drags past this sends the next one anyway.
+const NAP_WAVE_LIMIT = 150;
 function update(G, dt) {
   if (G.mode === 'raid' && !G.over && G.raidStarted) raidTick(G, dt);
   if (G.over) return;
   G.t += dt;
+  if (G.mode === 'endless' && G.waveActive && !G.spawnQ.length && G.t - (G.lastWaveAt == null ? G.t : G.lastWaveAt) > NAP_WAVE_LIMIT) startWave(G, true);
   if (G.kevinCd > 0) G.kevinCd -= dt;
   const map = G.map;
   if (G.pend.length) for (const pe of G.pend.slice()) { pe.t -= dt; if (pe.t <= 0) { G.pend.splice(G.pend.indexOf(pe), 1); pe.fn(); if (G.over) return; } }
@@ -3326,7 +3334,7 @@ function finishRun(G) {
 }
 
 if (typeof module !== 'undefined' && module.exports) module.exports = { W, H, GARY, MAPS, posOn, SKILLS, SKILL_NAMES, SKILL_DESC, TOWERS, TIER_NOTES, ENEMIES, BOSS_ITEMS, RARITY, ITEMS, ALL_ITEMS, ITEM_DESC, STASH_TOTAL, CARDS,
-  spawn, dareEncode, dareDecode, dareScore, dareFor, RAID_BOSSES, WEEKEND, RELICS, RELIC_COMBOS, weekendUnlocked, weekendRoute, relicPool, relicOffers, relicCombos, weekendLeg, startWeekend, nextLeg, weekendProgress, seedLongNap, burnWaves, HEAD, headStartOK, headStart, genWave, weekKey, AIMS, AIM_NAMES, AIM_DEFAULT, aimOf, aimable, setAim, OT, overtimeCost, overtime, tierOf, DEEP, deepLevel, deepCost, buyDeep, applyDeep, TUMBLE, shedMaxed, tumble, DREAM_COST,
+  spawn, damage, NAP_WAVE_LIMIT, dareEncode, dareDecode, dareScore, dareFor, RAID_BOSSES, WEEKEND, RELICS, RELIC_COMBOS, weekendUnlocked, weekendRoute, relicPool, relicOffers, relicCombos, weekendLeg, startWeekend, nextLeg, weekendProgress, seedLongNap, burnWaves, HEAD, headStartOK, headStart, genWave, weekKey, AIMS, AIM_NAMES, AIM_DEFAULT, aimOf, aimable, setAim, OT, overtimeCost, overtime, tierOf, DEEP, deepLevel, deepCost, buyDeep, applyDeep, TUMBLE, shedMaxed, tumble, DREAM_COST,
   xpFor, levelInfo, defaultMeta, mapUnlocked, towerUnlocked, SHED, shedLevel, buyShed, JOBS, ensureJobs, jobText, jobLive, dailyKey, dayKeyOffset, initRaid, raidBossFor, RAID_MEDALS, PATHS, PATH_LEVEL, pathFor, traitPlan, TRAITS, itemStars, starMult, starCost, weekKey, shortFirstLevel, TASTER, layoutMap, padRoadDist, dailySetup, genWave, cardTower, SYN_PAIRS, toggleMagnet, toggleBelt, litAt, GESTURES, earlyBonus, canCallEarly, ultLocked, ULT_DESC, ULT_LEVEL, ELITE_LEVEL, ELITE_DESC, ELITE_TITLE, SYNERGIES, DREAMS, DREAM_ORDER, DREAM_UNLOCK, DREAM_COST, ABIL, GARY_UNLOCKS, garyInfo, trinketSlots, ITEM_FX, itemFxText, MODS, EVENTS, addMeter, canDream, unleash, activate, abilityReady, buyOffer, segAt, newRun, build, upgrade, sell, upgradeCost, sellValue, towerCost, toggleGate, startWave, update, tapAt, poke, rollCards, applyCard, finishRun, snapshot, restoreRun };
 
 </script>
@@ -5774,7 +5782,7 @@ const R = (function () {
   function recommendCrew(mapIdx) {
     const m = MAPS[mapIdx] || MAPS[0], all = [].concat(...m.waves).map(g => g.t), has = t => all.includes(t);
     const flyers = all.filter(t => ENEMIES[t] && ENEMIES[t].flyer).length, armour = all.filter(t => ['pants', 'crab', 'scrapbot', 'pantsalot', 'steve'].includes(t)).length, swarm = all.filter(t => ['mozzie', 'rat', 'gob', 'chick', 'baby'].includes(t)).length;
-    const sc = { chuck: 10, nan: 9, sizzle: 8, bonk: 6, jezza: 6, bev: 5, dj: 5, pete: 6, banjo: 5, rocco: 6 };
+    const sc = { chuck: 10, nan: 9, sizzle: 8, bonk: 6, jezza: 6, bev: 5, dj: 6, pete: 6, banjo: 6, rocco: 6 };   // dj and banjo were 5 (build 35)
     sc.rocco += swarm * .35 - flyers * .9;
     sc.kev = 6 + swarm * .3 - flyers * .9; sc.gav = 5 + all.filter(t => ['gob', 'mozzie', 'goat', 'chick'].includes(t)).length * .3; sc.val = 6 + (m.chapter >= 2 ? 3 : 0);
     sc.nan += armour * .5 + flyers * .4; sc.chuck += swarm * .3 + flyers * .3; sc.bev += flyers * .8; sc.bonk += armour * .3;
@@ -6133,7 +6141,7 @@ const R = (function () {
     if (key !== lastHud) {
       lastHud = key;
       $('gold').textContent = G ? G.gold : '\u2013';
-      $('wave').textContent = G && G.mode === 'raid' ? '\u23f1 ' + Math.floor(Math.max(0, G.raidT) / 60) + ':' + String(Math.floor(Math.max(0, G.raidT) % 60)).padStart(2, '0') + '  \ud83d\udca5 ' + fmtK(G.raidDmg || 0) : G && G.wk ? WEEKEND.short[G.wk.leg] + ' \u00b7 ' + (G.wave === G.waveCount - 1 && !G.waveActive ? 'boss next!' : 'Wave ' + Math.max(1, G.wave) + '/' + G.waveCount) : G ? 'Wave ' + Math.max(1, G.wave) + (isFinite(G.waveCount) ? '/' + G.waveCount : '') + (G.tier === 'nightmare' ? ' \ud83d\udc80' : G.tier === 'hard' ? ' \ud83d\udd25' : '') + (G.heat ? ' \ud83d\udd25' + G.heat : '') + (G.mode === 'campaign' && isFinite(G.waveCount) && G.wave === G.waveCount - 1 && !G.waveActive ? ' \u00b7 boss next!' : '') : 'Hold My Loot';
+      $('wave').textContent = G && G.mode === 'raid' ? '\u23f1 ' + Math.floor(Math.max(0, G.raidT) / 60) + ':' + String(Math.floor(Math.max(0, G.raidT) % 60)).padStart(2, '0') + '  \ud83d\udca5 ' + fmtK(G.raidDmg || 0) : G && G.wk ? WEEKEND.short[G.wk.leg] + ' \u00b7 ' + (G.wave === G.waveCount - 1 && !G.waveActive ? 'boss next!' : 'Wave ' + Math.max(1, G.wave) + '/' + G.waveCount) : G && G.mode === 'campaign' && isFinite(G.waveCount) && G.wave === G.waveCount - 1 && !G.waveActive ? 'Boss next!' + (G.tier === 'nightmare' ? ' \ud83d\udc80' : G.tier === 'hard' ? ' \ud83d\udd25' : '') + (G.heat ? ' \ud83d\udd25' + G.heat : '') : G ? 'Wave ' + Math.max(1, G.wave) + (isFinite(G.waveCount) ? '/' + G.waveCount : '') + (G.tier === 'nightmare' ? ' \ud83d\udc80' : G.tier === 'hard' ? ' \ud83d\udd25' : '') + (G.heat ? ' \ud83d\udd25' + G.heat : '') : 'Hold My Loot';
       const pips = []; if (G) for (let i = 0; i < G.pileMax; i++) pips.push('<i class="pip' + (i < G.pile ? '' : ' gone') + '"></i>');
       $('pile').innerHTML = pips.join(''); if (G) $('pile').setAttribute('aria-label', 'Gary\u2019s pile: ' + Math.max(0, G.pile) + ' of ' + G.pileMax + ' items left');
       const playing = G && state === 'play';
@@ -6198,6 +6206,7 @@ const R = (function () {
         if (!meta.toldSpoon) { meta.toldSpoon = 1; garyMutterAt = nowT; R.say(GARY.x, GARY.y - 34, 'zzz... not me good spoon...', 3); }
         else if (nowT - garyMutterAt > 6000 && G.pile > 0) { garyMutterAt = nowT; R.say(GARY.x, GARY.y - 34, GARY_MUTTERS[Math.floor(Math.random() * GARY_MUTTERS.length)], 2.4); } }
       else if (e.type === 'say') R.say(e.x, e.y, e.txt, e.dur);
+      else if (e.type === 'forcedWave' && !G._toldForced) { G._toldForced = 1; toast('In the Long Nap, a wave that drags on sends the next one anyway.', 'big'); lastHud = ''; }
       else if (e.type === 'waveStart') { SFX.play('wave'); if (G.grace && G.waveCount === 3) { if (e.wave === 2) banner('Wave 2 of 3', 'Nice. One more, then the boss.', 'event'); else if (e.wave === 3) banner('BOSS WAVE', 'Kevin wants Gary\u2019s loot.', 'event'); } }
       else if (e.type === 'rareDrop') { SFX.play('rare'); toast(RARITY[e.item.tier].k + ' drop: ' + e.item.name, 'rare'); }
       else if (e.type === 'boss') { R.say(GARY.x, GARY.y - 34, 'zzz... five more minutes...', 2.4); trackEvent('boss_spawn', { boss: e.bt, level_id: G.map.id, wave: G.wave }); trackFirst('bossSeen', 'first_boss_encounter', { boss: e.bt, level_id: G.map.id }); SFX.play('boss'); const d = ENEMIES[e.bt]; const parts = d.intro.split('. '); banner(parts[0], parts.slice(1).join('. '), 'boss'); const drop = BOSS_ITEMS[e.bt]; setTimeout(() => toast(d.tip + (drop && !meta.stash[drop.name] ? ' Drops: ' + drop.icon + ' ' + drop.name + '.' : ''), 'big'), 2900); }
@@ -6232,8 +6241,8 @@ const R = (function () {
       else if (e.type === 'dream') { /* visuals in renderer */ }
       else if (e.type === 'over') {
         const mus = meta.settings.music !== false;
-        if (G.won) { R.say(GARY.x, GARY.y - 34, '...did I miss anything?', 2); R.celebrate(); if (mus) SFX.sting('victory', 'menu'); else SFX.play('win'); }
-        else { if (mus) SFX.sting('defeat', 'menu'); else SFX.play('lose'); }
+        if (G.won) { G._wake = GARY_WAKES[Math.floor(Math.random() * GARY_WAKES.length)]; R.say(GARY.x, GARY.y - 34, '...' + G._wake.charAt(0).toLowerCase() + G._wake.slice(1), 2.6); R.celebrate(); if (mus) SFX.sting('victory', 'menu'); else SFX.play('win'); }
+        else { R.say(GARY.x, GARY.y - 34, GARY_ROBBED[Math.floor(Math.random() * GARY_ROBBED.length)], 2.6); if (mus) SFX.sting('defeat', 'menu'); else SFX.play('lose'); }
         setTimeout(showResults, G.won ? (performance.now() - bossDownAt < 1500 ? 2900 : 1400) : 1500);   // let "X is down!" and Gary's line land first
       }
     }
@@ -6467,12 +6476,12 @@ const R = (function () {
     if (arm) {
       // Ignore taps that were already happening when this popped up (they never pressed down on a button).
       // A fresh tap during the short arming window is remembered and applied when it ends.
-      // A press in the first 350 ms was aimed at the board, not this card (a playtest had 35 of 56 bonus cards, cursed
+      // A press in the first 500 ms was aimed at the board, not this card (a playtest had 35 of 56 bonus cards, cursed
       // ones too, picked by taps meant for pallets or loot), so it doesn't count at all.
       const btns = [...card.querySelectorAll('button')].filter(b => !b.disabled), openT = performance.now();
       let queued = null;
       btns.forEach(b => {
-        b.addEventListener('pointerdown', () => { if (performance.now() - openT >= 350) b.dataset.down = '1'; });
+        b.addEventListener('pointerdown', () => { if (performance.now() - openT >= 500) b.dataset.down = '1'; });
         b.addEventListener('click', ev => { if (!card.classList.contains('arming')) return; ev.stopImmediatePropagation(); ev.preventDefault(); if (b.dataset.down === '1' && !queued) { queued = b; b.classList.add('queued'); SFX.play('click'); } }, true);
       });
       card.style.setProperty('--arm', arm + 'ms');
@@ -6530,7 +6539,7 @@ const R = (function () {
     openModal(
       '<button class="homegear" id="homeGear" aria-label="Settings">\u2699\ufe0f</button><h1 class="title hometitle">Hold My Loot' + (meta.supporter ? ' <span class="supbadge" title="Supporter">\u2665</span>' : '') + '</h1><p class="lede">Gary\u2019s gone AFK. Monsters want his stuff.</p>' + saveBanner() + playNextHTML(run) + whatsNewCard() + jezzaBanner + bevBanner + djBanner + peteBanner + banjoBanner +
       (runMap ? '<button class="btn primary big cont" id="contBtn" data-focus>Continue: ' + (run.mode === 'weekend' && run.wk ? 'Long Weekend, ' + WEEKEND.days[run.wk.leg] + (run.between ? ' done' : ', wave ' + (run.wave + 1)) : (run.mode === 'endless' ? 'Long Nap' : run.mode === 'daily' ? 'Daily Nap' : runMap.name) + ', wave ' + (run.wave + 1)) + '</button>' : '') +
-      dareHTML() + consentCard() + giftHTML() + '<h2 class="h2 tight">Up next</h2>' + goalsHTML() + a2hsCard('home') + supporterCard() +
+      dareHTML() + giftHTML() + consentCard() + '<h2 class="h2 tight">Up next</h2>' + goalsHTML() + a2hsCard('home') + supporterCard() +
       garyCard() +
       '<div class="rockrow"><span class="rockic" aria-hidden="true"></span><span><b>' + (meta.rocks || 0) + '</b> Shiny Rocks</span><button class="btn' + (shedAffordable() ? ' glow' : '') + '" id="shedBtn">Clive\u2019s Shed' + (shedAffordable() ? ' <i class="dot"></i>' : '') + '</button></div>' +
       '<h2 class="h2">Odd jobs</h2>' + jobsHTML(meta.jobs, null) +
@@ -7088,6 +7097,8 @@ const R = (function () {
   let autoAt = 0;
   window.__hmlBanner = (a, b) => { try { banner(a, b, 'event'); } catch (e) {} };
   const heistToastAt = {}; let sessionWins = 0, toldTomorrow = false, garyMutterAt = 0, bossDownAt = 0;
+  const GARY_WAKES = ['Did I miss anything?', 'What\u2019d I miss?', 'Is it Monday?', 'Who moved me thong?', 'I was resting me eyes.', 'Did someone say snags?', 'Why\u2019s it smell like bin chicken?', 'Best nap of me life.'];
+  const GARY_ROBBED = ['...oi. Where\u2019s me stuff?', '...who took me doona?', '...right. I\u2019m ringing the council.', '...not me good spoon!', '...I only shut me eyes for a sec.'];
   const GARY_MUTTERS = ['zzz... oi...', 'zzz... put it back...', 'zzz... that\u2019s me nan\u2019s...', 'zzz... I\u2019ll sort it after smoko...', 'zzz... who took me thong...', 'zzz... I was using that...'];
   let toldStorage = false, toldSoggy = false, toldDream = false, toldCredit = false, lastSheetR = 0, toldAbility = false;
   function mapHint() {
@@ -7414,7 +7425,7 @@ const R = (function () {
       (boardOn() ? (meta.nick ? '<div id="boardRes"><p class="small">Checking the leaderboard\u2026</p></div>' : '<div class="nickrow"><span>Put your score on this week\u2019s leaderboard</span><div><input id="nickIn" class="codein" maxlength="14" placeholder="Nickname (no real names)" autocomplete="off"><button class="btn primary" id="nickGo">Post it</button></div></div><div id="boardRes"></div>') : '') + '</div>';
     else if (G.won) {
       let st = ''; for (let i = 0; i < 3; i++) st += '<i class="rstar' + (i < r.stars ? ' on' : '') + '" style="animation-delay:' + (.25 + i * .28) + 's"></i>';
-      hero = '<div class="rhero win">' + (firstEver ? '<span class="ribbon">FIRST WIN!</span>' : '') + '<h2>LEVEL COMPLETE</h2><div class="rstars" aria-label="' + r.stars + ' of 3 stars">' + st + '</div><p class="rsub">Gary kept ' + G.pile + '/' + G.pileMax + ' \u2022 <q>Did I miss anything?</q></p></div>';
+      hero = '<div class="rhero win">' + (firstEver ? '<span class="ribbon">FIRST WIN!</span>' : '') + '<h2>LEVEL COMPLETE</h2><div class="rstars" aria-label="' + r.stars + ' of 3 stars">' + st + '</div><p class="rsub">Gary kept ' + G.pile + '/' + G.pileMax + ' \u2022 <q>' + (G._wake || 'Did I miss anything?') + '</q></p></div>';
     } else {
       const nk = nextCrewKey(), asp = nk && TOWERS[nk].unlockWins === (meta.wins || 0) + 1 && G.mode === 'campaign' ? '<div class="ucard tease"><canvas class="pt sil" data-type="' + nk + '"></canvas><div><b>Win this and ' + CREW[nk].n.toUpperCase() + ' joins</b><span>' + CREW[nk].icon + ' ' + CREW[nk].role + '</span></div></div>' : '';
       hero = '<div class="rhero lose"><h2>' + (Math.random() < .25 ? 'NOT HAPPY, JAN' : Math.random() < .3 ? 'YEAH, NAH' : 'SO CLOSE') + '</h2><p class="rbig">Wave ' + G.wave + ' / ' + G.waveCount + '</p><p class="rquip">' + fb[0] + '</p><p class="rhint">\ud83d\udca1 ' + fb[1] + '</p>' + asp + '</div>';
