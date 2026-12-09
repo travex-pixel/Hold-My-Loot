@@ -323,3 +323,54 @@ Levels 4-10 (from a playtest as a newcomer)
 - An iPhone's silent switch mutes web games. Settings now has "Play sound in silent mode" where the phone supports it
   (off by default), and a one-line note on older iPhones.
 - Audio also restarts on the next tap after an interruption (a call, Siri), not only after a plain suspend.
+
+## Build 35 (the quality sprint; evidence in SPRINT.md)
+Feel (from a frame-by-frame audit of the live game)
+- A theft is now an event: a red "-1 ITEM!", the thief hops and legs it with a gem, Gary mutters in his sleep, and
+  one running count replaces the stack of toasts. It was the game's premise and had almost no feedback.
+- The theft count sits at the top of the board, tips step aside while a theft plays out, and the boss bar became a
+  slim strip on the top edge. Toasts and the bar used to cover the road in front of Gary.
+- Boss kills get their moment: PERFECT DEFENCE and the results wait for "X is down!". Kevin calls for backup
+  twice mid-fight. Gary's Dream lands with a held frame, a shake and its name across the board.
+- Kills show the gold they paid instead of "+12 Chucking". Skill level-ups pop over the crew member.
+- Jokes are readable: speech bubbles last at least two real seconds at any game speed, in bigger type.
+- The first game's coach suggests Big Marg, then Nan, with its label on the glowing card. It used to coach three
+  Dazzas, so a newcomer never saw a BONK or a rainbow crit.
+- Gary wakes with one of eight lines, and has something to say when he's cleaned out.
+
+Dares
+- A Long Nap, Raid or Long Weekend result shares as a dare link. Opening one shows "Gaz dares you" on the home
+  screen; beating it mid-run gets a banner; the results show both scores and send it back. No server, so it's
+  between mates, not a record.
+- Fix: the reload for a new build dropped `?ref=` from the address, so share links lost their source.
+
+Balance (from 3,900 bot runs across every mode)
+- The Long Nap can't stall: a wave that drags past 150 game-seconds sends the next one. Strong crews could hold a
+  late wave at the entrance forever, so runs never ended. The same runs now end at waves 40-56.
+- Gav lays strips about 15% more often (he had the worst damage per gold; hard-mode wins with him 81% -> 87%).
+- Banjo and DJ Brendo are recommended more often (they beat the usual weakest slot on all 8 levels tested).
+
+Phones (from a profile under CPU throttle)
+- Closing the app while the bonus cards are up no longer loses the pick.
+- Picture quality comes back up at the next level instead of staying low all session.
+- 320 px wide: the wave label fits. "Boss next!" fits every phone. Menu button 40 px.
+- Long-press can't select HUD text. Reduced motion stops looping animations. The greyed Start button is readable.
+
+From an independent review of the sprint's own code (each has a check that fails without the fix)
+- A dare link is used once. A dare you'd put away or beaten used to come back on every reload.
+- "Play again" keeps a dare that still stands. It used to drop it.
+- The owed bonus pick comes back as the same cards with the same rerolls, straight away. Continue used to deal a
+  fresh hand every time, which was unlimited free rerolls.
+- "Save and quit" in the pause after the last kill no longer throws the win away.
+- "DARE BEATEN" is said once, not again after Continue.
+- Gary's Dream respects the "Screen shake" setting.
+
+From a side-by-side playtest against build 34 (scripted browser sessions, not people)
+- Tips went back to the bottom of the board. The sprint had moved every toast to the top, where they hid the
+  entrance, the next-wave label and level 2's "leave the gate shut" coach. Only the theft count stays up there.
+- A rush of thefts is one growing "-5 ITEMS!" instead of a smear of "-1 ITEM!".
+- One speech bubble per speaker: a new line replaces the old one. Gary doesn't mutter after he's woken up.
+- "DARE BEATEN" gets its 2.4 seconds before the bonus cards cover it (it was on screen for half a second).
+- Tapping Start wave while a bonus pick is owed opens the pick instead of skipping it.
+- "Tap Start wave when ready" goes when the wave starts. The Dream coach waits until the Dream would hit
+  something. The coach's label no longer covers the card's trait pills.

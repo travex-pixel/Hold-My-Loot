@@ -295,14 +295,22 @@ Long Nap (endless) is the leaderboard mode. Same waves for everyone each week pe
 seeded from week + map; combat RNG is not). HP compounds x1.075 per wave after wave 8, bosses
 every 10 waves compound too, speed creeps +1.2% per wave after 25 (cap +50%). Everyone dies
 eventually; in tests strong crews fall at waves 37-53 and a crew twice as strong lasts about 10 more
-waves. Weekly best and all-time best are stored locally; the global board posts {week, map, wave,
+waves. Since build 35 a wave that drags past 150 game-seconds sends the next one anyway (`NAP_WAVE_LIMIT`,
+`startWave(G, true)`, no early-call gold). Before that the "everyone dies eventually" claim was false for
+strong crews: a wall of Long Peters could juggle a late wave at the entrance while medics healed it, and bogs
+could be shoved back faster than they walk, so a wave could be neither lost nor finished (the balance bot sat
+on one wave for 9,000 game-seconds; 24 of 24 mid and maxed runs never ended). With the limit the same runs end
+at waves 40-56. Weekly best and all-time best are stored locally; the global board posts {week, map, wave,
 nickname, crew} to Supabase when configured (see section 9). Weeks reset Monday (weekKey).
 
 Raid (unlocks at 10 wins): one boss per week rotating Landlord / Council Ranger / Alarm Clock on The
 Long Paddock. 3 minutes, +900 start gold, minion waves every 13s, phases at 2:00 and 1:00. Ends at
 time-out, if the boss reaches Gary, or if the pile is emptied. Score = damage dealt. Medals Bronze
 15,000 / Silver 35,000 / Gold 70,000 pay 50/110/200 rocks and 2/5/10 shards (15 rocks for no medal).
-Measured scores: mid-game crews 13-21k, late crews 19-30k, so Gold needs a serious build. Weekly
+Measured scores (build 35 balance study, 24 bot runs per crew): new crews about 29k, mid-game 37-40k, maxed
+36-57k depending on the boss; best single run 66k. Bronze is reached every time, Silver about half the time,
+Gold never by the bot, so Gold still needs a serious build. (The older "mid 13-21k, late 19-30k" figures
+predate several crew changes.) Not changed: medal thresholds, because players already hold medals. Weekly
 best stored locally; global board key is `raid-<boss>`.
 
 ### Gary's Long Weekend (build 33)
@@ -483,6 +491,47 @@ the first game (the game waited for a third hire; one sat 20 s and left), on the
   where that exists (off by default: a game opened from a work chat shouldn't blast a silenced phone); otherwise
   Settings shows a note. `tests/polish.mjs` makes Chromium behave like an iPhone for the first part.
 - Not verified on a real iPhone from here: there is no WebKit in the test environment (see section 10).
+
+## 12d. Build 35: the quality sprint
+
+Evidence, method and everything tried is in SPRINT.md. What matters for later work:
+- Dares (`dareEncode`, `dareDecode`, `dareScore`, `dareFor`; UI `bootDare`, `dareHTML`, `takeDare`, `dareCheck`,
+  `dareResultHTML`, `dareLink`). A Long Nap, Raid or Long Weekend result shares as `?ref=dare&dare=<code>`:
+  `n.<mapId>.<week>.<waves>`, `r.<boss>.<week>.<damage>`, `w.wk.<week>.<score>`, plus an optional name. There is
+  no server, so it is a dare between mates, not a record; `dareDecode` validates everything and names pass
+  `nickOk`. The pending dare lives in localStorage `hml.dare`; `G.dare` rides in the run snapshot. Portal builds
+  have no dares (no links to the website). The name is the player's board nickname, only if they set one.
+- The self-update reload keeps other query parameters (it went to a bare `?v=N` and dropped `?ref=`).
+- Thefts are staged in the renderer: the `steal` fx carries a clone of the thief (`ghost`), drawn hopping and
+  leaving with a gem (`thieves`). One keyed toast counts thefts per wave (`toast(msg, kind, key)`).
+- Two toast boxes. `#toastsTop` holds only the theft count (key `theft`): thefts happen at the bottom, at Gary.
+  `#toasts` holds every tip, low on the board, because what tips talk about (the next wave, the gate, a boss
+  walking in) arrives at the top; it fades out for 2 s on each theft (`.duck`). Moving all toasts to the top was
+  tried in this sprint and hid the entrance and level 2's gate coach. The boss bar is a slim strip on the top edge.
+- A rush of thefts updates one label (`stealPop`). One bubble per speaker (`say` replaces a bubble at the same
+  spot). The waveEnd draft timer is guarded by `G.draftDue`, waits 2.5 s when a dare has just fallen, and the
+  Start button opens an owed pick rather than starting the wave.
+- Speech bubbles run on real time (`RDT`), minimum 2 s, 12 px. Banners 2.4 s (boss 3.2 s).
+- PERFECT DEFENCE banner once per level and never within 2.6 s of a boss dying; results wait 2.9 s after a boss
+  kill so "X is down!" lands.
+- Kevin: `e.phase` beats at 66% and 33% (a `say` event); in the taster each also spawns one weak rat.
+- Kill pops show gold; skill XP still accrues and level-ups are a bubble over the crew member.
+- First-game coach: `coachCard(['bonk','nan'])` then `['nan','bonk']`; its label is drawn on the card
+  (`.bcard.coachme::after`, `#coach.oncard` hidden). tests/taster-sim.mjs covers the Marg-then-Nan path.
+- A bonus pick that was due survives closing the app (`G.draftDue` in the snapshot). It holds the offered card
+  ids and the rerolls left, so Continue shows the same hand (a fresh roll each time was free rerolls), and
+  `continueRun` opens it synchronously so Start wave can't get in first.
+- A finished run always gets its results: `showHome` hands a run that is over and unpaid to `showResults`
+  (quitting in the 2.9 s pause after a boss kill used to skip the payout). The Long Weekend's between-stops
+  state is the one exception.
+- A dare link is used once (`bootDare` removes `?dare=` from the address after saving it). "Play again" carries
+  a dare that still stands (`againWithDare`). `G.dareDone` is recomputed on Continue.
+- Picture quality steps back one stage at each level start (`applyQuality`, `__easeQuality`); it used to only
+  go down.
+- Gav's strip rates +15%; `recommendCrew` scores Banjo and DJ Brendo 6 (were 5). tests/balance.mjs mirrors it.
+- Looked at and left alone, on purpose: Mushroom Maze wave 5 and Sinkhole Street wave 7 (the only chapter 2-3
+  waves that cost a bot more than 1.5 items; both levels are still won), Dazza-only crews winning most levels,
+  Elite tiers being prestige rather than power, raid medal thresholds.
 
 ## 13. Release check (run before every upload)
 

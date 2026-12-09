@@ -13,7 +13,7 @@ const UNLOCK = { chuck: 0, bonk: 0, nan: 0, sizzle: 0, jezza: 1, bev: 2, dj: 3, 
 export function pickCrew(S, mapIdx, mode, meta) {
   const m = S.MAPS[mapIdx], all = [].concat(...m.waves).map(g => g.t);
   const flyers = all.filter(t => S.ENEMIES[t] && S.ENEMIES[t].flyer).length, armour = all.filter(t => ['pants', 'crab', 'scrapbot', 'pantsalot', 'steve'].includes(t)).length, swarm = all.filter(t => ['mozzie', 'rat', 'gob', 'chick', 'baby'].includes(t)).length;
-  const sc = { chuck: 10, nan: 9, sizzle: 8, bonk: 6, jezza: 6, bev: 5, dj: 5, pete: 6, banjo: 5, rocco: 6, kev: 6, gav: 5, val: 6 };
+  const sc = { chuck: 10, nan: 9, sizzle: 8, bonk: 6, jezza: 6, bev: 5, dj: 6, pete: 6, banjo: 6, rocco: 6, kev: 6, gav: 5, val: 6 };
   sc.rocco += swarm * .35 - flyers * .9; sc.kev += swarm * .3 - flyers * .9; sc.nan += armour * .5 + flyers * .4; sc.chuck += swarm * .3 + flyers * .3; sc.bev += flyers * .8; sc.bonk += armour * .3; sc.jezza += swarm * .3;
   if (all.includes('chrisso')) sc.jezza -= 20; if (m.chapter >= 2) { sc.dj += 2; sc.pete += 2; sc.val += 3; }
   let pool = CREW_ALL.filter(k => (meta.wins || 0) >= UNLOCK[k]);

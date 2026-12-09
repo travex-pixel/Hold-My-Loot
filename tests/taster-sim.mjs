@@ -20,7 +20,7 @@ function taster(seed, second, upgrades, third) {
 }
 let fail = false;
 console.log('hires                upgrades  wins   avg kept  worst  3-star  game-secs');
-const PATHS = [['chuck', 'chuck'], ['bonk', 'chuck'], ['nan', 'chuck'], ['sizzle', 'chuck'], ['chuck', 'bonk'], ['chuck', null], [null, null]];
+const PATHS = [['bonk', 'nan'], ['chuck', 'chuck'], ['bonk', 'chuck'], ['nan', 'chuck'], ['sizzle', 'chuck'], ['chuck', 'bonk'], ['chuck', null], [null, null]];
 for (const [second, third] of PATHS) for (const up of [false, true]) {
   const rs = []; for (let i = 0; i < N; i++) rs.push(taster(1000 + i, second, up, third));
   const wins = rs.filter(r => r.won).length, avg = rs.reduce((a, r) => a + r.pile, 0) / N, worst = Math.min(...rs.map(r => r.pile)), three = rs.filter(r => r.won && r.pile >= 8).length;
