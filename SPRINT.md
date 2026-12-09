@@ -2,7 +2,7 @@
 
 Branch `ccr-e0e37c62-g8o1qe`, on top of build 34. Nothing here is live until the PR into `main` is approved.
 
-**Status: release candidate.** PLACEHOLDER_STATUS
+**Status: release candidate.** All 23 test suites pass on the final code, including the performance checks. `main` and the live site are still build 34.
 
 No real people tested this build. Every "playtest" below is a scripted browser session or a bot, and is labelled
 as such. The two things only a person can confirm are listed under "Not verified".
@@ -108,14 +108,27 @@ covers the HUD when the tower is on the top row. They are in the list at the end
 - **Nan.** Untouched.
 - **Mushroom Maze wave 5 and Sinkhole Street wave 7** cost a bot more than 1.5 items, but both levels are still
   won. They read as intended spikes.
-- **Dazza-only crews win most levels.** True, and slower than a mixed crew. Not worth a nerf.
+- **Dazza-only crews win most levels.** True. Not worth a nerf: it doesn't beat a mixed crew.
 - **Elite tiers** are prestige rather than power.
 - **Raid medals.** The bot always gets Bronze and never Gold. Thresholds were not moved without real player
   scores to set them against; DESIGN.md now has the measured numbers.
 
 ## Test evidence
 
-PLACEHOLDER_TESTS
+`node tests/run-all.mjs` on the final code: **all 23 suites pass** (22 minutes), including startup and in-play
+performance.
+
+| New this sprint | Checks | Covers |
+|---|---|---|
+| `tests/dare.mjs` | 34 | Encoding and decoding, junk and rude links, taking a dare, beating it mid-run, results, play again, Continue |
+| `tests/sprint.mjs` | 43 | Thefts, Kevin's beats, the Long Nap limit, the saved bonus pick, quitting after a win, toasts, bubbles, quality recovery, 320 px, reduced motion |
+
+The 20 fixes that came out of the two independent checks were each reverted in turn. All 20 reverts were caught.
+
+Two existing checks were changed, both deliberately:
+- `newplayer`: the "no wave cliff" limits for levels 5-8 were loosened from about 1.2 to 1.6 items. The same code
+  reads anywhere from 0.8 to 1.3 on 40 runs, and the cliffs the check guards against were 2.2 to 3.3.
+- `newplayer`: the Dream hint check now puts a monster near Gary, because the hint waits for one.
 
 Balance findings: `review/balance.md` (the 45-minute matrix, last run for build 33) and the sprint's numbers
 above. Frame captures and bot logs from the sprint were working files and are not in the repo.
