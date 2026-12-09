@@ -46,7 +46,7 @@ const browser = await launch();
   await page.evaluate(() => document.querySelector('.level[data-map="1"]').click()); await settle(page, 400);
   await page.evaluate(() => document.getElementById('lvPlay').click()); await settle(page, 1200);
   await page.evaluate(() => { const g = window.__hml(); g.gold = 999; build(g, 1, 'chuck'); startWave(g); }); await settle(page, 2500);
-  await page.evaluate(() => { window.__hml().meter = 100; }); await settle(page, 600);
+  await page.evaluate(() => { const g = window.__hml(); g.meter = 100; const e = g.enemies[0]; e.hp = e.maxHp = 1e6; e.spd = 0; e.d = e.P.len - 120; }); await settle(page, 600);   // a monster near Gary: the hint waits until the Dream would land (build 35)
   const c1 = await page.evaluate(() => document.getElementById('coach').hidden ? '' : document.querySelector('#coach b').textContent);
   await page.evaluate(() => document.getElementById('pokeBtn').click()); await settle(page, 800);
   await page.evaluate(() => { window.__hml().meter = 100; }); await settle(page, 600);
