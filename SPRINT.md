@@ -89,7 +89,7 @@ changes with build 34, frame by frame. Nine were better outright. One was a regr
 | "Tap Start wave when ready" hung over the fight | It goes when the wave starts |
 | The Dream coach said "TRY THIS!" as a wave began, and the swing hit nothing | It waits until a monster is near Gary |
 
-Each fix has a check, and each check was shown to fail with the fix reverted (PLACEHOLDER_MUT2).
+Each fix has a check, and each check was shown to fail with the fix reverted (twelve reverts, twelve caught).
 
 Reported by the playtest and not changed: the Kevin fight is about 24 seconds with nothing to do once the crew
 is placed (the two new beats made it 4 seconds longer); Sir Pantsalot's tip is 30 words in a 3.4-second toast; a
