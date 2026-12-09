@@ -92,6 +92,51 @@ const startLevel = async (page, i) => { await page.evaluate(i => document.queryS
   check('quitting an unfinished run still saves it and goes home', mid.home && mid.cont && mid.wins === wins0 + 1, JSON.stringify(mid));
   check('no page errors around quitting', page.errors.length === 0, page.errors[0]);
   await ctx.close(); }
+// ---------- from the side-by-side playtest against build 34 ----------
+{ const { ctx, page } = await openWith(b30);
+  await startLevel(page, 0);
+  // tips low on the board, the theft count at the top, and neither on the entrance
+  await page.evaluate(() => { const g = window.__hml(); startWave(g); g.enemies.length = 0; g.spawnQ.length = 0; g.spawnQ.push({ type: 'rat', at: 1e9 }); ev(g, 'dreamReady'); g.stats.waveLost[g.wave - 1] = 2; ev(g, 'stolen', { n: 1 }); }); await settle(page, 400);
+  const tp = await page.evaluate(() => { const st = document.getElementById('stage').getBoundingClientRect(), f = sel => { const t = document.querySelector(sel); if (!t) return null; const r = t.getBoundingClientRect(); return { txt: t.textContent.slice(0, 30), top: (r.top - st.top) / st.height, bottom: (r.bottom - st.top) / st.height }; }; return { tip: f('#toasts .toast'), theft: f('#toastsTop .toast'), tipOpacity: +getComputedStyle(document.getElementById('toasts')).opacity }; });
+  check('toasts: a tip sits low on the board, clear of the entrance and the next-wave label (at the top it hid them and sat on level 2’s gate coach)', tp.tip && /dream is ready/.test(tp.tip.txt) && tp.tip.top > .55 && tp.tip.bottom < .9, JSON.stringify(tp.tip));
+  check('toasts: the theft count is the one toast at the top', tp.theft && /nicked/.test(tp.theft.txt) && tp.theft.bottom < .3, JSON.stringify(tp.theft));
+  await settle(page, 2100); const backOp = await page.evaluate(() => +getComputedStyle(document.getElementById('toasts')).opacity);
+  check('toasts: tips step aside while a theft plays out in front of Gary, then come back', tp.tipOpacity < .1 && backOp > .9, JSON.stringify([tp.tipOpacity, backOp]));
+  // a rush of thefts is one label
+  const labels = await page.evaluate(async () => { const g = window.__hml(); for (let i = 0; i < 5; i++) { fx(g, 'steal', { n: 1 }); await new Promise(requestAnimationFrame); await new Promise(requestAnimationFrame); } await new Promise(requestAnimationFrame); return window.__hmlFx().pops.filter(t => /ITEM/.test(t)); });
+  check('theft: five thefts in a rush make one "-5 ITEMS!" label (they used to smear into a pile of "-1 ITEM!")', labels.length === 1 && labels[0] === '-5 ITEMS!', JSON.stringify(labels));
+  // one bubble per speaker
+  const bub = await page.evaluate(async () => { const g = window.__hml(); ev(g, 'say', { x: 200, y: 300, txt: 'first line', dur: 3 }); ev(g, 'say', { x: 60, y: 120, txt: 'someone else', dur: 3 }); await new Promise(r => setTimeout(r, 300)); ev(g, 'say', { x: 204, y: 296, txt: 'second line', dur: 3 }); await new Promise(r => setTimeout(r, 300)); return window.__hmlFx().bubbles; });
+  check('bubbles: a new line from the same speaker replaces the old one; other speakers keep theirs', bub.includes('second line') && !bub.includes('first line') && bub.includes('someone else'), JSON.stringify(bub));
+  // Gary doesn't mutter in his sleep once the run is over
+  const mut = await page.evaluate(async () => { const g = window.__hml(), m = window.__hmlSave.meta(); delete m.toldSpoon; g.over = true; ev(g, 'stolen', { n: 1 }); await new Promise(r => setTimeout(r, 300)); const r = { spoon: m.toldSpoon, bubbles: window.__hmlFx().bubbles }; g.over = false; return r; });
+  check('gary: no sleepy mutter after the run is over (it used to pop up under his waking line)', !mut.spoon, JSON.stringify(mut));
+  // a pick that's owed comes before the next wave, and only once
+  await page.evaluate(() => { const g = window.__hml(); g.enemies.length = 0; g.spawnQ.length = 0; g.waveActive = false; g.wave = 2; g.lastWaveCleared = 2; ev(g, 'waveEnd', { wave: 2, bonus: 10 }); });
+  await page.evaluate(() => new Promise(requestAnimationFrame)); await page.evaluate(() => new Promise(requestAnimationFrame));
+  const early = await page.evaluate(() => { document.getElementById('startBtn').click(); const g = window.__hml(); return { modal: !document.getElementById('modal').hidden && document.querySelectorAll('#modalCard .dcard').length, waveActive: g.waveActive, wave: g.wave }; });
+  await settle(page, 900); await page.evaluate(() => document.querySelector('#modalCard .dcard').click()); await settle(page, 1200);
+  const once = await page.evaluate(() => ({ modal: !document.getElementById('modal').hidden, cards: window.__hml().cards.length, due: !!window.__hml().draftDue }));
+  check('bonus pick: tapping Start wave while a pick is owed opens the pick instead of skipping it', early.modal >= 3 && !early.waveActive && early.wave === 2, JSON.stringify(early));
+  check('bonus pick: and it is offered once, not again when its timer fires', !once.modal && once.cards === 1 && !once.due, JSON.stringify(once));
+  // "Tap Start wave" tips leave when the wave starts
+  await page.evaluate(() => document.getElementById('menuBtn').click()); await settle(page, 300); await page.evaluate(() => document.getElementById('quitBtn').click()); await settle(page, 900);
+  await page.click('#contBtn', { force: true }); await settle(page, 600);
+  const t0 = await page.evaluate(() => [...document.querySelectorAll('.toast')].map(t => t.textContent).join(' | '));
+  await page.evaluate(() => document.getElementById('startBtn').click()); await settle(page, 250);
+  const t1 = await page.evaluate(() => ({ toasts: [...document.querySelectorAll('.toast')].map(t => t.textContent).join(' | '), waveActive: window.__hml().waveActive }));
+  check('toasts: "Tap Start wave when ready" goes the moment the wave starts (it used to hang over the fight)', /Start wave when ready/.test(t0) && t1.waveActive && !/Start wave/.test(t1.toasts), JSON.stringify([t0, t1]));
+  check('no page errors in the playtest fixes', page.errors.length === 0, page.errors[0]);
+  await ctx.close(); }
+// the Dream coach waits until the Dream would hit something
+{ const sv = JSON.parse(JSON.stringify(b30)); sv.wins = 2; delete sv.toldDreamBtn; const { ctx, page } = await openWith(sv);
+  await startLevel(page, 0);
+  await page.evaluate(() => { const g = window.__hml(); g.gold = 0; startWave(g); g.enemies.length = 0; g.spawnQ.length = 0; g.spawnQ.push({ type: 'rat', at: 1e9 }); const e = spawn(g, 'rat', 30, 0); e.hp = e.maxHp = 1e6; e.spd = 0; g.meter = 100; }); await settle(page, 900);
+  const far = await page.evaluate(() => { const c = document.getElementById('coach'); return { ready: canDream(window.__hml()), dream: window.__hml().dream, coach: c.hidden ? '' : c.textContent }; });
+  await page.evaluate(() => { const g = window.__hml(), e = g.enemies[0]; e.d = e.P.len - 90; }); await settle(page, 900);
+  const near = await page.evaluate(() => { const c = document.getElementById('coach'); return c.hidden ? '' : c.textContent; });
+  check('dream coach: "TRY THIS!" waits until a monster is near Gary (it used to fire at the entrance, and the swing hit nothing)', far.ready && !/TRY THIS/.test(far.coach) && /TRY THIS/.test(near), JSON.stringify({ far, near }));
+  await ctx.close(); }
 // ---------- Gary's Dream respects "Screen shake: off" (review) ----------
 { const peak = async shakeOn => { const save = JSON.parse(JSON.stringify(b30)); save.settings.shake = shakeOn; const { ctx, page } = await openWith(save);
     await startLevel(page, 0);
@@ -133,7 +178,7 @@ const startLevel = async (page, i) => { await page.evaluate(i => document.queryS
   await startLevel(page, 0);
   await page.evaluate(() => { const g = window.__hml(); startWave(g); g.spawnQ.length = 0; g.spawnQ.push({ type: 'rat', at: 1e9 }); g.enemies.length = 0; for (const off of [6, 40, 80]) { const e = spawn(g, 'rat', g.map.P[0].len - off, 0); e.hp = e.maxHp = 9999; } });
   await page.waitForFunction(() => window.__hml().pile <= window.__hml().pileMax - 3, null, { timeout: 20000 }); await settle(page, 400);
-  const th = await page.evaluate(() => { const t = [...document.querySelectorAll('.toast')], st = document.getElementById('stage').getBoundingClientRect(); return { n: t.filter(x => /nicked/.test(x.textContent)).length, text: (t.find(x => /nicked/.test(x.textContent)) || {}).textContent, top: t.length ? (t[0].getBoundingClientRect().top - st.top) / st.height : 1, spoon: window.__hmlSave.meta().toldSpoon }; });
+  const th = await page.evaluate(() => { const t = [...document.querySelectorAll('.toast')], st = document.getElementById('stage').getBoundingClientRect(); return { n: t.filter(x => /nicked/.test(x.textContent)).length, text: (t.find(x => /nicked/.test(x.textContent)) || {}).textContent, top: document.querySelector('#toastsTop .toast') ? (document.querySelector('#toastsTop .toast').getBoundingClientRect().top - st.top) / st.height : 1, spoon: window.__hmlSave.meta().toldSpoon }; });
   check('theft: three thefts make one running count, not three stacked toasts, and it sits at the top of the board', th.n === 1 && /^3 items nicked this wave/.test(th.text || '') && th.top < .3, JSON.stringify(th));
   check('theft: Gary’s one-off "not me good spoon" line is used up after the first theft on a save', th.spoon === 1);
   // the boss bar is a slim strip at the top, not over Gary
@@ -147,11 +192,12 @@ const startLevel = async (page, i) => { await page.evaluate(i => document.queryS
   await page.goto(BASE, { waitUntil: 'load' }); await page.waitForFunction(() => window.__hml && window.__hml());
   let card = null;
   for (let i = 0; i < 120 && !card; i++) { await settle(page, 250);
-    card = await page.evaluate(() => { const m = document.querySelector('#sheet .bcard.coachme'); return m ? { who: m.dataset.build, label: m.dataset.coach, after: getComputedStyle(m, '::after').content, oncard: document.getElementById('coach').classList.contains('oncard'), bubble: getComputedStyle(document.getElementById('coach')).visibility } : null; });
+    card = await page.evaluate(() => { const m = document.querySelector('#sheet .bcard.coachme'); return m ? { who: m.dataset.build, label: m.dataset.coach, after: getComputedStyle(m, '::after').content, labelTop: parseFloat(getComputedStyle(m, '::after').top), chipTop: m.querySelector('.kchip') ? m.querySelector('.kchip').getBoundingClientRect().top - m.getBoundingClientRect().top : 0, oncard: document.getElementById('coach').classList.contains('oncard'), bubble: getComputedStyle(document.getElementById('coach')).visibility } : null; });
     if (card) break;
     const p = await page.evaluate(() => { const c = document.getElementById('coach'); if (c.hidden) return null; const r = c.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + (c.classList.contains('ring') ? 30 : r.height + 18) }; });
     if (p) await page.mouse.click(p.x, p.y); }
   check('first game: the second hire the coach suggests is Big Marg, and the label rides on her glowing card', card && card.who === 'bonk' && /Try Big Marg!/.test(card.label) && /Try Big Marg!/.test(card.after) && card.oncard && card.bubble === 'hidden', JSON.stringify(card));
+  check('first game: the label sits on the card’s top edge, clear of the trait pills it used to cover', card && card.labelTop < 0 && card.chipTop > 30, JSON.stringify(card && { labelTop: card.labelTop, chipTop: card.chipTop }));
   await page.evaluate(() => { const g = window.__hml(); g.wave = g.waveCount - 1; g.waveActive = false; g.enemies.length = 0; g.spawnQ.length = 0; }); await settle(page, 500);
   const hud = await page.evaluate(() => { const w = document.getElementById('wave'); return { text: w.textContent, cut: w.scrollWidth - w.clientWidth }; });
   check('HUD: before the last wave it says "Boss next!" and fits ("Wave 2/3 · bos…" was cut off)', hud.text === 'Boss next!' && hud.cut <= 0, JSON.stringify(hud));

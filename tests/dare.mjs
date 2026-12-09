@@ -52,7 +52,11 @@ const openWith = async (save, query) => { const { ctx, page } = await newPage(br
   await page.evaluate(() => { const g = window.__hml(); g.wave = 4; g.lastWaveCleared = 4; ev(g, 'waveEnd', { wave: 4, bonus: 0 }); }); await settle(page, 600);
   const ban = await page.evaluate(() => document.getElementById('banner').textContent);
   check('mid-run: the moment the dare is beaten gets a banner', /DARE BEATEN/.test(ban) && /Gaz/.test(ban), ban);
-  await settle(page, 2500); const c = await page.$('#modalCard .dcard'); if (c) { await settle(page, 600); await c.click({ force: true }); await settle(page, 500); }
+  await settle(page, 1000);
+  const held = await page.evaluate(() => ({ banner: document.getElementById('banner').classList.contains('show'), modal: !document.getElementById('modal').hidden }));
+  check('mid-run: the banner gets its time before the bonus cards cover it (it used to be on screen for half a second)', held.banner && !held.modal, JSON.stringify(held));
+  await settle(page, 1800);
+  check('mid-run: then the bonus cards arrive', await page.evaluate(() => !document.getElementById('modal').hidden && document.querySelectorAll('#modalCard .dcard').length >= 3)); const c = await page.$('#modalCard .dcard'); if (c) { await settle(page, 600); await c.click({ force: true }); await settle(page, 500); }
   await page.evaluate(() => { const g = window.__hml(); startWave(g); g.pile = 0; g.over = true; g.won = false; g.waveActive = false; ev(g, 'over', { won: false }); }); await settle(page, 3500);
   const res = await page.innerText('#modalCard');
   check('results: says the dare is beaten, with both scores', /Dare beaten!/.test(res) && /You: 4 waves\. Gaz: 3 waves\./.test(res), res.slice(0, 200).replace(/\n+/g, ' / '));
@@ -110,8 +114,12 @@ const openWith = async (save, query) => { const { ctx, page } = await newPage(br
   // beat it, pick the card, close the app, come back, clear another wave: no second "DARE BEATEN"
   await page.evaluate(() => { const g = window.__hml(); g.wave = 31; g.lastWaveCleared = 31; ev(g, 'waveEnd', { wave: 31, bonus: 0 }); }); await settle(page, 600);
   const ban1 = await page.evaluate(() => document.getElementById('banner').textContent);
-  await settle(page, 2600); await page.evaluate(() => { const c = document.querySelector('#modalCard .dcard'); if (c) c.click(); }); await settle(page, 900);
-  await page.evaluate(() => { const c = document.querySelector('#modalCard .dcard'); if (c) c.click(); }); await settle(page, 600);
+  // impatient: tap Start wave during the banner. The pick opens now, and its delayed timer must not offer a second one
+  await page.evaluate(() => document.getElementById('startBtn').click()); await settle(page, 900);
+  const n0 = await page.evaluate(() => window.__hml().cards.length);
+  await page.evaluate(() => { const c = document.querySelector('#modalCard .dcard'); if (c) c.click(); }); await settle(page, 2400);
+  const twice = await page.evaluate(() => ({ modal: !document.getElementById('modal').hidden, cards: window.__hml().cards.length }));
+  check('mid-run: tapping Start wave during the banner brings the pick forward, and it is offered once', !twice.modal && twice.cards === n0 + 1, JSON.stringify({ n0, twice }));
   await page.reload({ waitUntil: 'load' }); await settle(page, 1300); await page.click('#contBtn', { force: true }); await settle(page, 900);
   await page.evaluate(() => { const c = document.querySelector('#modalCard .dcard'); if (c) c.click(); document.getElementById('banner').textContent = ''; }); await settle(page, 600);
   await page.evaluate(() => { const g = window.__hml(); g.wave = 32; g.lastWaveCleared = 32; ev(g, 'waveEnd', { wave: 32, bonus: 0 }); }); await settle(page, 600);

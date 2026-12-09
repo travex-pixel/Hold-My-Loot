@@ -143,8 +143,14 @@ body {
 #cv { display: block; touch-action: none; border-radius: 18px; box-shadow: 0 10px 30px rgba(50,40,25,.25), 0 0 0 1.5px rgba(120,95,60,.25); }
 
 /* toasts stack with transforms, not layout, so a new one never shifts the page (CLS) */
-#toasts { position: absolute; left: 50%; top: 50px; transform: translateX(-50%); width: min(90%, 370px); height: 0; pointer-events: none; z-index: 3; }
-#toasts .toast { position: absolute; left: 0; right: 0; top: 0; }   /* at the top of the board: they used to sit on the road in front of Gary, hiding the thieves */
+/* Tips sit low on the board: what they talk about (the next wave, the gate, a boss walking in) arrives at the top.
+   The theft count is the one toast at the top: thefts happen at the bottom, at Gary, and it used to hide the thieves. */
+#toasts, #toastsTop { position: absolute; left: 50%; transform: translateX(-50%); width: min(90%, 370px); height: 0; pointer-events: none; z-index: 3; }
+#toasts { bottom: calc(13% + 12px); }
+#toastsTop { top: 50px; }
+#toasts { transition: opacity .2s; } #toasts.duck { opacity: 0; }   /* a theft is the main event: tips step aside for two seconds so the thief, the label and Gary's mutter can be seen */
+#toasts .toast { position: absolute; left: 0; right: 0; bottom: 0; }
+#toastsTop .toast { position: absolute; left: 0; right: 0; top: 0; }
 /* loot stolen: the pile meter flashes red and shakes, so a theft is seen where the count is */
 .pilewrap.hit { animation: pilehit .6s; } @keyframes pilehit { 0%, 100% { transform: none; } 15% { transform: translateX(-4px); color: #C0392B; } 35% { transform: translateX(4px); color: #C0392B; } 55% { transform: translateX(-2px); } }
 @media (prefers-reduced-motion: reduce) { .pilewrap.hit { animation: none; color: #C0392B; } }
@@ -167,7 +173,6 @@ html, body { overscroll-behavior: none; } #modalCard, #sheet, #deskInfo { oversc
 .toast.bad { background: #FBE1DA; border-color: #E7B0A4; }
 .toast.rare { background: #EFE3FA; border-color: #CDB4EA; }
 .toast.out { opacity: 0; }
-#stage.boss #toasts { top: 50px; }
 
 #bossbar { position: absolute; left: 50%; top: 5px; transform: translateX(-50%); width: min(90%, 336px); z-index: 2; pointer-events: none; }   /* a slim bar along the top edge: it used to sit over Gary and the pile for the whole fight */
 #bossname { position: absolute; left: 0; right: 0; top: 0; z-index: 1; text-align: center; font-family: Fraunces, Georgia, serif; font-weight: 800; font-size: 12px; line-height: 17px; color: #3B2F2A; text-shadow: 0 0 3px #FFF9EC, 0 0 2px #FFF9EC; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 8px; }
@@ -530,7 +535,7 @@ button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px 
 /* inside a sheet the coach talks from outside it, so the sheet's own words stay readable, and the thing to tap glows */
 #coach.oncard { visibility: hidden; }   /* the label is drawn on the glowing card instead (it used to float where it could look like it meant the card below) */
 #sheet .bcard.coachme { overflow: visible; }
-#sheet .bcard.coachme::after { content: attr(data-coach); position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); background: #3B2F2A; color: #FFF6E2; font: 900 12.5px Nunito, sans-serif; letter-spacing: .3px; padding: 3px 10px; border-radius: 12px; white-space: nowrap; z-index: 4; box-shadow: 0 4px 10px rgba(40,30,20,.35); pointer-events: none; }
+#sheet .bcard.coachme::after { content: attr(data-coach); position: absolute; left: 50%; top: -11px; transform: translateX(-50%); background: #3B2F2A; color: #FFF6E2; font: 900 12.5px Nunito, sans-serif; letter-spacing: .3px; padding: 3px 10px; border-radius: 12px; white-space: nowrap; z-index: 4; box-shadow: 0 4px 10px rgba(40,30,20,.35); pointer-events: none; }
 #coach.below { transform: translate(-50%, 0); flex-direction: column-reverse; }
 #coach.below i { border-top: 0; border-bottom: 14px solid #3B2F2A; margin-top: 0; margin-bottom: -1px; }
 #sheet .coachme { box-shadow: 0 0 0 3px #FFE07A, 0 0 16px 4px rgba(255,190,40,.75); animation: coachglow 1s ease-in-out infinite; position: relative; z-index: 1; }
@@ -820,6 +825,7 @@ small.spare { display: block; color: var(--muted); font-weight: 800; margin: 3px
   <main id="stage">
     <canvas id="cv" aria-label="Game board: Gary asleep at the bottom, monsters come down the road"></canvas>
     <div id="toasts" aria-live="polite"></div>
+    <div id="toastsTop" aria-live="polite"></div>
     <div id="bossbar" hidden><div id="bossname">Boss</div><div class="bosstrack"><i id="bossfill"></i></div></div>
     <div id="sheet" hidden></div>
     <div id="banner" aria-live="polite"></div>
@@ -3930,6 +3936,7 @@ const R = (function () {
   // Labels born on the same spot read as a smudge ("SYNERGY / BONK! / +5 Bonking" in one heap), so a new one is
   // lifted clear of any fresh label already there.
   const thieves = [];
+  let stealPop = null;
   function pop(x, y, txt, col, big) {
     for (let k = 0; k < 4; k++) { if (!pops.some(p => p.t < .5 && Math.abs(p.x - x) < 64 && Math.abs(p.y - p.t * 24 - y) < 12)) break; y -= 13; }
     pops.push({ x, y, txt, col, big, t: 0 });
@@ -4017,7 +4024,10 @@ const R = (function () {
         case 'gate': snd('gate'); hintGate = false; burst(G.map.gate.x, G.map.gate.y, 6, { kind: 'dust', col: ['#E8D9B8'], sp: 30, life: .4, size: 3 }); break;
         case 'swing': snd('bigwhoosh'); garySwing = 1; garySwingL = f.L || 1; burst(GARY.x, GARY.y - 20, 18, { kind: 'star', col: ['#FFFFFF', '#FFE58A', '#BFE3FF'], sp: 120, life: .7, size: 3 }); break;
         case 'roll': snd('boing'); garyRoll = 1; P({ kind: 'junk', x: GARY.x + 10, y: GARY.y - 18, vx: 70, vy: -100, g: 300, vr: 9, life: 1, icon: '🩴', size: 13 }); break;
-        case 'steal': snd('steal'); pop(GARY.x, GARY.y - 82, '-' + f.n + (f.n > 1 ? ' ITEMS!' : ' ITEM!'), '#C0392B', true); if (!reduced) flash = Math.max(flash, .12);
+        case 'steal': snd('steal');
+          if (stealPop && stealPop.t < .7 && pops.includes(stealPop)) { stealPop.n += f.n; stealPop.txt = '-' + stealPop.n + ' ITEMS!'; stealPop.t = Math.min(stealPop.t, .12); }   // a rush of thefts: one growing label
+          else { pop(GARY.x, GARY.y - 82, '-' + f.n + (f.n > 1 ? ' ITEMS!' : ' ITEM!'), '#C0392B', true); stealPop = pops[pops.length - 1]; stealPop.n = f.n; }
+          if (!reduced) flash = Math.max(flash, .12);
           if (f.ghost && thieves.length < 6) thieves.push({ e: f.ghost, t: 0, dir: f.ghost.x < W / 2 ? -1 : 1, col: ['#F2C14E', '#E0645A', '#5C9BE0', '#A66BE0'][thieves.length % 4] }); for (let i = 0; i < f.n; i++) P({ kind: 'gem', x: GARY.x + (Math.random() - .5) * 30, y: GARY.y - 14, vx: (Math.random() - .5) * 160, vy: -140 - Math.random() * 60, g: 260, vr: 10, life: .9, size: 5, col: ['#F2C14E', '#E0645A', '#5C9BE0', '#A66BE0'][i % 4] }); break;
         case 'shake': if (settings.shake && !reduced) shake = Math.max(shake, f.m); break;
         case 'smash':
@@ -5668,7 +5678,10 @@ const R = (function () {
   function tickPortraitAnim(dt) { const a = towerAnim[999]; if (a) a.t += dt; }
   // ---- speech bubbles over the battlefield ----
   const bubbles = []; let RDT = 0;
-  function say(x, y, txt, dur) { if (bubbles.length > 3) bubbles.shift(); bubbles.push({ x, y, txt, t: 0, life: Math.max(2, dur || 2.2) }); }
+  function say(x, y, txt, dur) {
+    for (let i = bubbles.length - 1; i >= 0; i--) if (Math.abs(bubbles[i].x - x) < 26 && Math.abs(bubbles[i].y - y) < 44) bubbles.splice(i, 1);   // same speaker: the new line replaces the old one
+    if (bubbles.length > 3) bubbles.shift(); bubbles.push({ x, y, txt, t: 0, life: Math.max(2, dur || 2.2) });
+  }
   function drawBubbles() {
     for (const b of bubbles) b.t += RDT;   // real seconds: a joke is readable at any game speed
     for (let i = bubbles.length - 1; i >= 0; i--) if (bubbles[i].t > bubbles[i].life) bubbles.splice(i, 1);
@@ -5690,7 +5703,7 @@ const R = (function () {
   function banner2(a, b) { if (window.__hmlBanner) window.__hmlBanner(a, b); }
   function reset() { bubbles.length = 0; dreamT = 0; freezeT = 0; nums.length = 0; flash = 0; hitstop = 0; parts.length = 0; pops.length = 0; flyers.length = 0; thieves.length = 0; for (const k in towerAnim) delete towerAnim[k]; shake = 0; garySwing = 0; garyRoll = 0; hintGate = true; }
   function tap(x, y) { P({ kind: 'ring', x, y, life: .3, size: 3, col: '#FFF6E2' }); }
-  return { tap, setLite: v => { LITE = !!v; }, isLite: () => LITE, _bg: () => bgCanvas, frame, reset, celebrate, takeHitstop, portrait, garyPortrait, portraitWith, poke, tickPortraitAnim, say, invalidate: () => { bgKey = ''; }, peek: () => ({ shake, flash, hitstop }) };
+  return { tap, setLite: v => { LITE = !!v; }, isLite: () => LITE, _bg: () => bgCanvas, frame, reset, celebrate, takeHitstop, portrait, garyPortrait, portraitWith, poke, tickPortraitAnim, say, invalidate: () => { bgKey = ''; }, peek: () => ({ shake, flash, hitstop, pops: pops.map(p => p.txt), bubbles: bubbles.map(b => b.txt) }) };
 })();
 
 </script>
@@ -6165,7 +6178,7 @@ const R = (function () {
     try { tutTick(); } catch (e) { hideCoach(); }
     // auto-start: veterans can skip the gap between waves (never before the first wave of a head start: there's gold to spend)
     // the first game waits for the player: the next wave starts only once they've hired the crew member the coach asks for
-    if (((meta.settings.autoWave && VET()) || (G && G.grace && (G.towers.filter(Boolean).length > G.wave || graceWaited()))) && G && state === 'play' && !G.waveActive && !G.over && G.wave > 0 && G.wave < G.waveCount && !(G.stats.headStart && G.wave === G.stats.headStart - 1) && $('modal').hidden && (!sheetMode || G.grace) && !paused && !menuOpen) {
+    if (((meta.settings.autoWave && VET()) || (G && G.grace && (G.towers.filter(Boolean).length > G.wave || graceWaited()))) && G && state === 'play' && !G.waveActive && !G.draftDue && !G.over && G.wave > 0 && G.wave < G.waveCount && !(G.stats.headStart && G.wave === G.stats.headStart - 1) && $('modal').hidden && (!sheetMode || G.grace) && !paused && !menuOpen) {
       if (!autoAt) autoAt = performance.now() + 2200;
       const left = Math.ceil((autoAt - performance.now()) / 1000); const sbt = $('startBtn'); if (sbt && left > 0) sbt.textContent = 'Next wave in ' + left + '\u2026';
       if (performance.now() >= autoAt) { autoAt = 0; saveRun(); if (startWave(G)) { closeSheet(); lastHud = ''; } }
@@ -6183,8 +6196,9 @@ const R = (function () {
 
   function buzz(ms) { try { if (meta.settings.haptics !== false && navigator.vibrate && !matchMedia('(prefers-reduced-motion: reduce)').matches) navigator.vibrate(ms); } catch (e) {} }
   // ---------- toasts ----------
+  let duckTimer = 0;
   function toast(msg, kind, key) {
-    const box = $('toasts'); let d = key ? box.querySelector('[data-key="' + key + '"]') : null;
+    const box = $(key === 'theft' ? 'toastsTop' : 'toasts'); let d = key ? box.querySelector('[data-key="' + key + '"]') : null;
     if (d) { d.textContent = msg; d.classList.remove('out'); clearTimeout(d._t1); clearTimeout(d._t2); }   // same subject: update the one toast
     else { d = document.createElement('div'); d.className = 'toast' + (kind ? ' ' + kind : ''); if (key) d.dataset.key = key; d.textContent = msg; box.prepend(d); }
     while (box.children.length > 2) box.lastChild.remove();
@@ -6192,7 +6206,8 @@ const R = (function () {
     d._t1 = setTimeout(() => { d.classList.add('out'); d._t2 = setTimeout(() => { d.remove(); stackToasts(); }, 400); }, kind === 'big' ? 3400 : 2600);
   }
   function stackToasts() {
-    let y = 0; for (const c of $('toasts').children) { c.style.transform = 'translateY(' + y + 'px)'; y += c.offsetHeight + 5; }
+    let y = 0; for (const c of $('toasts').children) { c.style.transform = 'translateY(' + (-y) + 'px)'; y += c.offsetHeight + 5; }
+    y = 0; for (const c of $('toastsTop').children) { c.style.transform = 'translateY(' + y + 'px)'; y += c.offsetHeight + 5; }
   }
 
   // ---------- events ----------
@@ -6205,12 +6220,14 @@ const R = (function () {
       if (e.type === 'heist' && e.item.tier >= 2 && !G.taster) { const nowT = performance.now(); if (!(heistToastAt[e.item.name] > nowT - 8000)) { heistToastAt[e.item.name] = nowT; toast((Math.random() < .3 ? 'Nek minnit. ' : '') + e.base + ' grabbed ' + e.item.name + ' and is using it.', 'bad'); } }
       else if (e.type === 'stolen') { const pw = document.querySelector('.pilewrap'); if (pw) { pw.classList.remove('hit'); void pw.offsetWidth; pw.classList.add('hit'); } buzz(40); }
       if (e.type === 'stolen') { const lostW = G.stats.waveLost[G.wave - 1] || e.n, nowT = performance.now();
+        $('toasts').classList.add('duck'); clearTimeout(duckTimer); duckTimer = setTimeout(() => $('toasts').classList.remove('duck'), 2000);
         toast(lostW + (lostW > 1 ? ' items' : ' item') + ' nicked this wave.' + (e.carry ? ' One left wearing ' + e.carry.name + '.' : ''), 'bad', 'theft');
-        if (!meta.toldSpoon) { meta.toldSpoon = 1; garyMutterAt = nowT; R.say(GARY.x, GARY.y - 34, 'zzz... not me good spoon...', 3); }
+        if (G.over) {}   // he's awake (or cleaned out) and has his own line for that
+        else if (!meta.toldSpoon) { meta.toldSpoon = 1; garyMutterAt = nowT; R.say(GARY.x, GARY.y - 34, 'zzz... not me good spoon...', 3); }
         else if (nowT - garyMutterAt > 6000 && G.pile > 0) { garyMutterAt = nowT; R.say(GARY.x, GARY.y - 34, GARY_MUTTERS[Math.floor(Math.random() * GARY_MUTTERS.length)], 2.4); } }
       else if (e.type === 'say') R.say(e.x, e.y, e.txt, e.dur);
       else if (e.type === 'forcedWave' && !G._toldForced) { G._toldForced = 1; toast('In the Long Nap, a wave that drags on sends the next one anyway.', 'big'); lastHud = ''; }
-      else if (e.type === 'waveStart') { SFX.play('wave'); if (G.grace && G.waveCount === 3) { if (e.wave === 2) banner('Wave 2 of 3', 'Nice. One more, then the boss.', 'event'); else if (e.wave === 3) banner('BOSS WAVE', 'Kevin wants Gary\u2019s loot.', 'event'); } }
+      else if (e.type === 'waveStart') { SFX.play('wave'); { const st = $('toasts').querySelector('[data-key="start"]'); if (st) { clearTimeout(st._t1); clearTimeout(st._t2); st.remove(); stackToasts(); } } if (G.grace && G.waveCount === 3) { if (e.wave === 2) banner('Wave 2 of 3', 'Nice. One more, then the boss.', 'event'); else if (e.wave === 3) banner('BOSS WAVE', 'Kevin wants Gary\u2019s loot.', 'event'); } }
       else if (e.type === 'rareDrop') { SFX.play('rare'); toast(RARITY[e.item.tier].k + ' drop: ' + e.item.name, 'rare'); }
       else if (e.type === 'boss') { R.say(GARY.x, GARY.y - 34, 'zzz... five more minutes...', 2.4); trackEvent('boss_spawn', { boss: e.bt, level_id: G.map.id, wave: G.wave }); trackFirst('bossSeen', 'first_boss_encounter', { boss: e.bt, level_id: G.map.id }); SFX.play('boss'); const d = ENEMIES[e.bt]; const parts = d.intro.split('. '); banner(parts[0], parts.slice(1).join('. '), 'boss'); const drop = BOSS_ITEMS[e.bt]; setTimeout(() => toast(d.tip + (drop && !meta.stash[drop.name] ? ' Drops: ' + drop.icon + ' ' + drop.name + '.' : ''), 'big'), 2900); }
       else if (e.type === 'bossDead') { slowMo = 1.1; bossDownAt = performance.now(); const tw = G.towers.map((t, i) => t ? i : -1).filter(i => i >= 0); if (tw.length) { const p = G.map.pads[tw[Math.floor(Math.random() * tw.length)]]; R.say(p[0], p[1] - 52, ['Get wrecked.', 'Bye!', 'Easy.', 'Too easy.', 'And stay down.'][Math.floor(Math.random() * 5)], 1.8); }
@@ -6238,9 +6255,9 @@ const R = (function () {
       else if (e.type === 'ultimate') toast('ULTIMATE unlocked: ' + TIER_NOTES[e.tt][3].replace('ULTIMATE: ', '') + '!', 'rare');
       else if (e.type === 'levelUp') { const ti = G.towers.findIndex(t => t && TOWERS[t.type].skill === e.s); if (ti >= 0) { const p = G.map.pads[ti]; R.say(p[0], p[1] - 52, '\u2b06 ' + SKILL_NAMES[e.s] + ' ' + e.L + '!', 2.2); } else toast('Level up! ' + SKILL_NAMES[e.s] + ' ' + e.L + '.', 'rare', 'lvl'); SFX.play('pick'); }
       else if (e.type === 'poke') toast(e.ok ? 'Gary swung his sword in his sleep.' : 'Gary rolled over and knocked his thong off the pile.', e.ok ? 'rare' : 'bad');
-      else if (e.type === 'waveEnd') { if (!(G.grace && e.wave <= 2)) G.draftDue = { wave: e.wave, bonus: e.bonus }; saveRun(); dareCheck();
+      else if (e.type === 'waveEnd') { if (!(G.grace && e.wave <= 2)) G.draftDue = { wave: e.wave, bonus: e.bonus }; saveRun(); const dareFell = dareCheck();
         trackEvent('wave_complete', { level_id: G.map.id, chapter: G.map.chapter || 1, mode: G.mode, wave: e.wave, perfect: !!e.perfect, kept: G.pile, towers: G.towers.filter(Boolean).length, secs: Math.round(G.t), first_run: !!G.grace });
-        if (e.wave === 1 && !storageWorks() && !toldStorage) { toldStorage = true; toast(window.HML_PORTAL ? 'Heads up: this browser isn\u2019t saving your progress. Allow site data or leave private browsing to keep it.' : 'Heads up: this browser isn\u2019t saving your progress. Open holdmyloot.com in Chrome or Safari to keep it.', 'bad'); } if (G.grace && e.wave <= 2) { lastHud = ''; } else setTimeout(() => showDraft(e.wave, e.bonus), 550); }
+        if (e.wave === 1 && !storageWorks() && !toldStorage) { toldStorage = true; toast(window.HML_PORTAL ? 'Heads up: this browser isn\u2019t saving your progress. Allow site data or leave private browsing to keep it.' : 'Heads up: this browser isn\u2019t saving your progress. Open holdmyloot.com in Chrome or Safari to keep it.', 'bad'); } if (G.grace && e.wave <= 2) { lastHud = ''; } else { const run = G; setTimeout(() => { if (G === run && G.draftDue && G.draftDue.wave === e.wave) showDraft(e.wave, e.bonus); }, dareFell ? 2500 : 550); } }   // DARE BEATEN gets its 2.4 s before the cards cover it
       else if (e.type === 'dream') { /* visuals in renderer */ }
       else if (e.type === 'over') {
         const mus = meta.settings.music !== false;
@@ -6399,6 +6416,7 @@ const R = (function () {
   // ---------- bottom bar ----------
   $('startBtn').addEventListener('click', () => {
     if (!G) return;
+    if (!G.waveActive && G.draftDue && state === 'play' && $('modal').hidden) return showDraft(G.draftDue.wave, G.draftDue.bonus);   // a bonus pick is owed: that first
     if (!G.waveActive) { saveRun(); if (startWave(G)) { closeSheet(); lastHud = ''; } }
     else if (canCallEarly(G)) { startWave(G); lastHud = ''; if (!toldEarly) { toldEarly = true; toast('Called early: bonus gold, but no card for that wave.'); } }
   });
@@ -6907,9 +6925,9 @@ const R = (function () {
   }
   // the moment a dare falls, mid-run
   function dareCheck() {
-    if (!G || !G.dare || G.dareDone || dareScore(G) <= G.dare.s) return;
+    if (!G || !G.dare || G.dareDone || dareScore(G) <= G.dare.s) return false;
     G.dareDone = true; banner('DARE BEATEN', dareWho(G.dare, true) + '’s ' + dareAmount(G.dare) + ' is toast. Keep going!', 'event'); R.celebrate(); SFX.play('ultimate');
-    trackEvent('dare_beaten', { kind: G.dare.k, score: G.dare.s });
+    trackEvent('dare_beaten', { kind: G.dare.k, score: G.dare.s }); return true;
   }
   // "Play again" on a dare that still stands: the new run keeps chasing it
   function againWithDare(start) { const d = G && G.dare && dareScore(G) <= G.dare.s ? G.dare : null; start(); if (d && G) { G.dare = d; saveRun(); } }
@@ -7102,7 +7120,7 @@ const R = (function () {
     if (run.between && G.wk) { G.over = true; G.won = true; G.wave = G.waveCount; return showLegDone(); }   // back at the relic pick
     if (G.dare) G.dareDone = dareScore(G) > G.dare.s;   // already beaten before the app closed: no second banner
     if (G.draftDue) return showDraft(G.draftDue.wave, G.draftDue.bonus);   // the pick they were owed when the app closed, straight away so Start can't slip in first
-    toast('Back on ' + G.map.name + '. Tap Start wave when ready.', 'big');
+    toast('Back on ' + G.map.name + '. Tap Start wave when ready.', 'big', 'start');
   }
   let autoAt = 0;
   window.__hmlBanner = (a, b) => { try { banner(a, b, 'event'); } catch (e) {} };
@@ -7159,6 +7177,7 @@ const R = (function () {
     if (meta.toldDreamBtn || !G || G.mode === 'raid' || !$('modal').hidden || G.over || paused || sheetMode || $('banner').classList.contains('show')) return false;
     if (G.stats.dreams > 0 || (meta.wins || 0) >= 5) { meta.toldDreamBtn = 1; saveMeta(); return false; }
     if (!G.waveActive || !canDream(G)) return false;
+    if ((G.dream === 'swing' || G.dream === 'snore') && !G.enemies.some(e => Math.hypot(e.x - GARY.x, e.y - GARY.y) < 160 || e.d >= e.P.len - 200)) return false;   // wait until it would land: these two only reach near Gary
     showCoach(elPt($('pokeBtn')), 'TRY THIS!', false); return true;
   }
   // the first game waits for the hire the coach asks for, but with two crew it can't be lost (tests/taster-sim.mjs),
@@ -7287,7 +7306,7 @@ const R = (function () {
       return hideCoach();
     }
   }
-  function begin() { if (window.__easeQuality) window.__easeQuality(); hideCoach(); SFX.music('game'); SFX.duck(false); toldDream = false; toldCredit = false; state = 'play'; paused = false; toldGrab = false; toldHat = false; jobToasted = {}; jobTick = 60; lastHud = ''; closeSheet(); R.reset(); $('toasts').innerHTML = ''; }
+  function begin() { if (window.__easeQuality) window.__easeQuality(); hideCoach(); SFX.music('game'); SFX.duck(false); toldDream = false; toldCredit = false; state = 'play'; paused = false; toldGrab = false; toldHat = false; jobToasted = {}; jobTick = 60; lastHud = ''; closeSheet(); R.reset(); $('toasts').innerHTML = ''; $('toasts').classList.remove('duck'); $('toastsTop').innerHTML = ''; }
 
   function showMerchant() {
     if (!G || !G.merchant) return;
@@ -7320,7 +7339,7 @@ const R = (function () {
       const c = cards[+b.dataset.i]; applyCard(G, c); if (!head) G.draftDue = null;
       if (head && head.k < head.n) return showDraft(wave, bonus, true, { k: head.k + 1, n: head.n });
       closeModal(); state = 'play'; lastHud = ''; saveRun();
-      toast(head ? 'Wave ' + (wave + 1) + ' next. Hire your crew, then tap Start wave.' : c.name + ((meta.toldStartN = (meta.toldStartN || 0) + 1) <= 2 ? '. Tap Start wave when ready.' : '.'), head ? 'big' : undefined);
+      toast(head ? 'Wave ' + (wave + 1) + ' next. Hire your crew, then tap Start wave.' : c.name + ((meta.toldStartN = (meta.toldStartN || 0) + 1) <= 2 ? '. Tap Start wave when ready.' : '.'), head ? 'big' : undefined, 'start');
     });
   }
 
