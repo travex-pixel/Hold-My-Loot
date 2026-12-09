@@ -328,8 +328,8 @@ Levels 4-10 (from a playtest as a newcomer)
 Feel (from a frame-by-frame audit of the live game)
 - A theft is now an event: a red "-1 ITEM!", the thief hops and legs it with a gem, Gary mutters in his sleep, and
   one running count replaces the stack of toasts. It was the game's premise and had almost no feedback.
-- Toasts moved to the top of the board and the boss bar became a slim strip on the top edge. Both used to cover
-  the road in front of Gary.
+- The theft count sits at the top of the board, tips step aside while a theft plays out, and the boss bar became a
+  slim strip on the top edge. Toasts and the bar used to cover the road in front of Gary.
 - Boss kills get their moment: PERFECT DEFENCE and the results wait for "X is down!". Kevin calls for backup
   twice mid-fight. Gary's Dream lands with a held frame, a shake and its name across the board.
 - Kills show the gold they paid instead of "+12 Chucking". Skill level-ups pop over the crew member.
@@ -364,3 +364,13 @@ From an independent review of the sprint's own code (each has a check that fails
 - "Save and quit" in the pause after the last kill no longer throws the win away.
 - "DARE BEATEN" is said once, not again after Continue.
 - Gary's Dream respects the "Screen shake" setting.
+
+From a side-by-side playtest against build 34 (scripted browser sessions, not people)
+- Tips went back to the bottom of the board. The sprint had moved every toast to the top, where they hid the
+  entrance, the next-wave label and level 2's "leave the gate shut" coach. Only the theft count stays up there.
+- A rush of thefts is one growing "-5 ITEMS!" instead of a smear of "-1 ITEM!".
+- One speech bubble per speaker: a new line replaces the old one. Gary doesn't mutter after he's woken up.
+- "DARE BEATEN" gets its 2.4 seconds before the bonus cards cover it (it was on screen for half a second).
+- Tapping Start wave while a bonus pick is owed opens the pick instead of skipping it.
+- "Tap Start wave when ready" goes when the wave starts. The Dream coach waits until the Dream would hit
+  something. The coach's label no longer covers the card's trait pills.

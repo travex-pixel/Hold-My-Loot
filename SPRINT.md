@@ -49,7 +49,7 @@ as such. The two things only a person can confirm are listed under "Not verified
 - **Gav lays strips about 15% more often.** Hard-mode wins with him went from 81% to 87% (70 bot runs each).
 - **Banjo and DJ Brendo are recommended more often.**
 - **Gary has eight waking lines** and something to say when he's cleaned out. The HUD says "Boss next!".
-- **Toasts and the boss bar moved off the road** to the top edge of the board.
+- **The boss bar moved off the road** to a slim strip on the top edge, and the theft count sits at the top.
 
 ### Pass 3: reliability
 - **A bonus pick survives closing the app.** It comes back as the same three cards, with the same rerolls, and
@@ -75,7 +75,27 @@ Each of the first seven fixes (eight code changes, counting the saved rerolls se
 and the suite re-run. All eight reverts were caught by the check named above, so the checks test the fix and not
 something next to it.
 
-PLACEHOLDER_PLAYTEST
+### From the side-by-side playtest against build 34
+A scripted browser playtest (iPhone 13, iPhone SE and desktop sizes; not people) compared ten of the sprint's
+changes with build 34, frame by frame. Nine were better outright. One was a regression the sprint had introduced:
+
+| Finding | Fix |
+|---|---|
+| **Regression.** Moving toasts to the top hid the entrance, the next-wave label and a boss walking in, and on level 2 the intro toast sat under the "LEAVE THE GATE SHUT" coach | Tips are back low on the board. Only the theft count stays at the top, and tips fade out for two seconds while a theft plays out |
+| "DARE BEATEN" was on screen for about half a second before the bonus cards covered it | The cards wait 2.5 s when a dare falls. Tapping Start wave brings them forward |
+| Five thefts at once smeared into a pile of "-1 ITEM!" | One growing "-5 ITEMS!" |
+| Gary's bubbles stacked; his sleepy mutter showed under his waking line | One bubble per speaker; no mutter once the run is over |
+| The coach label covered the suggested card's trait pills | It sits on the card's top edge |
+| "Tap Start wave when ready" hung over the fight | It goes when the wave starts |
+| The Dream coach said "TRY THIS!" as a wave began, and the swing hit nothing | It waits until a monster is near Gary |
+
+Each fix has a check, and each check was shown to fail with the fix reverted (PLACEHOLDER_MUT2).
+
+Reported by the playtest and not changed: the Kevin fight is about 24 seconds with nothing to do once the crew
+is placed (the two new beats made it 4 seconds longer); Sir Pantsalot's tip is 30 words in a 3.4-second toast; a
+treasure-goblin banner is replaced by the boss banner after a second; once the dare toast fades nothing on screen
+shows the target; tapping loot that lies on the Paddock gate also toggles the gate; the "Tap to upgrade" coach
+covers the HUD when the tower is on the top row. They are in the list at the end.
 
 ## Tried and thrown away
 - **Rat Mum capped at 14 babies, and Pete's lift tiring.** The first diagnosis of the Long Nap stall blamed these
@@ -130,10 +150,16 @@ above. Frame captures and bot logs from the sprint were working files and are no
 1. **Check sound on a real iPhone.** Two minutes, and it is the one known unknown in a shipped fix.
 2. **Get five real people to play the first three levels** while you watch. Everything above is inferred from
    bots and frames.
-3. **Landscape phones: the crew sheet is cramped.** Works, but tight.
-4. **Raid medal thresholds**, once there are real scores. The Landlord can also end a raid early.
-5. **Rat outlines** are hard to read on dark levels.
-6. **Home screen is long** on a small phone once every mode is unlocked.
-7. **Two unused gags** from the audit: Kevin's crown, the bin-chicken tax.
-8. **Decisions that are yours**: the leaderboard and Ko-fi switches (both still off), portal uploads, posting
+3. **The Kevin fight has 24 seconds with nothing to do.** A prompt to spend leftover gold, or a third beat.
+4. **Loot lying on the Paddock gate toggles the gate when tapped.** Loot should win the tap.
+5. **Show the dare target during the run**, not only at the start and when it falls.
+6. **Long tips in short toasts** (Sir Pantsalot's is 30 words in 3.4 seconds), and a goblin banner that the boss
+   banner replaces after a second.
+7. **Landscape phones: the crew sheet is cramped.** Works, but tight. The "Tap to upgrade" coach covers the HUD
+   for a tower on the top row.
+8. **Raid medal thresholds**, once there are real scores. The Landlord can also end a raid early.
+9. **Rat outlines** are hard to read on dark levels.
+10. **Home screen is long** on a small phone once every mode is unlocked.
+11. **Two unused gags** from the audit: Kevin's crown, the bin-chicken tax.
+12. **Decisions that are yours**: the leaderboard and Ko-fi switches (both still off), portal uploads, posting
    videos, and whether to wrap the game for Android.

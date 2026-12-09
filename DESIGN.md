@@ -504,8 +504,13 @@ Evidence, method and everything tried is in SPRINT.md. What matters for later wo
 - The self-update reload keeps other query parameters (it went to a bare `?v=N` and dropped `?ref=`).
 - Thefts are staged in the renderer: the `steal` fx carries a clone of the thief (`ghost`), drawn hopping and
   leaving with a gem (`thieves`). One keyed toast counts thefts per wave (`toast(msg, kind, key)`).
-- Toasts sit at the top of the board and the boss bar is a slim strip on the top edge: both used to cover the
-  road in front of Gary.
+- Two toast boxes. `#toastsTop` holds only the theft count (key `theft`): thefts happen at the bottom, at Gary.
+  `#toasts` holds every tip, low on the board, because what tips talk about (the next wave, the gate, a boss
+  walking in) arrives at the top; it fades out for 2 s on each theft (`.duck`). Moving all toasts to the top was
+  tried in this sprint and hid the entrance and level 2's gate coach. The boss bar is a slim strip on the top edge.
+- A rush of thefts updates one label (`stealPop`). One bubble per speaker (`say` replaces a bubble at the same
+  spot). The waveEnd draft timer is guarded by `G.draftDue`, waits 2.5 s when a dare has just fallen, and the
+  Start button opens an owed pick rather than starting the wave.
 - Speech bubbles run on real time (`RDT`), minimum 2 s, 12 px. Banners 2.4 s (boss 3.2 s).
 - PERFECT DEFENCE banner once per level and never within 2.6 s of a boss dying; results wait 2.9 s after a boss
   kill so "X is down!" lands.
